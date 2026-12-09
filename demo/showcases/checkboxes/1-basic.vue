@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Checkboxes, Field } from 'odium/vue'
+import { Checkboxes, Field } from '@odium-ui/vue'
 
 const channels = ref<string[]>(['email'])
 

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Download, Share2 } from '@lucide/vue'
-import { Button, PageHeader } from 'odium/vue'
+import { Button, PageHeader } from '@odium-ui/vue'
 </script>
 
 <template>

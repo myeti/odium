@@ -9,7 +9,7 @@ nothing to import or add.
 ## Usage
 
 ```html
-<p>Load the styles with <code>@use 'odium/sass';</code>.</p>
+<p>Load the styles with <code>@use '@odium-ui/sass';</code>.</p>
 ```
 
 The same markup in Vue and React templates.

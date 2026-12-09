@@ -8,8 +8,8 @@ export const meta = {
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Button } from 'odium/vue'
-import { Table, type TableColumn } from 'odium/vue/table'
+import { Button } from '@odium-ui/vue'
+import { Table, type TableColumn } from '@odium-ui/vue/table'
 
 type Invoice = { id: number; customer: string; amount: number }
 

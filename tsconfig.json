@@ -13,10 +13,10 @@
     "noEmit": true,
     "types": [],
     "paths": {
-      "odium/vue": ["./vue/index.ts"],
-      "odium/vue/*": ["./vue/*/index.ts"],
-      "odium/react": ["./react/index.ts"],
-      "odium/react/*": ["./react/*/index.ts"]
+      "@odium-ui/vue": ["./vue/index.ts"],
+      "@odium-ui/vue/*": ["./vue/*/index.ts"],
+      "@odium-ui/react": ["./react/index.ts"],
+      "@odium-ui/react/*": ["./react/*/index.ts"]
     }
   },
   "include": ["vue", "react", "utils", "demo"]

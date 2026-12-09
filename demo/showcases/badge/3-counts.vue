@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Mail } from '@lucide/vue'
-import { Badge, Button } from 'odium/vue'
+import { Badge, Button } from '@odium-ui/vue'
 </script>
 
 <template>

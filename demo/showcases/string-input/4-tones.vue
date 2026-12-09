@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList, Grid, GridItem, StringInput } from 'odium/vue'
+import { DescriptionItem, DescriptionList, Grid, GridItem, StringInput } from '@odium-ui/vue'
 
 const tones = [
   { name: 'Default', props: {} },

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, FileInput } from 'odium/vue'
+import { Field, FileInput } from '@odium-ui/vue'
 import { Paperclip } from '@lucide/vue'
 
 const photos = ref<File[]>([])

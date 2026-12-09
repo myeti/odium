@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Announcement, Button } from 'odium/vue'
+import { Announcement, Button } from '@odium-ui/vue'
 
 const visible = ref(true)
 </script>

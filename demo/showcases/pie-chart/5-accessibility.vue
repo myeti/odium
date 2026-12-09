@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList, PieChart } from 'odium/vue'
+import { DescriptionItem, DescriptionList, PieChart } from '@odium-ui/vue'
 
 const devices = [
   { label: 'Desktop', value: 5820 },

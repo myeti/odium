@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
 import { Save } from '@lucide/vue'
-import { Button, Loader } from 'odium/vue'
+import { Button, Loader } from '@odium-ui/vue'
 
 const saving = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined

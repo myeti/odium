@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Modal } from 'odium/vue'
+import { Button, Modal } from '@odium-ui/vue'
 
 const top = ref(false)
 const center = ref(false)

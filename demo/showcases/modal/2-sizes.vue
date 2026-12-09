@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Modal } from 'odium/vue'
+import { Button, Modal } from '@odium-ui/vue'
 
 const sizes = ['default', 'wide', 'full'] as const
 const size = ref<(typeof sizes)[number]>('default')

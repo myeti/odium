@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Checkboxes, Field, Grid, GridItem } from 'odium/vue'
+import { Button, Checkboxes, Field, Grid, GridItem } from '@odium-ui/vue'
 
 const channels = ref<string[]>([])
 const interests = ref<string[]>([])

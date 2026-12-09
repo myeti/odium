@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, Grid, GridItem, ToggleInput } from 'odium/vue'
+import { Button, Field, Grid, GridItem, ToggleInput } from '@odium-ui/vue'
 
 const plan = ref<string | null>(null)
 const days = ref<string[]>(['Sat'])

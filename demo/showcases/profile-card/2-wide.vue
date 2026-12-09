@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Mail } from '@lucide/vue'
-import { Button, Grid, GridItem, ProfileCard } from 'odium/vue'
+import { Button, Grid, GridItem, ProfileCard } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList, ProgressBar } from 'odium/vue'
+import { DescriptionItem, DescriptionList, ProgressBar } from '@odium-ui/vue'
 import { useTokens } from '../../tokens'
 
 const spaces = [

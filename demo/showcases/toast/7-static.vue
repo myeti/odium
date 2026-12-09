@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Grid, GridItem, Toast } from 'odium/vue'
+import { Button, Grid, GridItem, Toast } from '@odium-ui/vue'
 
 const closed = ref<string[]>([])
 const close = (name: string) => closed.value.push(name)

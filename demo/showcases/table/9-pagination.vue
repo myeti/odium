@@ -8,8 +8,8 @@ export const meta = {
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { Pagination } from 'odium/vue'
-import { Table, type TableColumn, type TableSort } from 'odium/vue/table'
+import { Pagination } from '@odium-ui/vue'
+import { Table, type TableColumn, type TableSort } from '@odium-ui/vue/table'
 
 type Server = { id: number; name: string; region: string; cpu: number; requests: number }
 

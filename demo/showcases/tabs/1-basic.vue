@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tab, Tabs } from 'odium/vue'
+import { Tab, Tabs } from '@odium-ui/vue'
 
 const active = ref('overview')
 </script>

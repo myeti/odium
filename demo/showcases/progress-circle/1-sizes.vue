@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, ProgressCircle } from 'odium/vue'
+import { Button, ProgressCircle } from '@odium-ui/vue'
 
 const value = ref(40)
 const step = (delta: number) => (value.value = Math.min(100, Math.max(0, value.value + delta)))

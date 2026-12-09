@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Avatar, Badge } from 'odium/vue'
+import { Avatar, Badge } from '@odium-ui/vue'
 </script>
 
 <template>

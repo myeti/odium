@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock } from 'odium/vue'
+import { CodeBlock } from '@odium-ui/vue'
 // The demo's tiny highlighter: HTML with .code-block_token spans.
 import { highlight } from '../../highlight'
 

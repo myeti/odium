@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Combobox, Field, Grid, GridItem } from 'odium/vue'
+import { Combobox, Field, Grid, GridItem } from '@odium-ui/vue'
 
 const timezone = ref<string | null>('Europe/Paris')
 const plan = ref<string | null>(null)

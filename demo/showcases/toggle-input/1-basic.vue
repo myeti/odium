@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, ToggleInput } from 'odium/vue'
+import { Field, ToggleInput } from '@odium-ui/vue'
 
 const period = ref<string | null>('week')
 

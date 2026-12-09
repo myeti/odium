@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, ToggleInput, Toolbar } from 'odium/vue'
+import { Button, ToggleInput, Toolbar } from '@odium-ui/vue'
 import { Download } from '@lucide/vue'
 
 const status = ref<string | null>('all')

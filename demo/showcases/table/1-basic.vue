@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Table } from 'odium/vue'
+import { Table } from '@odium-ui/vue'
 
 const resources = [
   { id: 'cpu', metric: 'CPU', value: '42 %', limit: '80 %' },

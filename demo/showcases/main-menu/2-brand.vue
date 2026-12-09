@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Brand } from 'odium/vue'
+import { Brand } from '@odium-ui/vue'
 import Logo from '../../Logo.vue'
 </script>
 

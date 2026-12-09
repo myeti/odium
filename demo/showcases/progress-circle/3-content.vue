@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Check } from '@lucide/vue'
-import { ProgressCircle } from 'odium/vue'
+import { ProgressCircle } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, SelectInput, StringInput, SwitchInput } from 'odium/vue'
+import { Field, SelectInput, StringInput, SwitchInput } from '@odium-ui/vue'
 
 const name = ref('Ada Lovelace')
 const language = ref<string | null>('en')

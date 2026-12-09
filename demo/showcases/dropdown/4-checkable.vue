@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from 'odium/vue'
+import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from '@odium-ui/vue'
 
 const columns = ref({ Name: true, Email: true, Role: false })
 const density = ref('Comfortable')

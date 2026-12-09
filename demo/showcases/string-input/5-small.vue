@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Button, Field, Grid, GridItem, StringInput, Toolbar } from 'odium/vue'
+import { Button, Field, Grid, GridItem, StringInput, Toolbar } from '@odium-ui/vue'
 import { Plus, Search } from '@lucide/vue'
 </script>
 

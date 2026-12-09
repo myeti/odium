@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { AlertDialog, Button, DescriptionItem, DescriptionList } from 'odium/vue'
+import { AlertDialog, Button, DescriptionItem, DescriptionList } from '@odium-ui/vue'
 
 const open = ref(false)
 </script>

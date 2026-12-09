@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { FolderOpen, Plus, Upload } from '@lucide/vue'
-import { Button, EmptyState } from 'odium/vue'
+import { Button, EmptyState } from '@odium-ui/vue'
 </script>
 
 <template>

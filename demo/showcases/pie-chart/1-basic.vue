@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { PieChart } from 'odium/vue'
+import { PieChart } from '@odium-ui/vue'
 
 const sources = [
   { label: 'Organic search', value: 48210 },

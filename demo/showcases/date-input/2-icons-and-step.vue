@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Grid, GridItem, DateInput } from 'odium/vue'
+import { Field, Grid, GridItem, DateInput } from '@odium-ui/vue'
 import { CalendarDays, Clock } from '@lucide/vue'
 
 const start = ref('')

@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, PieChart } from 'odium/vue'
+import { Grid, GridItem, PieChart } from '@odium-ui/vue'
 
 const plans = [
   { label: 'Starter', value: 412 },

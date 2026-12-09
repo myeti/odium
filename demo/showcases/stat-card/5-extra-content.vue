@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { DollarSign } from '@lucide/vue'
-import { Grid, GridItem, ProgressBar, StatCard } from 'odium/vue'
+import { Grid, GridItem, ProgressBar, StatCard } from '@odium-ui/vue'
 </script>
 
 <template>

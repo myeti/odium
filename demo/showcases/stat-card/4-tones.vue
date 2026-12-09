@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Activity, Clock, Cpu, DollarSign, HardDrive, Users } from '@lucide/vue'
-import { Grid, GridItem, StatCard } from 'odium/vue'
+import { Grid, GridItem, StatCard } from '@odium-ui/vue'
 
 const trend = [4, 6, 5, 8, 7, 9, 11]
 </script>

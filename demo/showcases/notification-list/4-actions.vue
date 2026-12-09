@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { CreditCard, Download, Trash2, UserPlus } from '@lucide/vue'
-import { Button, NotificationItem, NotificationList } from 'odium/vue'
+import { Button, NotificationItem, NotificationList } from '@odium-ui/vue'
 
 const removed = ref<string[]>([])
 const remove = (title: string) => removed.value.push(title)

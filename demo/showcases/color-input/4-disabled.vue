@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColorInput, Field } from 'odium/vue'
+import { ColorInput, Field } from '@odium-ui/vue'
 </script>
 
 <template>

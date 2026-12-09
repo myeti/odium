@@ -1,10 +1,10 @@
 // Odium — full stylesheet.
 //
-//   @use 'odium/sass';
-//   @use 'odium/sass' with ($themes: (dark), $default-theme: dark);
+//   @use '@odium-ui/sass';
+//   @use '@odium-ui/sass' with ($themes: (dark), $default-theme: dark);
 //
 // Emits CSS. To get mixins/functions only (e.g. inside a component's
-// <style> block), use `odium/sass/tools` instead.
+// <style> block), use `@odium-ui/sass/tools` instead.
 //
 // Everything is emitted inside the `odium` cascade layer, so any unlayered
 // user CSS overrides it regardless of selector specificity.

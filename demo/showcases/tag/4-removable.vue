@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RotateCcw } from '@lucide/vue'
-import { Button, Tag } from 'odium/vue'
+import { Button, Tag } from '@odium-ui/vue'
 
 const all = ['Design', 'Vue', 'Accessibility', 'RTL']
 const filters = ref([...all])

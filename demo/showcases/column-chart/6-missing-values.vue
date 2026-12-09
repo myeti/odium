@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColumnChart } from 'odium/vue'
+import { ColumnChart } from '@odium-ui/vue'
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const visits = [{ name: 'Visitors', values: [412, 388, null, 431, 502, 618, 0] }]

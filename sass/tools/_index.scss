@@ -1,6 +1,6 @@
 // Sass API with no CSS output: config, mixins, functions.
 //
-//   @use 'odium/sass/tools' as od;
+//   @use '@odium-ui/sass/tools' as od;
 //   .my-widget { @include od.up(tablet) { ... } }
 
 @forward '../config';

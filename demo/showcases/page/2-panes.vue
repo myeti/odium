@@ -10,7 +10,7 @@ export const meta = {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Badge, Grid, GridItem, List, ListItem, Panel } from 'odium/vue'
+import { Badge, Grid, GridItem, List, ListItem, Panel } from '@odium-ui/vue'
 
 const items = Array.from({ length: 24 }, (_, i) => ({
   id: i + 1,

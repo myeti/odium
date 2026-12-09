@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { QuickMenu } from 'odium/vue'
+import { QuickMenu } from '@odium-ui/vue'
 </script>
 
 <template>

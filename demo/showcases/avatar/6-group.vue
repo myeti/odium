@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { AvatarGroup } from 'odium/vue'
+import { AvatarGroup } from '@odium-ui/vue'
 
 const team = [
   'Ada Lovelace',

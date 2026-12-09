@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, PieChart } from 'odium/vue'
+import { Grid, GridItem, PieChart } from '@odium-ui/vue'
 
 const browsers = [
   { label: 'Chrome', value: 6420 },

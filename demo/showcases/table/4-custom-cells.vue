@@ -9,8 +9,8 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Trash2 } from '@lucide/vue'
-import { Avatar, Badge, Button } from 'odium/vue'
-import { Table, type TableColumn } from 'odium/vue/table'
+import { Avatar, Badge, Button } from '@odium-ui/vue'
+import { Table, type TableColumn } from '@odium-ui/vue/table'
 
 type Invoice = { id: number; customer: string; email: string; status: 'paid' | 'pending' | 'failed'; amount: number }
 

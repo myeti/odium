@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Badge, DescriptionItem, DescriptionList } from 'odium/vue'
+import { Badge, DescriptionItem, DescriptionList } from '@odium-ui/vue'
 
 const gaps = [
   { name: 'Small', modifier: 'small', column: 'space-s', row: 'space-xs' },

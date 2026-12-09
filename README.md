@@ -34,19 +34,24 @@ data-heavy apps — an SCSS core with matching Vue and React components.
 ## Install
 
 ```bash
-npm install odium
+npm install @odium-ui/vue      # Vue 3.5+
+npm install @odium-ui/react    # React 19+
 ```
+
+Each brings `@odium-ui/sass`, the styles, as a peer dependency (npm installs it
+for you). For the styles alone — plain HTML, another framework — install
+`@odium-ui/sass` by itself.
 
 Load the styles once, at your app's entry point — either the SCSS (configurable)
 or the precompiled CSS — and the fonts (Geist, Space Grotesk, Geist Mono: see
 [Getting started](./docs/getting-started.md#fonts)):
 
 ```scss
-@use 'odium/sass';
+@use '@odium-ui/sass';
 ```
 
 ```ts
-import 'odium/css'
+import '@odium-ui/sass/css'
 ```
 
 ## Use it
@@ -55,7 +60,7 @@ import 'odium/css'
 
 ```vue
 <script setup lang="ts">
-import { Button, Panel, StatCard } from 'odium/vue'
+import { Button, Panel, StatCard } from '@odium-ui/vue'
 </script>
 
 <template>
@@ -71,7 +76,7 @@ import { Button, Panel, StatCard } from 'odium/vue'
 **React**
 
 ```tsx
-import { Button, Panel, StatCard } from 'odium/react'
+import { Button, Panel, StatCard } from '@odium-ui/react'
 
 export function ThisMonth() {
   return (
@@ -93,15 +98,15 @@ export function ThisMonth() {
 **Plain HTML** works too, for everything that needs no script: the classes are
 the API (`.panel`, `.button.main.plain`…).
 
-Import everything from `odium/vue` / `odium/react`, or one component at a time
-from `odium/vue/<name>` / `odium/react/<name>`. React components are marked
+Import everything from `@odium-ui/vue` / `@odium-ui/react`, or one component at a time
+from `@odium-ui/vue/<name>` / `@odium-ui/react/<name>`. React components are marked
 `'use client'`, ready for server components.
 
 ## Make it yours
 
 ```scss
 // Ember: dark orange to forest green (Nebula, cyan to violet, by default)
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $gradient: (
     from: #ea580c,
     to: #15803d,
@@ -155,7 +160,7 @@ On phones, the menu turns into a drawer and the header reorganizes itself:
 
 ## Documentation
 
-The docs ship with the package, in [`docs/`](./docs/README.md):
+The docs live in [`docs/`](./docs/README.md):
 
 - [Getting started](./docs/getting-started.md)
 - [Principles and design values](./docs/principles.md) — the rules and the

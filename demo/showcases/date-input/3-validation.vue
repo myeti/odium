@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { z } from 'zod'
-import { Button, DateInput, Field, Grid, GridItem } from 'odium/vue'
+import { Button, DateInput, Field, Grid, GridItem } from '@odium-ui/vue'
 
 const today = new Date().toISOString().slice(0, 10)
 const start = ref('')

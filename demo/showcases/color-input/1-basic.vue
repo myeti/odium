@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ColorInput, Field } from 'odium/vue'
+import { ColorInput, Field } from '@odium-ui/vue'
 
 const brand = ref('#98a6ff')
 </script>

@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, Grid, GridItem, NumberInput } from 'odium/vue'
+import { Button, Field, Grid, GridItem, NumberInput } from '@odium-ui/vue'
 
 const seats = ref<number | null>(null)
 const budget = ref<number | null>(null)

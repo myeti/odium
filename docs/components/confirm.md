@@ -44,7 +44,7 @@ await confirm('Publish the dashboard?') // a string is the title
 ```
 
 ```tsx
-import { ConfirmHost, confirm } from 'odium/react/confirm'
+import { ConfirmHost, confirm } from '@odium-ui/react/confirm'
 
 <ConfirmHost />
 if (await confirm({ title: 'Delete this report?', danger: true })) remove()

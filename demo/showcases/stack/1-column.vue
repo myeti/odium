@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Announcement, ProgressBar } from 'odium/vue'
+import { Announcement, ProgressBar } from '@odium-ui/vue'
 </script>
 
 <template>

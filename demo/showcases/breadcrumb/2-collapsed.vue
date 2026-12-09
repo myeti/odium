@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { House } from '@lucide/vue'
-import { Breadcrumb } from 'odium/vue'
+import { Breadcrumb } from '@odium-ui/vue'
 
 const items = [
   { label: 'Home', to: '/', icon: House },

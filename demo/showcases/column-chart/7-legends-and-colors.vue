@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColumnChart, Grid, GridItem } from 'odium/vue'
+import { ColumnChart, Grid, GridItem } from '@odium-ui/vue'
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 const errors = [{ name: 'Failed jobs', values: [3, 7, 2, 12, 5], tone: 'danger' as const }]

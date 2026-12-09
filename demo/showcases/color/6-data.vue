@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList, DonutChart } from 'odium/vue'
+import { DescriptionItem, DescriptionList, DonutChart } from '@odium-ui/vue'
 import { useTokens } from '../../tokens'
 
 const colors = [

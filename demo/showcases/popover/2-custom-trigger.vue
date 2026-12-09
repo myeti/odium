@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { SlidersHorizontal } from '@lucide/vue'
-import { Button, Checkboxes, Field, Popover, ToggleInput } from 'odium/vue'
+import { Button, Checkboxes, Field, Popover, ToggleInput } from '@odium-ui/vue'
 
 const open = ref(false)
 const plans = ref(['Team'])

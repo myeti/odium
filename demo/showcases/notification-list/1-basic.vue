@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { CreditCard, Download, UserPlus } from '@lucide/vue'
-import { NotificationItem, NotificationList } from 'odium/vue'
+import { NotificationItem, NotificationList } from '@odium-ui/vue'
 
 // A demo avatar: initials on a color, as a data URI (no network).
 const face = (initials: string, color: string) =>

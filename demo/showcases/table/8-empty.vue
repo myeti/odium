@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { SearchX } from '@lucide/vue'
-import { Button, EmptyState, Field, StringInput, Table } from 'odium/vue'
+import { Button, EmptyState, Field, StringInput, Table } from '@odium-ui/vue'
 
 const query = ref('Zuse')
 

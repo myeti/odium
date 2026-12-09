@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Button, useAlert } from 'odium/vue'
+import { Button, useAlert } from '@odium-ui/vue'
 
 const alert = useAlert()
 </script>

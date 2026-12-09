@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, StringInput, Suggestions } from 'odium/vue'
+import { Field, StringInput, Suggestions } from '@odium-ui/vue'
 
 const country = ref('')
 

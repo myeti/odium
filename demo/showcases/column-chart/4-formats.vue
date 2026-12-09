@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColumnChart, Grid, GridItem } from 'odium/vue'
+import { ColumnChart, Grid, GridItem } from '@odium-ui/vue'
 
 const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const euros = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', notation: 'compact' })

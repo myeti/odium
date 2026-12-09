@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, CheckboxInput, Field } from 'odium/vue'
+import { Button, CheckboxInput, Field } from '@odium-ui/vue'
 
 const terms = ref(false)
 const newsletter = ref(true)

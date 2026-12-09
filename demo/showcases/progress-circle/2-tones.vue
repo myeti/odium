@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ProgressCircle } from 'odium/vue'
+import { ProgressCircle } from '@odium-ui/vue'
 </script>
 
 <template>

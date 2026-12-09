@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { LineChart } from 'odium/vue'
+import { LineChart } from '@odium-ui/vue'
 
 const days = Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`)
 const sessions = (base: number, growth: number) =>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Radioboxes } from 'odium/vue'
+import { Field, Radioboxes } from '@odium-ui/vue'
 
 const contact = ref<string | null>(null)
 </script>

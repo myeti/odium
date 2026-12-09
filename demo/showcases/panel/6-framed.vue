@@ -8,7 +8,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Badge, Grid, GridItem, Panel, ProgressBar } from 'odium/vue'
+import { Badge, Grid, GridItem, Panel, ProgressBar } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, SliderInput } from 'odium/vue'
+import { Field, SliderInput } from '@odium-ui/vue'
 import { Volume2 } from '@lucide/vue'
 
 const volume = ref(60)

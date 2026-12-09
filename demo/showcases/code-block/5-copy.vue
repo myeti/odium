@@ -7,13 +7,13 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock } from 'odium/vue'
+import { CodeBlock } from '@odium-ui/vue'
 
 const log = `12:04:31  export started (1,204 rows)
 12:04:33  export done in 2.1s`
 </script>
 
 <template>
-  <CodeBlock code="npm install odium" title="Installer" copy-label="Copier" copied-label="Copié" />
+  <CodeBlock code="npm install @odium-ui/vue" title="Installer" copy-label="Copier" copied-label="Copié" />
   <CodeBlock :code="log" title="export.log" :copy="false" />
 </template>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { CreditCard, Download, GitPullRequest, MessageSquare, ServerCrash, UserPlus } from '@lucide/vue'
-import { Grid, GridItem, NotificationGroup, NotificationItem, NotificationList } from 'odium/vue'
+import { Grid, GridItem, NotificationGroup, NotificationItem, NotificationList } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -12,7 +12,7 @@ export const meta = {
 
 <template>
   <p>
-    Load the styles once with <code>@use 'odium/sass';</code>, then import components from <code>odium/vue</code> or
-    <code>odium/react</code>.
+    Load the styles once with <code>@use '@odium-ui/sass';</code>, then import components from
+    <code>@odium-ui/vue</code> or <code>@odium-ui/react</code>.
   </p>
 </template>

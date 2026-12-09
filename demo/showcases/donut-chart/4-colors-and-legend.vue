@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DonutChart, Grid, GridItem } from 'odium/vue'
+import { DonutChart, Grid, GridItem } from '@odium-ui/vue'
 
 const tasks = [
   { label: 'Done', value: 68, color: 'var(--od-color-success)' },

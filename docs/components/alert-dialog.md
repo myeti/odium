@@ -22,8 +22,8 @@ await alert('Export ready') // a string is the title
 ```
 
 ```tsx
-import { alert, AlertDialog } from 'odium/react/alert-dialog'
-import { ConfirmHost } from 'odium/react/confirm'
+import { alert, AlertDialog } from '@odium-ui/react/alert-dialog'
+import { ConfirmHost } from '@odium-ui/react/confirm'
 
 <ConfirmHost />
 await alert({ tone: 'success', title: 'Export ready' })

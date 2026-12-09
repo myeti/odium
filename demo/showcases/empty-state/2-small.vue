@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { SearchX } from '@lucide/vue'
-import { EmptyState, Grid, GridItem } from 'odium/vue'
+import { EmptyState, Grid, GridItem } from '@odium-ui/vue'
 </script>
 
 <template>

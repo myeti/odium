@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SwitchInput, Table } from 'odium/vue'
+import { SwitchInput, Table } from '@odium-ui/vue'
 
 const striped = ref(true)
 const compact = ref(true)

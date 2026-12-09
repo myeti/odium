@@ -10,7 +10,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { FileText, Upload } from '@lucide/vue'
-import { ActionCard, Grid, GridItem } from 'odium/vue'
+import { ActionCard, Grid, GridItem } from '@odium-ui/vue'
 
 const clicks = ref(0)
 </script>

@@ -14,7 +14,7 @@ a success or an error when it settles.
 ```
 
 ```ts
-const toast = useToast() // Vue; in React: import { toast } from 'odium/react/toast'
+const toast = useToast() // Vue; in React: import { toast } from '@odium-ui/react/toast'
 
 toast('Settings saved.') // a string is the message
 toast.success({ title: 'Saved', message: 'Your changes are live.' })
@@ -32,7 +32,7 @@ toast.promise(exportPdf(), {
 ```
 
 ```tsx
-import { Toaster, toast } from 'odium/react/toast'
+import { Toaster, toast } from '@odium-ui/react/toast'
 
 <Toaster />
 <Button onClick={() => toast.success('Saved')}>Save</Button>

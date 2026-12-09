@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, SecretInput } from 'odium/vue'
+import { Field, SecretInput } from '@odium-ui/vue'
 import { KeyRound } from '@lucide/vue'
 
 const apiKey = ref('sk_test_3f9a8c1d2e7b')

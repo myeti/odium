@@ -20,16 +20,14 @@ import the package — so every change shows up in the demo at once.
 
 ```bash
 npm run dev            # demo: a simulated dashboard and the styleguide
-npm run build          # library: dist/css, dist/vue, dist/react
+npm run build          # the packages: packages/{sass,vue,react}
 npm run typecheck      # vue-tsc over the library and the demo
 npm run lint           # ESLint (TS, Vue, React hooks) + Stylelint
 npm run lint:fix       # the same, fixing what can be fixed
 npm run format         # Prettier
 npm test               # build, then check Vue and React render the same markup
+npm run verify         # all of the above: what a release needs to pass
 ```
-
-`npm publish` runs `prepublishOnly` first — typecheck, lint, the format check
-and the tests — and stops if anything fails.
 
 ## How it fits together
 
@@ -38,29 +36,40 @@ and the tests — and stops if anything fails.
 - **Vue and React render identical markup.** `build/parity.test.mjs` renders
   each case with both builds on the server and compares the HTML.
 - **Shared logic lives in `utils/`**, framework-agnostic: positioning,
-  validation, stores, chart geometry, filtering…
+  validation, stores, chart geometry, filtering… It isn't a package of its own:
+  the build bundles it into `@odium-ui/vue` and `@odium-ui/react`, declarations
+  included.
+- **Three packages, one version.** An npm workspace: `packages/<name>/` holds
+  each package's manifest and README, and the build writes its files there
+  (`dist/`, and the SCSS sources for `@odium-ui/sass`). The sources stay at the
+  root, shared by all three. The packages are released together, under the
+  same version.
 - **The demo uses the library only.** `demo/styles.scss` is a single
-  `@use 'odium/sass'`: if the demo needs a style, the library is missing
+  `@use '@odium-ui/sass'`: if the demo needs a style, the library is missing
   something.
 
 ```
-sass/            SCSS core                                → odium/sass
+sass/            SCSS core                                → @odium-ui/sass
   index.scss       entry: emits all CSS, in the `odium` cascade layer
   _config.scss     compile-time options (themes, brand, densities, breakpoints)
-  tools/           mixins and functions, no CSS output    → odium/sass/tools
+  tools/           mixins and functions, no CSS output    → @odium-ui/sass/tools
   tokens/          spacing, radius, typography, motion
   themes/          dark and light palettes, shadows, tints
   base/            :root variables, registered properties, reset, forced colors
   components/      one partial per component
-vue/             Vue components                           → odium/vue, odium/vue/<name>
-react/           React components ('use client')          → odium/react, odium/react/<name>
-utils/           shared TypeScript
-docs/            Markdown documentation, shipped in the package
+vue/             Vue components                           → @odium-ui/vue, @odium-ui/vue/<name>
+react/           React components ('use client')          → @odium-ui/react, @odium-ui/react/<name>
+utils/           shared TypeScript, bundled into both
+packages/        the published packages: manifests, READMEs, build output
+  sass/            @odium-ui/sass: scss/ (the sources, copied), dist/odium.css
+  vue/             @odium-ui/vue: dist/
+  react/           @odium-ui/react: dist/
+docs/            Markdown documentation
 demo/            the demo app (not published)
   dashboard/       a simulated dashboard: Overview, Customers, Profile
   styleguide.ts    the styleguide: categories, one page per component
   showcases/       <component>/<n>-<example>.vue — one panel per example
-build/           Vite configs (library and demo), entries, the parity test
+build/           the Sass build, Vite configs (library and demo), the parity test
 ```
 
 ## Conventions
@@ -100,25 +109,26 @@ properties, raw colors in components and class names outside the pattern.
    `2-sizes.vue`…), each exporting a `meta` with a title and a description.
 7. **Changelog** — a line under _Unreleased_ in [CHANGELOG.md](./CHANGELOG.md).
 
-Then run `npm run lint`, `npm run typecheck` and `npm test`.
+Then run `npm run verify`.
 
 ## Trying the package locally
 
-Before a release, install the package in a real app, as users will: a
+Before a release, install the packages in a real app, as users will: a
 local registry ([Verdaccio](https://verdaccio.org/)) catches what the repo's
 own tests can't — missing files, broken type paths, exports.
 
 ```bash
 docker run -d --name odium-verdaccio -p 4873:4873 verdaccio/verdaccio:6
-npm adduser --registry http://localhost:4873       # any test user
-npm publish --registry http://localhost:4873       # runs every check first
+npm adduser --registry http://localhost:4873                    # any test user
+npm run verify && npm publish --workspaces --registry http://localhost:4873
 ```
 
 Then, in a fresh Vite app (Vue or React):
-`npm install odium --registry http://localhost:4873`, use the styles (SCSS
-with options, or `odium/css`) and a few components, and run its type check
-and build. To publish the same version again: `npm unpublish odium@<version>
---force --registry http://localhost:4873`. Remove the container with
+`npm install @odium-ui/vue --registry http://localhost:4873` (or `@odium-ui/react`;
+`@odium-ui/sass` comes with it), use the styles (SCSS with options, or
+`@odium-ui/sass/css`) and a few components, and run its type check and build. To
+publish the same version again: `npm unpublish @odium-ui/<name>@<version> --force
+--registry http://localhost:4873`. Remove the container with
 `docker rm -f odium-verdaccio`.
 
 ## Releasing
@@ -130,7 +140,15 @@ format.
 
 1. Move the _Unreleased_ entries of `CHANGELOG.md` under the new version and
    its date, and update the compare links at the bottom.
-2. Bump the version: `npm version <patch|minor|major> --no-git-tag-version`.
+2. Bump the version of all three packages:
+   `npm version <patch|minor|major> --workspaces --no-git-tag-version`. On a
+   minor bump before 1.0.0 (or a major one), update the `@odium-ui/sass` peer
+   range in `packages/vue/package.json` and `packages/react/package.json` too,
+   then run `npm install` to refresh the lockfile.
 3. Commit (`Release x.y.z`), tag (`git tag -a vx.y.z -m "Odium x.y.z"`) and
    push with the tag (`git push --follow-tags`).
-4. Publish: `npm publish` (log in first with `npm login`).
+4. Check, then publish the three packages (log in first with `npm login`):
+   `npm run verify`, then `npm publish --workspaces --otp=<code>`. The checks
+   come first, on their own: a one-time code doesn't outlive them. The very
+   first time, the `@odium-ui` scope needs its npm organization: create `odium-ui`
+   on npmjs.com (free for public packages).

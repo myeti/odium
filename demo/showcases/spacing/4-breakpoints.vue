@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList } from 'odium/vue'
+import { DescriptionItem, DescriptionList } from '@odium-ui/vue'
 
 const breakpoints = [
   { name: 'mobile', value: '0 — phones: the main menu is a drawer' },

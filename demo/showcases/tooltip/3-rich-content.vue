@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Info } from '@lucide/vue'
-import { Button, Tooltip } from 'odium/vue'
+import { Button, Tooltip } from '@odium-ui/vue'
 </script>
 
 <template>

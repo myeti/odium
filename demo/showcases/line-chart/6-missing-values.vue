@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { LineChart } from 'odium/vue'
+import { LineChart } from '@odium-ui/vue'
 
 const hours = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00`)
 const p50 = [42, 41, 40, 39, 40, 43, 48, 55, 61, 64, 66, 65, 63, 64, 67, 66, 62, 58, 54, 50, 47, 45, 44, 43]

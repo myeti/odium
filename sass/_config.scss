@@ -1,7 +1,7 @@
 @use 'sass:list';
 
 // Compile-time configuration. Every variable is `!default`, so it can be
-// overridden with `@use 'odium/sass' with (...)`.
+// overridden with `@use '@odium-ui/sass' with (...)`.
 
 // Themes to emit. Remove one to ship a single theme.
 $themes: (dark, light) !default;

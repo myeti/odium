@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, UserCard } from 'odium/vue'
+import { Grid, GridItem, UserCard } from '@odium-ui/vue'
 
 // A picture as inline SVG: no network images in the demo.
 const picture =

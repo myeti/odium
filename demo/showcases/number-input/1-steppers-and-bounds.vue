@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Grid, GridItem, NumberInput } from 'odium/vue'
+import { Field, Grid, GridItem, NumberInput } from '@odium-ui/vue'
 import { Users } from '@lucide/vue'
 
 const seats = ref<number | null>(5)

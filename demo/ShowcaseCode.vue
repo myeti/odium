@@ -2,7 +2,7 @@
 // The showcase's real source, collapsed under it: a CodeBlock whose rendering
 // is replaced by the highlighted HTML (copy still copies the raw source).
 import { computed } from 'vue'
-import { CodeBlock, Disclosure } from 'odium/vue'
+import { CodeBlock, Disclosure } from '@odium-ui/vue'
 import { highlight } from './highlight'
 
 const props = defineProps<{ source: string; path: string }>()

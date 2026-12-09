@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, RangeInput } from 'odium/vue'
+import { Button, Field, RangeInput } from '@odium-ui/vue'
 
 const age = ref<[number, number]>([25, 30])
 const submitted = ref('')

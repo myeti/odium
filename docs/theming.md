@@ -12,7 +12,7 @@ The default theme is applied on `:root`. Other themes apply under a
 ## Options
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $themes: (
     dark,
     light,
@@ -25,7 +25,7 @@ The default theme is applied on `:root`. Other themes apply under a
 Single theme only (no `[data-theme]` rules emitted):
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $themes: (light),
   $default-theme: light
 );
@@ -36,7 +36,7 @@ Single theme only (no `[data-theme]` rules emitted):
 One color sets the accent of every theme:
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $brand: #0f9d6e
 );
 ```
@@ -62,7 +62,7 @@ boxes, selected segments, the featured pricing card, main key figures.
 
 ```scss
 // Nebula, the default: cyan to violet
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $gradient: (
     from: #06b6d4,
     to: #8b5cf6,
@@ -71,7 +71,7 @@ boxes, selected segments, the featured pricing card, main key figures.
 );
 
 // Ember: dark orange to forest green
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $gradient: (
     from: #ea580c,
     to: #15803d,
@@ -115,7 +115,7 @@ See [tokens.md](./tokens.md) for the full list.
 ## Following the system
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $default-theme: auto
 );
 ```
@@ -137,7 +137,7 @@ whole UI. Switch it at runtime on `<html>`:
 </html>
 ```
 
-Configure the densities with `@use 'odium/sass' with ($densities: (...))`.
+Configure the densities with `@use '@odium-ui/sass' with ($densities: (...))`.
 
 ## Accessibility preferences
 

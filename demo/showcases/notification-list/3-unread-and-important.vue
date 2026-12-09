@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { computed, reactive, type Component } from 'vue'
 import { CheckCheck, Download, Rocket, ServerCrash, TriangleAlert } from '@lucide/vue'
-import { Button, NotificationItem, NotificationList } from 'odium/vue'
+import { Button, NotificationItem, NotificationList } from '@odium-ui/vue'
 
 type Notification = {
   id: number

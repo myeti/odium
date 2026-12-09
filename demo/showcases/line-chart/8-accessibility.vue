@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { DescriptionItem, DescriptionList, LineChart } from 'odium/vue'
+import { DescriptionItem, DescriptionList, LineChart } from '@odium-ui/vue'
 
 const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const users = [

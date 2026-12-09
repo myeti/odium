@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Grid, GridItem, SecretInput } from 'odium/vue'
+import { Field, Grid, GridItem, SecretInput } from '@odium-ui/vue'
 import { Lock } from '@lucide/vue'
 
 const current = ref('')

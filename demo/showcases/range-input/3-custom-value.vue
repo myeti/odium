@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, RangeInput } from 'odium/vue'
+import { Field, RangeInput } from '@odium-ui/vue'
 
 const hours = ref<[number, number]>([9, 18])
 </script>

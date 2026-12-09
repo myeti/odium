@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { onUnmounted, ref, watch } from 'vue'
 import { Plus } from '@lucide/vue'
-import { Badge, Button, ColorInput, Field, ProgressBar, Tag } from 'odium/vue'
+import { Badge, Button, ColorInput, Field, ProgressBar, Tag } from '@odium-ui/vue'
 
 const root = document.documentElement
 // The stylesheet's brand color ($brand), until one is set at runtime.
@@ -57,7 +57,7 @@ onUnmounted(() => root.style.removeProperty('--od-color-brand'))
   <ProgressBar :value="64" label="Storage" show-value main />
   <p class="text muted small">
     In OKLCH, the primary's lightness is 0.76 in the dark theme and 0.5 in the light one. At build time:
-    <code>$brand</code> in <code>@use 'odium/sass' with (…)</code>; at runtime: <code>--od-color-brand</code> on
+    <code>$brand</code> in <code>@use '@odium-ui/sass' with (…)</code>; at runtime: <code>--od-color-brand</code> on
     <code>:root</code>, as here.
   </p>
 </template>

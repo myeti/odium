@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ChevronDown, ChevronUp, Download, Ellipsis } from '@lucide/vue'
-import { Button, Dropdown, DropdownItem, DropdownLabel } from 'odium/vue'
+import { Button, Dropdown, DropdownItem, DropdownLabel } from '@odium-ui/vue'
 </script>
 
 <template>

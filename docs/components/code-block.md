@@ -8,7 +8,7 @@ highlighter (dependency-free).
 ## Usage
 
 ```vue
-<CodeBlock code="npm install odium" />
+<CodeBlock code="npm install @odium-ui/vue" />
 <CodeBlock :code="source" title="styles/app.scss" language="scss" line-numbers />
 
 <!-- highlighted by your own tool -->

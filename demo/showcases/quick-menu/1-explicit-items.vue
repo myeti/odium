@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { QuickMenu } from 'odium/vue'
+import { QuickMenu } from '@odium-ui/vue'
 
 // The ids of this page's example panels.
 const items = [

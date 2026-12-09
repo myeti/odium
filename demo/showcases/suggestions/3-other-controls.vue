@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Grid, GridItem, NumberInput, Suggestions, TagsInput } from 'odium/vue'
+import { Field, Grid, GridItem, NumberInput, Suggestions, TagsInput } from '@odium-ui/vue'
 
 const discount = ref<number | null>(null)
 const skills = ref(['Vue'])

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { Field, StringInput } from 'odium/vue'
+import { Field, StringInput } from '@odium-ui/vue'
 
 const taken = ['ada', 'grace', 'alan']
 const username = ref('ada')

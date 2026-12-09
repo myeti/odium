@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Field, SecretInput } from 'odium/vue'
+import { Field, SecretInput } from '@odium-ui/vue'
 </script>
 
 <template>

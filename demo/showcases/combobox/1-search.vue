@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Combobox, Field } from 'odium/vue'
+import { Combobox, Field } from '@odium-ui/vue'
 import { Globe } from '@lucide/vue'
 
 const country = ref<string | null>('fr')

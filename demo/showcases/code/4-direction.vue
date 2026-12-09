@@ -10,5 +10,7 @@ export const meta = {
 </script>
 
 <template>
-  <p dir="rtl" lang="ar">ثبّت الحزمة باستخدام <code>npm install odium</code> ثم استورد <code>odium/vue</code>.</p>
+  <p dir="rtl" lang="ar">
+    ثبّت الحزمة باستخدام <code>npm install @odium-ui/vue</code> ثم استورد <code>@odium-ui/vue</code>.
+  </p>
 </template>

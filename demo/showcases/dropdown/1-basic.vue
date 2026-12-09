@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Archive, Copy, Pencil, Share2, Trash2 } from '@lucide/vue'
-import { Dropdown, DropdownItem, DropdownSeparator } from 'odium/vue'
+import { Dropdown, DropdownItem, DropdownSeparator } from '@odium-ui/vue'
 
 const last = ref('none')
 </script>

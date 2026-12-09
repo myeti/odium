@@ -20,7 +20,7 @@ menu's width automatically.
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { MainMenu, Brand, Nav, NavGroup, NavItem, UserCard, Page } from 'odium/vue'
+import { MainMenu, Brand, Nav, NavGroup, NavItem, UserCard, Page } from '@odium-ui/vue'
 const retracted = ref(false)
 </script>
 
@@ -40,7 +40,7 @@ const retracted = ref(false)
 
 ```tsx
 import { Link } from 'react-router'
-import { MainMenu, Brand, Nav, NavItem, UserCard, Page } from 'odium/react'
+import { MainMenu, Brand, Nav, NavItem, UserCard, Page } from '@odium-ui/react'
 
 <MainMenu
   header={<Brand title="Acme" logo="/logo.svg" />}

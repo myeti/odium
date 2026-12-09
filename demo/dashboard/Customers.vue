@@ -25,8 +25,8 @@ import {
   Toolbar,
   useConfirm,
   useToast,
-} from 'odium/vue'
-import type { TableColumn, TableSort } from 'odium/vue/table'
+} from '@odium-ui/vue'
+import type { TableColumn, TableSort } from '@odium-ui/vue/table'
 import { customers as initial, day, euros, type Customer, type Plan } from './data'
 
 const toast = useToast()

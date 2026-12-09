@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { PieChart } from 'odium/vue'
+import { PieChart } from '@odium-ui/vue'
 
 const euros = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 const costs = [

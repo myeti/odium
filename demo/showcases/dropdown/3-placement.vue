@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Dropdown, DropdownItem } from 'odium/vue'
+import { Dropdown, DropdownItem } from '@odium-ui/vue'
 </script>
 
 <template>

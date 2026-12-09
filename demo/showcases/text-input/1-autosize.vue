@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, TextInput } from 'odium/vue'
+import { Field, TextInput } from '@odium-ui/vue'
 import { MessageSquare } from '@lucide/vue'
 
 const comment = ref('')

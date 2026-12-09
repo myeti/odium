@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, SelectInput } from 'odium/vue'
+import { Field, SelectInput } from '@odium-ui/vue'
 
 const priority = ref<number | null>(2)
 

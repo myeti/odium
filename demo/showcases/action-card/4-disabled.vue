@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Shield, Users } from '@lucide/vue'
-import { ActionCard, Grid, GridItem } from 'odium/vue'
+import { ActionCard, Grid, GridItem } from '@odium-ui/vue'
 </script>
 
 <template>

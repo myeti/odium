@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Bell, CheckCheck, Download, ServerCrash } from '@lucide/vue'
-import { Button, NotificationItem, NotificationList, Popover } from 'odium/vue'
+import { Button, NotificationItem, NotificationList, Popover } from '@odium-ui/vue'
 
 const unread = ref(true)
 </script>

@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArrowLeft, Download } from '@lucide/vue'
-import { Button, Heading, ToggleInput } from 'odium/vue'
+import { Button, Heading, ToggleInput } from '@odium-ui/vue'
 
 const view = ref('chart')
 </script>

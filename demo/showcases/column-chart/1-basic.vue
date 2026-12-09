@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColumnChart } from 'odium/vue'
+import { ColumnChart } from '@odium-ui/vue'
 
 const hours = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00`)
 const requests = [

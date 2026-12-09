@@ -1,5 +1,5 @@
 // Vue ↔ React parity: both implementations must render the same markup.
-// Renders every case with both builds (dist/) on the server and compares the
+// Renders every case with both builds (packages/*/dist) on the server and compares the
 // HTML, ignoring what legitimately differs: generated ids and the attributes
 // pointing to them, attribute order, and boolean attribute spelling.
 //
@@ -11,8 +11,8 @@ import { createElement as r } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createSSRApp, h as v } from 'vue'
 import { renderToString } from '@vue/server-renderer'
-import * as R from '../dist/react/index.js'
-import * as V from '../dist/vue/index.js'
+import * as R from '../packages/react/dist/react/index.js'
+import * as V from '../packages/vue/dist/vue/index.js'
 
 // Attributes holding generated ids (or framework-specific bookkeeping).
 const ignored = new Set([

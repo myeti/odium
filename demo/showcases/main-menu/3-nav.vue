@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Bell, ChartLine, FileText, House, Settings, Users } from '@lucide/vue'
-import { Grid, GridItem, Nav, NavGroup, NavItem } from 'odium/vue'
+import { Grid, GridItem, Nav, NavGroup, NavItem } from '@odium-ui/vue'
 </script>
 
 <template>

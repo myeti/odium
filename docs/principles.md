@@ -10,7 +10,7 @@ current theme, density and direction.
   tables, forms, charts, feedback. Not marketing pages.
 - **Self-sufficient.** An app built with Odium needs no CSS of its own for
   layout, spacing or typography. The demo is the proof: it has no stylesheet
-  besides `@use 'odium/sass'`.
+  besides `@use '@odium-ui/sass'`.
 - **One look, three ways to use it.** SCSS is the source of truth; Vue and
   React render the **same markup** (checked by a test), and plain HTML with
   the classes works for everything that needs no script.

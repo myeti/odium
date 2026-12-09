@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { FileText } from '@lucide/vue'
-import { Button, Grid, GridItem, MediaCard } from 'odium/vue'
+import { Button, Grid, GridItem, MediaCard } from '@odium-ui/vue'
 
 // Gradient covers as inline SVG: no network images in the demo.
 const cover = (from: string, to: string) =>

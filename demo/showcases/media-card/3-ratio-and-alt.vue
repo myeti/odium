@@ -8,7 +8,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, MediaCard } from 'odium/vue'
+import { Grid, GridItem, MediaCard } from '@odium-ui/vue'
 
 // A chart-like cover as inline SVG: no network images in the demo.
 const bars =

@@ -13,7 +13,7 @@ Odium is mobile-first and targets screens from phones to 4K.
 In media queries, `rem` is relative to the browser's default font size (not
 the root font size), so breakpoints also follow the user's browser settings.
 
-Override with `@use 'odium/sass' with ($breakpoints: (...))`.
+Override with `@use '@odium-ui/sass' with ($breakpoints: (...))`.
 
 ## Root font size
 
@@ -22,7 +22,7 @@ whole UI. It defaults to 14px (`0.875` × the browser default), for a compact
 look:
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $root-font-size: 0.875
 );
 ```
@@ -33,7 +33,7 @@ look:
 default:
 
 ```scss
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $font-scale: (
     desktop: 1.25,
   )
@@ -43,7 +43,7 @@ default:
 ## Mixins
 
 ```scss
-@use 'odium/sass/tools' as od;
+@use '@odium-ui/sass/tools' as od;
 
 .x {
   @include od.up(tablet) { ... }               // tablet and desktop

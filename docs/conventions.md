@@ -133,7 +133,7 @@ and is registered in `sass/components/_index.scss`, `vue/index.ts`,
 `react/index.ts` and `docs/components/README.md`.
 
 `vue/<name>/index.ts` and `react/<name>/index.ts` export the component both
-as default and named, so `odium/vue/<name>` and `odium/vue` both work.
+as default and named, so `@odium-ui/vue/<name>` and `@odium-ui/vue` both work.
 
 Child components (e.g. `NavItem`) get their own folder like any other. A demo
 showcase can cover a component and its children together; `<page>` is the demo

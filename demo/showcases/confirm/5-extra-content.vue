@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, CheckboxInput, Confirm } from 'odium/vue'
+import { Button, CheckboxInput, Confirm } from '@odium-ui/vue'
 
 const open = ref(false)
 const comments = ref(true)

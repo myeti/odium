@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, ColorInput, Field, Grid, GridItem } from 'odium/vue'
+import { Button, ColorInput, Field, Grid, GridItem } from '@odium-ui/vue'
 
 const text = ref('')
 const background = ref('#f5b544')

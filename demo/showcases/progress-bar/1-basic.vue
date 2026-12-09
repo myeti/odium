@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, ProgressBar } from 'odium/vue'
+import { Button, ProgressBar } from '@odium-ui/vue'
 
 const upload = ref(35)
 const step = (delta: number) => (upload.value = Math.min(100, Math.max(0, upload.value + delta)))

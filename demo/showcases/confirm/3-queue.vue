@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, useConfirm } from 'odium/vue'
+import { Button, useConfirm } from '@odium-ui/vue'
 
 const confirm = useConfirm()
 const result = ref('—')

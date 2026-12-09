@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Grid, GridItem, SliderInput } from 'odium/vue'
+import { Field, Grid, GridItem, SliderInput } from '@odium-ui/vue'
 
 const opacity = ref(0.8)
 const zoom = ref(100)

@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Announcement } from 'odium/vue'
+import { Announcement } from '@odium-ui/vue'
 </script>
 
 <template>

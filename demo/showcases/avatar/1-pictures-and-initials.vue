@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Avatar } from 'odium/vue'
+import { Avatar } from '@odium-ui/vue'
 
 // An inline SVG picture (no network).
 const picture = `data:image/svg+xml,${encodeURIComponent(

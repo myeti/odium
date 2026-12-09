@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { CircleCheck, CircleX, Clock, Flame } from '@lucide/vue'
-import { Tag } from 'odium/vue'
+import { Tag } from '@odium-ui/vue'
 </script>
 
 <template>

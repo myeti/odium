@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Suggestions, TagsInput } from 'odium/vue'
+import { Field, Suggestions, TagsInput } from '@odium-ui/vue'
 
 const skills = ref(['Vue', 'TypeScript'])
 

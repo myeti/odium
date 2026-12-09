@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Database } from '@lucide/vue'
-import { Badge, List, ListItem, ProgressCircle } from 'odium/vue'
+import { Badge, List, ListItem, ProgressCircle } from '@odium-ui/vue'
 </script>
 
 <template>

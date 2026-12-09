@@ -6,9 +6,9 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock } from 'odium/vue'
+import { CodeBlock } from '@odium-ui/vue'
 
-const scss = `@use 'odium/sass' with (
+const scss = `@use '@odium-ui/sass' with (
   $brand: #0f9d6e,
   $default-theme: auto,
 );`

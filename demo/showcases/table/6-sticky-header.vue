@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Table } from 'odium/vue'
+import { Table } from '@odium-ui/vue'
 
 const regions = ['eu-west-1', 'us-east-1', 'ap-south-1', 'sa-east-1']
 const servers = Array.from({ length: 20 }, (_, i) => ({

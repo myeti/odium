@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SwitchInput } from 'odium/vue'
+import { SwitchInput } from '@odium-ui/vue'
 
 const email = ref(true)
 const digest = ref(false)

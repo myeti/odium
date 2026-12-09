@@ -7,9 +7,9 @@ export default defineConfig({
   root,
   // Declarations mirror the sources (dist/vue, dist/utils), so the components'
   // relative imports of the shared utils resolve in the package too.
-  plugins: [vue(), dts({ processor: 'vue', entryRoot: '.', include: ['vue', 'utils'], outDirs: 'dist' })],
+  plugins: [vue(), dts({ processor: 'vue', entryRoot: '.', include: ['vue', 'utils'], outDirs: 'packages/vue/dist' })],
   build: {
-    outDir: 'dist/vue',
+    outDir: 'packages/vue/dist/vue',
     emptyOutDir: true,
     lib: { entry: entries('vue'), formats: ['es'] },
     rolldownOptions: {

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Activity, Bell, LayoutDashboard, Users } from '@lucide/vue'
-import { Tab, Tabs } from 'odium/vue'
+import { Tab, Tabs } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -1,8 +1,19 @@
 # Getting started
 
 ```bash
-npm install odium
+npm install @odium-ui/vue      # Vue 3.5+
+npm install @odium-ui/react    # React 19+
 ```
+
+Each brings `@odium-ui/sass`, the styles, as a peer dependency (npm installs it
+for you). For the styles alone — plain HTML, another framework — install
+`@odium-ui/sass` by itself.
+
+| Package           | What's in it                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `@odium-ui/sass`  | The SCSS sources (`@odium-ui/sass`, `@odium-ui/sass/tools`) and the compiled CSS (`@odium-ui/sass/css`) |
+| `@odium-ui/vue`   | The Vue components: `@odium-ui/vue`, or one at a time with `@odium-ui/vue/<name>`                       |
+| `@odium-ui/react` | The React components: `@odium-ui/react`, or `@odium-ui/react/<name>`                                    |
 
 ## Styles
 
@@ -11,10 +22,10 @@ Pick **one** way to load the styles.
 **SCSS** (configurable at compile time):
 
 ```scss
-@use 'odium/sass';
+@use '@odium-ui/sass';
 
 // or with options — see theming.md
-@use 'odium/sass' with (
+@use '@odium-ui/sass' with (
   $themes: (dark),
   $default-theme: dark
 );
@@ -23,7 +34,7 @@ Pick **one** way to load the styles.
 **Precompiled CSS** (default config):
 
 ```js
-import 'odium/css'
+import '@odium-ui/sass/css'
 ```
 
 All Odium CSS lives in the `odium` cascade layer: your own (unlayered) CSS
@@ -53,26 +64,26 @@ Or self-host them (e.g. `@fontsource-variable/geist`,
 ## Vue
 
 ```ts
-import { Page, Panel } from 'odium/vue'
+import { Page, Panel } from '@odium-ui/vue'
 // or, per component
-import Page from 'odium/vue/page'
+import Page from '@odium-ui/vue/page'
 ```
 
 ## React
 
 ```tsx
-import { Page, Panel } from 'odium/react'
+import { Page, Panel } from '@odium-ui/react'
 // or, per component
-import Page from 'odium/react/page'
+import Page from '@odium-ui/react/page'
 ```
 
 ## Using Odium's mixins in your own SCSS
 
-`odium/sass` emits CSS, so `@use` it once. Anywhere else (e.g. a Vue `<style>`
+`@odium-ui/sass` emits CSS, so `@use` it once. Anywhere else (e.g. a Vue `<style>`
 block), use the output-free tools module:
 
 ```scss
-@use 'odium/sass/tools' as od;
+@use '@odium-ui/sass/tools' as od;
 
 .my-widget {
   @include od.up(desktop) { ... }

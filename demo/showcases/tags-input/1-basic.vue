@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, TagsInput } from 'odium/vue'
+import { Field, TagsInput } from '@odium-ui/vue'
 import { Hash } from '@lucide/vue'
 
 const keywords = ref(['dashboard', 'charts'])

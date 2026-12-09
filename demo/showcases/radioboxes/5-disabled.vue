@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Field, Radioboxes } from 'odium/vue'
+import { Field, Radioboxes } from '@odium-ui/vue'
 
 const regions = [
   { label: 'Europe', value: 'eu' },

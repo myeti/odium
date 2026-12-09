@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Popover } from 'odium/vue'
+import { Popover } from '@odium-ui/vue'
 </script>
 
 <template>

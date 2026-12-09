@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Archive } from '@lucide/vue'
-import { Button, useToast } from 'odium/vue'
+import { Button, useToast } from '@odium-ui/vue'
 
 const toast = useToast()
 

@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, MetricCard } from 'odium/vue'
+import { Grid, GridItem, MetricCard } from '@odium-ui/vue'
 
 const tones = [
   { label: 'Main', props: { main: true }, progress: 40 },

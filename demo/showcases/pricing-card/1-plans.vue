@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Grid, GridItem, PricingCard } from 'odium/vue'
+import { Grid, GridItem, PricingCard } from '@odium-ui/vue'
 
 const plan = ref('Pro')
 </script>

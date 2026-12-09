@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Combobox, Field, Grid, GridItem } from 'odium/vue'
+import { Button, Combobox, Field, Grid, GridItem } from '@odium-ui/vue'
 
 const team = ref<string | null>(null)
 const reviewers = ref<string[]>([])

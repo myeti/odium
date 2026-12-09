@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Pencil, Trash2 } from '@lucide/vue'
-import { Button, List, ListItem } from 'odium/vue'
+import { Button, List, ListItem } from '@odium-ui/vue'
 
 const people = ref([
   { name: 'Ada Lovelace', role: 'Analyst', seen: '2 min ago' },

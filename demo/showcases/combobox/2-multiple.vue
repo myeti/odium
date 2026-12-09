@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Combobox, Field } from 'odium/vue'
+import { Combobox, Field } from '@odium-ui/vue'
 
 const languages = ref<string[]>(['Vue', 'TypeScript'])
 

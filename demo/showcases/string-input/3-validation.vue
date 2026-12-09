@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, Grid, GridItem, StringInput } from 'odium/vue'
+import { Button, Field, Grid, GridItem, StringInput } from '@odium-ui/vue'
 
 const email = ref('')
 const slug = ref('')

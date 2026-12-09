@@ -7,9 +7,9 @@ export default defineConfig({
   root,
   // Declarations mirror the sources (dist/react, dist/utils), so the
   // components' relative imports of the shared utils resolve in the package too.
-  plugins: [react(), dts({ entryRoot: '.', include: ['react', 'utils'], outDirs: 'dist' })],
+  plugins: [react(), dts({ entryRoot: '.', include: ['react', 'utils'], outDirs: 'packages/react/dist' })],
   build: {
-    outDir: 'dist/react',
+    outDir: 'packages/react/dist/react',
     emptyOutDir: true,
     lib: { entry: entries('react'), formats: ['es'] },
     rolldownOptions: {

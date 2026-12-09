@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Pagination } from 'odium/vue'
+import { Pagination } from '@odium-ui/vue'
 
 const page = ref(25)
 </script>

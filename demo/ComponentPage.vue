@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A styleguide page: one component, one panel per example, its code under it.
 import { computed } from 'vue'
-import { Breadcrumb, EmptyState, Heading, Panel } from 'odium/vue'
+import { Breadcrumb, EmptyState, Heading, Panel } from '@odium-ui/vue'
 import ShowcaseCode from './ShowcaseCode.vue'
 import { examples, type StyleguidePage } from './styleguide'
 

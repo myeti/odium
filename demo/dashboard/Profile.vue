@@ -33,7 +33,7 @@ import {
   ProfileCard,
   useConfirm,
   useToast,
-} from 'odium/vue'
+} from '@odium-ui/vue'
 
 const toast = useToast()
 const confirm = useConfirm()

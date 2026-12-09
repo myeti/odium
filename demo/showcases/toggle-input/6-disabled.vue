@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Field, ToggleInput } from 'odium/vue'
+import { Field, ToggleInput } from '@odium-ui/vue'
 
 const densities = [
   { label: 'Compact', value: 'compact' },

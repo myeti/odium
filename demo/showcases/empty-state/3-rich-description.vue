@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { KeyRound } from '@lucide/vue'
-import { Button, EmptyState } from 'odium/vue'
+import { Button, EmptyState } from '@odium-ui/vue'
 </script>
 
 <template>

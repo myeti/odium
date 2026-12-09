@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, TagsInput } from 'odium/vue'
+import { Field, TagsInput } from '@odium-ui/vue'
 
 const recipients = ref<string[]>([])
 </script>

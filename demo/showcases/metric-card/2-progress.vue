@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Cpu, HardDrive, Layers } from '@lucide/vue'
-import { Grid, GridItem, MetricCard } from 'odium/vue'
+import { Grid, GridItem, MetricCard } from '@odium-ui/vue'
 </script>
 
 <template>

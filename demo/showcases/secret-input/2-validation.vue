@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, Grid, GridItem, SecretInput } from 'odium/vue'
+import { Button, Field, Grid, GridItem, SecretInput } from '@odium-ui/vue'
 
 const password = ref('')
 const confirmation = ref('')

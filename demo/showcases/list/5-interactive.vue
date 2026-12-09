@@ -10,7 +10,7 @@ export const meta = {
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { Bell, Folder, Mail } from '@lucide/vue'
-import { Grid, GridItem, List, ListItem } from 'odium/vue'
+import { Grid, GridItem, List, ListItem } from '@odium-ui/vue'
 
 const route = useRoute()
 const current = computed(() => route.query.folder ?? 'Inbox')

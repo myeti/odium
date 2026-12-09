@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
-import { Button, Loader } from 'odium/vue'
+import { Button, Loader } from '@odium-ui/vue'
 
 const loading = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined

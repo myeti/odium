@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, TextInput } from 'odium/vue'
+import { Button, Field, TextInput } from '@odium-ui/vue'
 
 const bio = ref('')
 const submitted = ref('')

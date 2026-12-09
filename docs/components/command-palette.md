@@ -15,7 +15,7 @@ whole width but a small margin on mobile.
 ```vue
 <script setup lang="ts">
 import { LayoutDashboard, UserPlus } from '@lucide/vue'
-import { CommandPalette, type CommandItem } from 'odium/vue/command-palette'
+import { CommandPalette, type CommandItem } from '@odium-ui/vue/command-palette'
 
 const items: CommandItem[] = [
   { id: 'overview', label: 'Overview', group: 'Pages', icon: LayoutDashboard, to: '/overview' },

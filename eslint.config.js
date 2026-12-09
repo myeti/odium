@@ -9,7 +9,7 @@ import globals from 'globals'
 import ts from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['dist/', 'node_modules/'] },
+  { ignores: ['**/dist/', 'node_modules/', 'packages/sass/scss/'] },
   js.configs.recommended,
   ts.configs.recommended,
   vue.configs['flat/recommended'],

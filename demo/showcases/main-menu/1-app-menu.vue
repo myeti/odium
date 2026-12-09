@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock, DescriptionItem, DescriptionList, SwitchInput } from 'odium/vue'
+import { CodeBlock, DescriptionItem, DescriptionList, SwitchInput } from '@odium-ui/vue'
 import { settings } from '../../settings'
 
 const code = `<MainMenu v-model:retracted="retracted" :attached="attached">

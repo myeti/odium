@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, ToggleInput } from 'odium/vue'
+import { Field, ToggleInput } from '@odium-ui/vue'
 
 const days = ref<string[]>(['mon', 'tue', 'wed', 'thu', 'fri'])
 

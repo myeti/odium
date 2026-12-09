@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { UserPlus } from '@lucide/vue'
-import { Button, Grid, GridItem, NotificationItem, NotificationList } from 'odium/vue'
+import { Button, Grid, GridItem, NotificationItem, NotificationList } from '@odium-ui/vue'
 </script>
 
 <template>

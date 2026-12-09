@@ -1,15 +1,7 @@
 {
-  "name": "odium",
-  "version": "0.2.0",
-  "description": "UI dashboard library — SCSS core with Vue and React implementations.",
-  "keywords": [
-    "dashboard",
-    "ui",
-    "scss",
-    "vue",
-    "react",
-    "components"
-  ],
+  "name": "odium-workspace",
+  "private": true,
+  "description": "Odium UI dashboard library — the monorepo: @odium-ui/sass, @odium-ui/vue and @odium-ui/react.",
   "license": "MIT",
   "author": "Magalon",
   "homepage": "https://github.com/myeti/odium#readme",
@@ -21,53 +13,13 @@
     "url": "https://github.com/myeti/odium/issues"
   },
   "type": "module",
-  "sideEffects": [
-    "**/*.css",
-    "**/*.scss"
+  "workspaces": [
+    "packages/*"
   ],
-  "files": [
-    "dist",
-    "sass",
-    "docs",
-    "CHANGELOG.md"
-  ],
-  "exports": {
-    "./sass": {
-      "sass": "./sass/index.scss",
-      "style": "./sass/index.scss",
-      "default": "./sass/index.scss"
-    },
-    "./sass/tools": {
-      "sass": "./sass/tools/_index.scss",
-      "style": "./sass/tools/_index.scss",
-      "default": "./sass/tools/_index.scss"
-    },
-    "./css": {
-      "types": "./dist/css/odium.d.ts",
-      "default": "./dist/css/odium.css"
-    },
-    "./vue": {
-      "types": "./dist/vue/index.d.ts",
-      "import": "./dist/vue/index.js"
-    },
-    "./vue/*": {
-      "types": "./dist/vue/*/index.d.ts",
-      "import": "./dist/vue/*/index.js"
-    },
-    "./react": {
-      "types": "./dist/react/index.d.ts",
-      "import": "./dist/react/index.js"
-    },
-    "./react/*": {
-      "types": "./dist/react/*/index.d.ts",
-      "import": "./dist/react/*/index.js"
-    },
-    "./package.json": "./package.json"
-  },
   "scripts": {
     "dev": "vite --config build/vite.demo.ts",
-    "build": "npm run build:css && npm run build:vue && npm run build:react",
-    "build:css": "sass --no-source-map --style=compressed sass/index.scss dist/css/odium.css && node -e \"require('node:fs').writeFileSync('dist/css/odium.d.ts', '// Side-effect import: the stylesheet.\\nexport {}\\n')\"",
+    "build": "npm run build:sass && npm run build:vue && npm run build:react",
+    "build:sass": "node build/sass.mjs",
     "build:vue": "vite build --config build/vite.vue.ts",
     "build:react": "vite build --config build/vite.react.ts",
     "typecheck": "vue-tsc --noEmit",
@@ -76,19 +28,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build && node --test 'build/*.test.mjs'",
-    "prepublishOnly": "npm run typecheck && npm run lint && npm run format:check && npm test"
-  },
-  "peerDependencies": {
-    "react": "^19.3.1",
-    "vue": "^3.5.47"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    },
-    "vue": {
-      "optional": true
-    }
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

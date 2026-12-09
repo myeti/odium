@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Download, RefreshCw } from '@lucide/vue'
-import { Button, Panel } from 'odium/vue'
+import { Button, Panel } from '@odium-ui/vue'
 </script>
 
 <template>

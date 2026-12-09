@@ -1,5 +1,9 @@
 node_modules/
 dist/
+# Copied into the packages by the build.
+packages/sass/scss/
+packages/*/LICENSE
+packages/*/CHANGELOG.md
 *.log
 .DS_Store
 .claude

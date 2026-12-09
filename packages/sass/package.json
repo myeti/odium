@@ -1,0 +1,54 @@
+{
+  "name": "@odium-ui/sass",
+  "description": "Odium UI dashboard library — the SCSS core and the compiled stylesheet.",
+  "keywords": [
+    "dashboard",
+    "ui",
+    "design-system",
+    "components",
+    "scss",
+    "css"
+  ],
+  "version": "0.3.0",
+  "license": "MIT",
+  "author": "Magalon",
+  "homepage": "https://github.com/myeti/odium#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myeti/odium.git",
+    "directory": "packages/sass"
+  },
+  "bugs": {
+    "url": "https://github.com/myeti/odium/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "files": [
+    "scss",
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "sass": "./scss/index.scss",
+      "style": "./scss/index.scss",
+      "default": "./scss/index.scss"
+    },
+    "./tools": {
+      "sass": "./scss/tools/_index.scss",
+      "style": "./scss/tools/_index.scss",
+      "default": "./scss/tools/_index.scss"
+    },
+    "./css": {
+      "types": "./dist/odium.d.ts",
+      "default": "./dist/odium.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

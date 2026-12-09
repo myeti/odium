@@ -20,7 +20,7 @@ import {
   Table,
   ToggleInput,
   useToast,
-} from 'odium/vue'
+} from '@odium-ui/vue'
 import { notificationGroups } from '../notifications'
 import { day, days, euros, months, orders, revenueByChannel, sessions, traffic, type Order } from './data'
 

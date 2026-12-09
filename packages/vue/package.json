@@ -1,0 +1,47 @@
+{
+  "name": "@odium-ui/vue",
+  "description": "Odium UI dashboard library — the Vue components.",
+  "keywords": [
+    "dashboard",
+    "ui",
+    "design-system",
+    "components",
+    "vue"
+  ],
+  "version": "0.3.0",
+  "license": "MIT",
+  "author": "Magalon",
+  "homepage": "https://github.com/myeti/odium#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myeti/odium.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/myeti/odium/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./*": {
+      "types": "./dist/vue/*/index.d.ts",
+      "import": "./dist/vue/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@odium-ui/sass": "^0.3.0",
+    "vue": "^3.5.47"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

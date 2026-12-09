@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CheckboxInput, Field } from 'odium/vue'
+import { CheckboxInput, Field } from '@odium-ui/vue'
 </script>
 
 <template>

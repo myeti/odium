@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { CheckboxInput, Field } from 'odium/vue'
+import { CheckboxInput, Field } from '@odium-ui/vue'
 
 const reports = ref([
   { label: 'Daily', checked: true },

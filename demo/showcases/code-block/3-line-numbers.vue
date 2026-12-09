@@ -7,14 +7,14 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock } from 'odium/vue'
+import { CodeBlock } from '@odium-ui/vue'
 
-const scss = `@use 'odium/sass' with (
+const scss = `@use '@odium-ui/sass' with (
   $themes: (dark, light),
   $default-theme: auto,
 );
 
-@use 'odium/sass/tools' as od;
+@use '@odium-ui/sass/tools' as od;
 
 .my-widget {
   display: grid;

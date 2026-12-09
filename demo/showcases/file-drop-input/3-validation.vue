@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, FileDropInput, Grid, GridItem } from 'odium/vue'
+import { Button, Field, FileDropInput, Grid, GridItem } from '@odium-ui/vue'
 
 const attachments = ref<File[]>([])
 const avatar = ref<File[]>([])

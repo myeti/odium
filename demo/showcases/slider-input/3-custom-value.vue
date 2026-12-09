@@ -7,7 +7,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, SliderInput } from 'odium/vue'
+import { Field, SliderInput } from '@odium-ui/vue'
 
 const brightness = ref(40)
 </script>

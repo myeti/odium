@@ -16,14 +16,14 @@ import {
   Toaster,
   UserCard,
   type CommandItem,
-} from 'odium/vue'
+} from '@odium-ui/vue'
 import { Languages, Moon, Palette, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
 import Logo from './Logo.vue'
 import NotificationsMenu from './NotificationsMenu.vue'
 import SettingsModal from './SettingsModal.vue'
 import { dashboard } from './dashboard'
 import { categories, styleguide } from './styleguide'
-import { version } from '../package.json'
+import { version } from '../packages/vue/package.json'
 import { settings } from './settings'
 
 const route = useRoute()

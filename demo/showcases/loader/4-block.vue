@@ -9,7 +9,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, EmptyState, Grid, GridItem, Loader, Panel } from 'odium/vue'
+import { Button, EmptyState, Grid, GridItem, Loader, Panel } from '@odium-ui/vue'
 
 const loading = ref(true)
 </script>

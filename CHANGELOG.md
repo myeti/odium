@@ -7,6 +7,20 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-09
+
+Odium is now published as three scoped packages — the first release on npm.
+
+### Changed
+
+- **Packages**: `odium` becomes `@odium-ui/sass` (the SCSS core and the compiled
+  CSS), `@odium-ui/vue` and `@odium-ui/react` (the components). The framework
+  packages bring `@odium-ui/sass` as a peer dependency. Imports move:
+  `odium/sass` → `@odium-ui/sass`, `odium/sass/tools` → `@odium-ui/sass/tools`,
+  `odium/css` → `@odium-ui/sass/css`, `odium/vue` → `@odium-ui/vue`,
+  `odium/react` → `@odium-ui/react`.
+- The docs are no longer shipped in the packages: they live in the repository.
+
 ## [0.2.0] — 2026-12-09
 
 A new look — "mission control" — page layouts, and fixes found by installing
@@ -130,6 +144,7 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/myeti/odium/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/myeti/odium/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/myeti/odium/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/myeti/odium/releases/tag/v0.1.0

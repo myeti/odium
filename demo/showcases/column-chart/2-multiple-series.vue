@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { ColumnChart } from 'odium/vue'
+import { ColumnChart } from '@odium-ui/vue'
 
 const quarters = ['Q1', 'Q2', 'Q3', 'Q4']
 const revenue = [

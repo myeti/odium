@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A styleguide category: a card per component.
-import { ActionCard, Grid, GridItem } from 'odium/vue'
+import { ActionCard, Grid, GridItem } from '@odium-ui/vue'
 import type { Category } from './styleguide'
 
 defineProps<{ category: Category }>()

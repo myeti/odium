@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, FileDropInput } from 'odium/vue'
+import { Field, FileDropInput } from '@odium-ui/vue'
 
 const attachments = ref<File[]>([])
 </script>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Button, DescriptionItem, DescriptionList, Heading } from 'odium/vue'
+import { Button, DescriptionItem, DescriptionList, Heading } from '@odium-ui/vue'
 
 const billing = useId()
 </script>

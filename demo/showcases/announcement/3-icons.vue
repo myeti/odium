@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { Megaphone } from '@lucide/vue'
-import { Announcement } from 'odium/vue'
+import { Announcement } from '@odium-ui/vue'
 </script>
 
 <template>

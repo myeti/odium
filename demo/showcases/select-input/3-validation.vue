@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { Button, Field, Grid, GridItem, SelectInput } from 'odium/vue'
+import { Button, Field, Grid, GridItem, SelectInput } from '@odium-ui/vue'
 
 const team = ref<string | null>(null)
 const priority = ref<number | null>(4)

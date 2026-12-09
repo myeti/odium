@@ -7,9 +7,9 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { CodeBlock } from 'odium/vue'
+import { CodeBlock } from '@odium-ui/vue'
 </script>
 
 <template>
-  <CodeBlock code="npm install odium" />
+  <CodeBlock code="npm install @odium-ui/vue" />
 </template>

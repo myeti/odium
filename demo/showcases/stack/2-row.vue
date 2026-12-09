@@ -6,7 +6,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Tag } from 'odium/vue'
+import { Tag } from '@odium-ui/vue'
 
 const tags = ['Design', 'Vue', 'React', 'Accessibility', 'RTL', 'Dark theme', 'Charts', 'Forms']
 </script>

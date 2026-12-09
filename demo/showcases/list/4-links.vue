@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { EllipsisVertical, FileText, Server } from '@lucide/vue'
-import { Button, List, ListItem } from 'odium/vue'
+import { Button, List, ListItem } from '@odium-ui/vue'
 </script>
 
 <template>

@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, NumberInput } from 'odium/vue'
+import { Field, NumberInput } from '@odium-ui/vue'
 
 const price = ref<number | null>(null)
 </script>

@@ -10,7 +10,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { EllipsisVertical } from '@lucide/vue'
-import { Button, Panel, ProgressBar, ToggleInput } from 'odium/vue'
+import { Button, Panel, ProgressBar, ToggleInput } from '@odium-ui/vue'
 
 const period = ref('week')
 </script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Field, Modal, SwitchInput, ToggleInput } from 'odium/vue'
+import { Button, Field, Modal, SwitchInput, ToggleInput } from '@odium-ui/vue'
 import { settings } from './settings'
 
 const open = defineModel<boolean>('open', { default: false })

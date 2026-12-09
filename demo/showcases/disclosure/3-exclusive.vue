@@ -7,7 +7,7 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Disclosure, DisclosureGroup } from 'odium/vue'
+import { Disclosure, DisclosureGroup } from '@odium-ui/vue'
 
 const faq = [
   { q: 'Can I export my dashboards?', a: 'Yes: every panel exports to CSV and PNG, and whole dashboards to PDF.' },

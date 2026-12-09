@@ -2,7 +2,7 @@
 // The header's notifications: a Popover toggled by the bell, its unread count
 // in a Badge floating on it (the trigger wrapper is its positioned parent).
 import { Bell, CheckCheck } from '@lucide/vue'
-import { Badge, Button, NotificationGroup, NotificationItem, NotificationList, Popover } from 'odium/vue'
+import { Badge, Button, NotificationGroup, NotificationItem, NotificationList, Popover } from '@odium-ui/vue'
 import { markAllRead, notificationGroups, unread } from './notifications'
 </script>
 

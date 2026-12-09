@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, useAlert } from 'odium/vue'
+import { Button, useAlert } from '@odium-ui/vue'
 
 const alert = useAlert()
 const acknowledged = ref(0)

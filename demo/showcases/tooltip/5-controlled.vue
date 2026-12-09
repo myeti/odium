@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Tag, Tooltip } from 'odium/vue'
+import { Button, Tag, Tooltip } from '@odium-ui/vue'
 
 const target = ref<HTMLElement | null>(null)
 const open = ref(false)

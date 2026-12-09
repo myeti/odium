@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { FileText, Search } from '@lucide/vue'
-import { Button, CommandPalette, type CommandItem } from 'odium/vue'
+import { Button, CommandPalette, type CommandItem } from '@odium-ui/vue'
 
 const open = ref(false)
 

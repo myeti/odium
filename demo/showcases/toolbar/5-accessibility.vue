@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Archive, Search, Trash2 } from '@lucide/vue'
-import { Button, StringInput, Toolbar } from 'odium/vue'
+import { Button, StringInput, Toolbar } from '@odium-ui/vue'
 
 const query = ref('')
 </script>
