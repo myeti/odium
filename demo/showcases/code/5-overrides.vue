@@ -6,6 +6,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p>
     A muted value: <code class="text muted">null</code>, a fixed size: <code class="text xsmall">--od-stack-gap</code>.

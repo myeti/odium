@@ -6,6 +6,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p>
     Load the styles once with <code>@use 'odium/sass';</code>, then import components from <code>odium/vue</code> or

@@ -5,6 +5,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p dir="rtl" lang="ar">ثبّت الحزمة باستخدام <code>npm install odium</code> ثم استورد <code>odium/vue</code>.</p>
 </template>

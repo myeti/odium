@@ -5,6 +5,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p class="text strong">The <code>small</code> prop</p>
   <p class="text muted small">Set <code>small</code> on a Toolbar to size every control inside it.</p>

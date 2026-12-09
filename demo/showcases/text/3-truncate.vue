@@ -6,6 +6,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p class="text truncate">
     Truncated: a long single line that ends with an ellipsis when it runs out of room in its container, whatever its

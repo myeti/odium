@@ -6,6 +6,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <div>
     <p class="text strong">Ada Lovelace</p>

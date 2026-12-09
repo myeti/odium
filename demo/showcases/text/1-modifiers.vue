@@ -6,6 +6,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <div class="stack small">
     <p class="text">Body text: the page's size and color.</p>

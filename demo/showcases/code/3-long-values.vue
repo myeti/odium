@@ -5,6 +5,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <p>
     The tint behind selected items is <code>--od-color-primary-soft</code>, derived from
