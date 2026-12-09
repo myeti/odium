@@ -7,6 +7,24 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-10
+
+Signing in, before the app.
+
+### Added
+
+- **Authentication**: `LoginBox` (email and password, "Remember me",
+  "Forgot password?"), `RegisterBox` (an email — plus a name, a password, a
+  required consent — then "Check your inbox"), `MagicLinkBox` (a sign-in
+  link, with an optional one-time code) and `AuthBox`, their frame, for other
+  steps. The app drives every state: `loading`, `error`, `notice`, field
+  `errors`, `sent`; resending waits for a countdown; the focus follows each
+  step. Every text is replaceable (`labels`).
+- **Page**: the `auth` layout — the content centered in the viewport, before
+  the app.
+- The demo signs in: sign-in, sign-up and magic-link pages on a simulated
+  server, with every answer it can give.
+
 ## [0.3.0] — 2026-12-09
 
 Odium is now published as three scoped packages — the first release on npm.
@@ -144,7 +162,8 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/myeti/odium/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/myeti/odium/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/myeti/odium/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/myeti/odium/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/myeti/odium/releases/tag/v0.1.0
