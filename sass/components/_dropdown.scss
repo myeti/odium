@@ -1,0 +1,185 @@
+// Dropdown — see docs/components/dropdown.md
+//
+// A menu button: `.dropdown_trigger` wraps the trigger; `.dropdown` is the
+// menu, a top-layer popover positioned by script (utils/anchor) that fades
+// in with @starting-style. Its items (`.dropdown_item`, `.dropdown_separator`,
+// `.dropdown_label`) are rendered by DropdownItem, DropdownSeparator and
+// DropdownLabel.
+//
+// Custom properties:
+//   --od-dropdown-min-width   default: 10rem
+//   --od-dropdown-max-width   default: 20rem
+//   --od-dropdown-max-height  default: 20rem (then it scrolls)
+
+@use '../tools' as od;
+
+$icon-size: 1rem;
+$item-padding-inline: var(--od-space-s);
+
+.dropdown_trigger {
+  // Holds a floating Badge next to the trigger.
+  position: relative;
+  display: inline-flex;
+}
+
+// The default trigger's chevron, turned while the menu is open.
+.dropdown_chevron {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  transition: rotate var(--od-duration-fast) var(--od-easing-standard);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  [aria-expanded='true'] & {
+    rotate: 180deg;
+  }
+}
+
+.dropdown {
+  position: fixed;
+  inset: auto;
+  min-inline-size: var(--od-dropdown-min-width, 10rem);
+  max-inline-size: var(--od-dropdown-max-width, 20rem);
+  max-block-size: var(--od-dropdown-max-height, 20rem);
+  margin: 0;
+  padding: var(--od-space-xs);
+  overflow-y: auto;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-surface-raised);
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+  font-size: var(--od-font-size-s);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard),
+    display var(--od-duration-fast) allow-discrete,
+    overlay var(--od-duration-fast) allow-discrete;
+
+  // Slides from the trigger's side (set by utils/anchor after flipping).
+  &[data-placement='top'] {
+    translate: 0 0.25rem;
+  }
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  &[data-placement='top']:popover-open {
+    @starting-style {
+      translate: 0 0.25rem;
+    }
+  }
+
+  // Focused when opened with the pointer: the keyboard starts from there.
+  &:focus {
+    outline: none;
+  }
+}
+
+.dropdown_item {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  inline-size: 100%;
+  min-block-size: 2rem;
+  padding: var(--od-space-xs) $item-padding-inline;
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: var(--od-color-text);
+  font: inherit;
+  line-height: var(--od-line-height-tight);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+
+  // The pointer focuses the item it's over: one highlight for both.
+  &:focus {
+    outline: none;
+    background: var(--od-color-surface-hover);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  &.danger {
+    color: var(--od-color-danger);
+
+    &:focus {
+      background: var(--od-color-danger-soft);
+    }
+  }
+
+  &.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  // Lines up with the items that have an icon.
+  .dropdown:has(.dropdown_icon) &:not(:has(.dropdown_icon)) {
+    padding-inline-start: calc(#{$item-padding-inline} + #{$icon-size} + var(--od-space-s));
+  }
+}
+
+.dropdown_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  color: var(--od-color-text-muted);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .dropdown_item.danger &,
+  .dropdown_item[aria-checked='true'] & {
+    color: inherit;
+  }
+}
+
+.dropdown_text {
+  @include od.truncate;
+
+  flex: 1;
+}
+
+.dropdown_hint {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: var(--od-space-m);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.dropdown_separator {
+  block-size: var(--od-border-width-thin);
+  margin: var(--od-space-xs) calc(-1 * var(--od-space-xs));
+  background: var(--od-color-border);
+}
+
+.dropdown_label {
+  @include od.truncate;
+
+  padding: var(--od-space-s) $item-padding-inline var(--od-space-xxs);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+}

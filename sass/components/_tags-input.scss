@@ -1,0 +1,94 @@
+// TagsInput — see docs/components/tags-input.md
+// `.input` box (see _input.scss) whose content wraps: tags, then the draft.
+//
+// Custom properties:
+//   --od-tags-input-tag-bg  default: var(--od-color-surface-raised)
+
+@use '../tools' as od;
+@use 'input';
+
+$tag-height: 1.75rem;
+// Tags sit as far from the box's edge as from its top and bottom.
+$edge: input.edge($tag-height);
+
+.tags-input {
+  padding-inline: $edge;
+
+  > .input_main {
+    flex-wrap: wrap;
+    gap: var(--od-space-xs);
+    padding-block: $edge;
+  }
+
+  &.input > .input_main:first-child {
+    padding-inline-start: 0;
+  }
+
+  // Same rule as the other boxes, against this box's own padding.
+  &.input > .input_icon:first-child,
+  &.input > .input_left:first-child {
+    margin-inline-start: calc((#{$tag-height} - #{input.$icon-size}) / 2);
+  }
+
+  &.input > .input_right:last-child {
+    margin-inline-end: calc((#{$tag-height} - #{input.$icon-size}) / 2);
+  }
+}
+
+.tags-input_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: $tag-height;
+  padding-inline: var(--od-space-s) 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-s);
+  background: var(--od-tags-input-tag-bg, var(--od-color-surface-raised));
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+}
+
+.tags-input_text {
+  @include od.truncate;
+}
+
+.tags-input_remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: var(--od-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  > svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+}
+
+// The draft keeps a usable width and wraps to its own line when needed.
+.tags-input_control {
+  flex: 1 0 6rem;
+  padding-block: var(--od-space-xxs);
+
+  // No tags yet: the draft keeps the usual text inset.
+  &:first-child {
+    padding-inline-start: calc(var(--od-space-m) - #{$edge});
+  }
+}

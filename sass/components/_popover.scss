@@ -1,0 +1,77 @@
+// Popover — see docs/components/popover.md
+//
+// `.popover_trigger` wraps the trigger; `.popover` is the panel, a top-layer
+// popover positioned by script (utils/anchor), fading in with
+// @starting-style: an optional header (Heading, level 3 as in a Panel, with actions), the
+// body, an optional footer.
+//
+// Custom properties:
+//   --od-popover-width       default: 22rem (at most the viewport, minus a margin)
+//   --od-popover-max-height  default: 32rem (then the body scrolls)
+//   --od-popover-padding     default: var(--od-space-m)
+
+$padding: var(--od-popover-padding, var(--od-space-m));
+
+.popover_trigger {
+  // Holds a floating Badge next to the trigger.
+  position: relative;
+  display: inline-flex;
+}
+
+.popover {
+  position: fixed;
+  inset: auto;
+  flex-direction: column;
+  inline-size: min(var(--od-popover-width, 22rem), 100vw - 2 * var(--od-space-m));
+  max-block-size: min(var(--od-popover-max-height, 32rem), 100dvh - 2 * var(--od-space-m));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-color-surface-raised);
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard),
+    display var(--od-duration-fast) allow-discrete,
+    overlay var(--od-duration-fast) allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
+.popover > .popover_header {
+  flex: none;
+  // Compact, as in a Panel.
+  padding: $padding $padding var(--od-space-s);
+}
+
+.popover_body {
+  flex: 1;
+  min-block-size: 0;
+  padding: $padding;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  .popover_header + & {
+    padding-block-start: 0;
+  }
+}
+
+.popover_footer {
+  flex: none;
+  padding: var(--od-space-s) $padding;
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+}

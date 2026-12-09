@@ -1,0 +1,35 @@
+// GridItem — see docs/components/grid-item.md
+//
+// `.sticky`: stays in view while the rest of the grid scrolls (a side card),
+// under the Page's sticky header.
+//
+// Custom properties (set by the `span-cols` / `span-rows` props):
+//   --od-grid-item-cols  default: 1
+//   --od-grid-item-rows  default: 1
+
+@use '../tools' as od;
+
+.grid-item {
+  grid-column: span var(--od-grid-item-cols, 1);
+  grid-row: span var(--od-grid-item-rows, 1);
+  min-inline-size: 0;
+
+  &.sticky {
+    position: sticky;
+    inset-block-start: var(--od-page-sticky-offset, var(--od-page-sticky-offset-default, 0));
+    align-self: start;
+  }
+
+  @include od.down(tablet) {
+    grid-column: 1 / -1;
+
+    // One column: nothing to stay beside.
+    &.sticky {
+      position: static;
+    }
+  }
+
+  @container (width < 36rem) {
+    grid-column: 1 / -1;
+  }
+}

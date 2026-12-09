@@ -1,0 +1,13 @@
+// Confirm — see docs/components/confirm.md
+//
+// A centered, non-dismissible Modal asking a yes / no question: a message, then Cancel and Confirm
+// buttons in the footer. Most of its look comes from Modal.
+//
+// Custom properties: none (see Modal's).
+
+@use '../tools' as od;
+
+.confirm_message {
+  margin: 0;
+  color: var(--od-color-text-muted);
+}

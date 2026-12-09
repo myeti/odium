@@ -1,0 +1,18 @@
+// Code — see docs/components/code.md
+// Inline code: the native `<code>`, no class or component. Monospaced, on a
+// subtle tint, wrapping inside long words. Not inside `<pre>` (blocks of code,
+// e.g. CodeBlock). Zero specificity: any class overrides it.
+
+:where(code:not(pre code)) {
+  padding: 0.0625rem var(--od-space-xs);
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-s);
+  background: var(--od-color-surface-hover);
+  color: var(--od-color-text);
+  font-family: var(--od-font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+  // Code reads left to right, even in RTL text.
+  unicode-bidi: isolate;
+  direction: ltr;
+}

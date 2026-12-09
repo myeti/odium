@@ -1,0 +1,94 @@
+// Tones: the style and appearance modifiers shared by Button and other
+// components (Panel, Heading, inputs, Announcement…).
+//
+//   Styles (the color):       .main .danger .warn .success .invert
+//   Appearances (how it's applied, per component): default, .soft, .plain
+//
+// `--od-tone` (the color) and `--od-tone-on` (text on a solid tone) are
+// registered as non-inheriting (base/_properties.scss): a tone applies to its
+// element only, never to the components inside it.
+
+// Sets the element's tone: `$default` without a style modifier.
+@mixin tones($default: var(--od-color-text-muted)) {
+  --od-tone: #{$default};
+  // Reads dark on the light colors of the dark theme and light on the dark
+  // colors of the light theme, with AA contrast either way.
+  --od-tone-on: var(--od-color-surface);
+
+  &.main {
+    --od-tone: var(--od-color-primary);
+  }
+
+  &.danger {
+    --od-tone: var(--od-color-danger);
+  }
+
+  &.warn {
+    --od-tone: var(--od-color-warning);
+  }
+
+  &.success {
+    --od-tone: var(--od-color-success);
+  }
+
+  // The theme's text color: light in the dark theme, dark in the light one.
+  &.invert {
+    --od-tone: var(--od-color-text);
+  }
+}
+
+// The tone mixed into the background, per theme (--od-tint-*).
+@function tint($level: base) {
+  @return color-mix(in srgb, var(--od-tone) var(--od-tint-#{$level}), transparent);
+}
+
+// Default appearance: border and text in the tone, tinted background.
+@mixin tone-outline($interactive: false) {
+  border-color: var(--od-tone);
+  background: tint(base);
+  color: var(--od-tone);
+
+  @if $interactive {
+    &:hover {
+      background: tint(hover);
+    }
+
+    &:active {
+      background: tint(active);
+    }
+  }
+}
+
+// `.soft`: tinted background, text in the tone, no border.
+@mixin tone-soft($interactive: false) {
+  border-color: transparent;
+  background: tint(base);
+  color: var(--od-tone);
+
+  @if $interactive {
+    &:hover {
+      background: tint(hover);
+    }
+
+    &:active {
+      background: tint(active);
+    }
+  }
+}
+
+// `.plain`: solid tone, contrasting text, no border.
+@mixin tone-plain($interactive: false) {
+  border-color: transparent;
+  background: var(--od-tone);
+  color: var(--od-tone-on);
+
+  @if $interactive {
+    &:hover {
+      background: color-mix(in srgb, var(--od-tone) 88%, var(--od-tone-on));
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--od-tone) 78%, var(--od-tone-on));
+    }
+  }
+}

@@ -1,0 +1,37 @@
+// NotificationGroup — see docs/components/notification-group.md
+//
+// A labelled group of NotificationItems in a NotificationList ("Today",
+// "Earlier"…). Its small label sticks to the top while its items scroll.
+//
+// Custom properties:
+//   --od-notification-group-bg  label background (it covers the scrolled items),
+//                               default: var(--od-panel-bg, var(--od-color-surface))
+
+@use '../tools' as od;
+
+.notification-group {
+  // Separates groups; the first one is under the list's header rule.
+  & + & {
+    border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  }
+}
+
+.notification-group_label {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--od-space-xs) var(--od-space-m);
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+  background: var(--od-notification-group-bg, var(--od-panel-bg, var(--od-color-surface)));
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+  text-transform: uppercase;
+}
+
+.notification-group_items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

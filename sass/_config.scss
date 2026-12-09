@@ -1,0 +1,48 @@
+@use 'sass:list';
+
+// Compile-time configuration. Every variable is `!default`, so it can be
+// overridden with `@use 'odium/sass' with (...)`.
+
+// Themes to emit. Remove one to ship a single theme.
+$themes: (dark, light) !default;
+
+// Theme applied on :root. Others apply under [data-theme='<name>'].
+// `auto`: follows the system (prefers-color-scheme) between `dark` and
+// `light`, both still available under [data-theme].
+$default-theme: dark !default;
+
+// Brand color. Each theme derives its primary color from it at a fixed
+// lightness, so text and controls keep their contrast whatever the hue (and
+// its soft tint and the focus ring from the primary). Also settable at
+// runtime: `--od-color-brand` on :root.
+$brand: #3d51d7 !default;
+
+// Densities selectable at runtime with [data-density='<name>'] on <html>, as
+// a factor of the browser default font size. Everything is in rem, so the
+// whole UI scales. Without the attribute: $root-font-size.
+$densities: (
+  compact: 0.875,
+  comfortable: 1,
+) !default;
+
+// Mobile-first breakpoints (min-width). In rem: media queries resolve rem
+// against the browser's default font size, not the scaled root below.
+$breakpoints: (
+  mobile: 0,
+  tablet: 48rem,
+  desktop: 64rem,
+) !default;
+
+// Root font-size, as a factor of the browser default (16px): 0.875 = 14px.
+// Every size in Odium is in rem, so this sets the density of the whole UI.
+$root-font-size: 0.875 !default;
+
+// Extra scaling of the root font-size per breakpoint, for large screens,
+// e.g. (desktop: 1.25). None by default.
+$font-scale: () !default;
+
+@if $default-theme == auto and not (list.index($themes, dark) and list.index($themes, light)) {
+  @error 'odium: $default-theme `auto` needs both `dark` and `light` in $themes.';
+} @else if $default-theme != auto and not list.index($themes, $default-theme) {
+  @error 'odium: $default-theme `#{$default-theme}` is not in $themes `#{$themes}`.';
+}

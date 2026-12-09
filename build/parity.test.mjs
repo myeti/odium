@@ -1,0 +1,418 @@
+// Vue ↔ React parity: both implementations must render the same markup.
+// Renders every case with both builds (dist/) on the server and compares the
+// HTML, ignoring what legitimately differs: generated ids and the attributes
+// pointing to them, attribute order, and boolean attribute spelling.
+//
+//   npm test   (builds first)
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { createElement as r } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createSSRApp, h as v } from 'vue'
+import { renderToString } from '@vue/server-renderer'
+import * as R from '../dist/react/index.js'
+import * as V from '../dist/vue/index.js'
+
+// Attributes holding generated ids (or framework-specific bookkeeping).
+const ignored = new Set([
+  'id',
+  'for',
+  'name',
+  'popovertarget',
+  'aria-labelledby',
+  'aria-describedby',
+  'aria-controls',
+  'aria-activedescendant',
+  'aria-owns',
+  'list',
+  'form',
+  'headers',
+  'data-v-app',
+])
+
+function normalizeTag(tag) {
+  const match = tag.match(/^<([a-zA-Z][\w-]*)([\s\S]*?)(\/?)>$/)
+  if (!match) return tag
+  const [, name, rest] = match
+  const attrs = []
+  for (const [, key, , value = ''] of rest.matchAll(/([^\s=/]+)(="([^"]*)")?/g)) {
+    const k = key.toLowerCase()
+    if (ignored.has(k)) continue
+    // Vue writes an empty `style` attribute when there's no style.
+    if (k === 'style' && value === '') continue
+    // React writes `inputMode`, `tabIndex`…; Vue writes `value` for `value=""`.
+    attrs.push(value === '' ? k : `${k}="${value.replace(/;\s*$/, '').replace(/:\s*/g, ':').replace(/;\s*/g, ';')}"`)
+  }
+  attrs.sort()
+  return `<${name.toLowerCase()}${attrs.length ? ' ' + attrs.join(' ') : ''}>`
+}
+
+function normalize(html) {
+  return (
+    html
+      .replace(/<!--[\s\S]*?-->/g, '')
+      // React 19 adds resource hints for images.
+      .replace(/<link rel="preload"[^>]*>/g, '')
+      .replace(/<\/(input|img|path|br|hr|circle|rect|line|polyline|stop)>/g, '')
+      .replace(/<[a-zA-Z][^<>]*>/g, normalizeTag)
+      .replace(/>\s+</g, '><')
+      // Whitespace before a tag (template formatting) collapses in the browser.
+      .replace(/\s+</g, '<')
+  )
+}
+
+const react = (Component, props = {}, ...children) => renderToStaticMarkup(r(Component, props, ...children))
+const vue = async (Component, props = {}, slots) =>
+  renderToString(createSSRApp({ render: () => v(Component, props, slots) }))
+
+// [name, react render, vue render]
+const cases = [
+  [
+    'Button',
+    () => react(R.Button, { main: true, plain: true, small: true }, 'Save'),
+    () => vue(V.Button, { main: true, plain: true, small: true }, () => 'Save'),
+  ],
+  [
+    'Button (link)',
+    () => react(R.Button, { to: '/x', soft: true }, 'Go'),
+    () => vue(V.Button, { to: '/x', soft: true }, () => 'Go'),
+  ],
+  [
+    'Heading',
+    () => react(R.Heading, { title: 'T', subtitle: 'S', level: 3, right: 'R', success: true, soft: true }),
+    () => vue(V.Heading, { title: 'T', subtitle: 'S', level: 3, success: true, soft: true }, { right: () => 'R' }),
+  ],
+  [
+    'PageHeader',
+    () => react(R.PageHeader, { title: 'T', subtitle: 'S', left: 'L', center: 'C', right: 'R', end: 'E' }),
+    () =>
+      vue(
+        V.PageHeader,
+        { title: 'T', subtitle: 'S' },
+        { left: () => 'L', center: () => 'C', right: () => 'R', end: () => 'E' },
+      ),
+  ],
+  [
+    'Panel',
+    () => react(R.Panel, { title: 'T', subtitle: 'S', header: 'H', footer: 'F', main: true }, 'Body'),
+    () =>
+      vue(
+        V.Panel,
+        { title: 'T', subtitle: 'S', main: true },
+        { header: () => 'H', footer: () => 'F', default: () => 'Body' },
+      ),
+  ],
+  [
+    'Grid',
+    () => react(R.Grid, { cols: 3 }, r(R.GridItem, { spanCols: 2 }, 'x')),
+    () => vue(V.Grid, { cols: 3 }, () => v(V.GridItem, { spanCols: 2 }, () => 'x')),
+  ],
+  [
+    'Brand',
+    () => react(R.Brand, { title: 'Acme', subtitle: 'Admin', logo: '/l.svg' }),
+    () => vue(V.Brand, { title: 'Acme', subtitle: 'Admin', logo: '/l.svg' }),
+  ],
+  [
+    'UserCard',
+    () => react(R.UserCard, { username: 'Ada Lovelace', email: 'a@b.c' }),
+    () => vue(V.UserCard, { username: 'Ada Lovelace', email: 'a@b.c' }),
+  ],
+  [
+    'Nav',
+    () =>
+      react(
+        R.Nav,
+        {},
+        r(
+          R.NavGroup,
+          { label: 'G' },
+          r(R.NavItem, { title: 'A', to: '/a', tag: '2' }),
+          r(R.NavItem, { title: 'P' }, r(R.NavItem, { title: 'C', to: '/c' })),
+        ),
+      ),
+    () =>
+      vue(V.Nav, {}, () =>
+        v(V.NavGroup, { label: 'G' }, () => [
+          v(V.NavItem, { title: 'A', to: '/a', tag: '2' }),
+          v(V.NavItem, { title: 'P' }, () => v(V.NavItem, { title: 'C', to: '/c' })),
+        ]),
+      ),
+  ],
+  [
+    'Field + StringInput',
+    () => react(R.Field, { label: 'L', hint: 'H' }, r(R.StringInput, { required: true, main: true })),
+    () => vue(V.Field, { label: 'L', hint: 'H' }, () => v(V.StringInput, { required: true, main: true })),
+  ],
+  ['NumberInput', () => react(R.NumberInput, { min: 0, max: 5 }), () => vue(V.NumberInput, { min: 0, max: 5 })],
+  [
+    'SelectInput',
+    () => react(R.SelectInput, { options: ['a', 'b'], placeholder: 'Pick' }),
+    () => vue(V.SelectInput, { options: ['a', 'b'], placeholder: 'Pick' }),
+  ],
+  [
+    'Checkboxes',
+    () => react(R.Checkboxes, { options: ['a', 'b'], defaultValue: ['a'] }),
+    () => vue(V.Checkboxes, { options: ['a', 'b'], modelValue: ['a'] }),
+  ],
+  [
+    'ToggleInput',
+    () => react(R.ToggleInput, { options: ['a', 'b'], defaultValue: 'a' }),
+    () => vue(V.ToggleInput, { options: ['a', 'b'], modelValue: 'a' }),
+  ],
+  ['SliderInput', () => react(R.SliderInput, { defaultValue: 40 }), () => vue(V.SliderInput, { modelValue: 40 })],
+  ['TagsInput', () => react(R.TagsInput, { defaultValue: ['x'] }), () => vue(V.TagsInput, { modelValue: ['x'] })],
+  [
+    'ColorInput',
+    () => react(R.ColorInput, { defaultValue: '#336699' }),
+    () => vue(V.ColorInput, { modelValue: '#336699' }),
+  ],
+  [
+    'Announcement',
+    () => react(R.Announcement, { title: 'T', warn: true }, 'Message'),
+    () => vue(V.Announcement, { title: 'T', warn: true }, () => 'Message'),
+  ],
+  [
+    'ProgressBar',
+    () => react(R.ProgressBar, { value: 40, label: 'Upload' }),
+    () => vue(V.ProgressBar, { value: 40, label: 'Upload' }),
+  ],
+  [
+    'ProgressCircle',
+    () => react(R.ProgressCircle, { value: 40, 'aria-label': 'Done' }),
+    () => vue(V.ProgressCircle, { value: 40, 'aria-label': 'Done' }),
+  ],
+  ['Loader', () => react(R.Loader, { size: 'small' }), () => vue(V.Loader, { size: 'small' })],
+  [
+    'Breadcrumb',
+    () => react(R.Breadcrumb, { items: [{ label: 'Home', to: '/' }, { label: 'Here' }] }),
+    () => vue(V.Breadcrumb, { items: [{ label: 'Home', to: '/' }, { label: 'Here' }] }),
+  ],
+  [
+    'QuickMenu',
+    () =>
+      react(R.QuickMenu, {
+        items: [
+          { id: 'a', label: 'A' },
+          { id: 'b', label: 'B', level: 3 },
+        ],
+      }),
+    () =>
+      vue(V.QuickMenu, {
+        items: [
+          { id: 'a', label: 'A' },
+          { id: 'b', label: 'B', level: 3 },
+        ],
+      }),
+  ],
+  [
+    'QuickMenu (collecting)',
+    () => react(R.QuickMenu, { title: 'Contents' }),
+    () => vue(V.QuickMenu, { title: 'Contents' }),
+  ],
+  [
+    'Page (aside)',
+    () => react(R.Page, { aside: 'A' }, 'Body'),
+    () => vue(V.Page, {}, { aside: () => 'A', default: () => 'Body' }),
+  ],
+  ['Pagination', () => react(R.Pagination, { page: 5, pages: 20 }), () => vue(V.Pagination, { page: 5, pages: 20 })],
+  [
+    'Table',
+    () => react(R.Table, { columns: [{ key: 'a', label: 'A', sortable: true }], rows: [{ id: 1, a: 'x' }] }),
+    () => vue(V.Table, { columns: [{ key: 'a', label: 'A', sortable: true }], rows: [{ id: 1, a: 'x' }] }),
+  ],
+  [
+    'List',
+    () => react(R.List, { divided: true }, r(R.ListItem, { title: 'T', subtitle: 'S', meta: 'M' })),
+    () => vue(V.List, { divided: true }, () => v(V.ListItem, { title: 'T', subtitle: 'S', meta: 'M' })),
+  ],
+  [
+    'StatCard',
+    () => react(R.StatCard, { label: 'Revenue', value: '€12K', delta: 4.2 }),
+    () => vue(V.StatCard, { label: 'Revenue', value: '€12K', delta: 4.2 }),
+  ],
+  ['Disclosure', () => react(R.Disclosure, { title: 'Q' }, 'A'), () => vue(V.Disclosure, { title: 'Q' }, () => 'A')],
+  [
+    'NotificationItem',
+    () => react(R.NotificationItem, { title: 'T', message: 'M', new: true }),
+    () => vue(V.NotificationItem, { title: 'T', message: 'M', new: true }),
+  ],
+  [
+    'Tooltip',
+    () => react(R.Tooltip, { text: 'Tip' }, r('button', {}, 'B')),
+    () => vue(V.Tooltip, { text: 'Tip' }, () => v('button', {}, 'B')),
+  ],
+  [
+    'Modal',
+    () => react(R.Modal, { title: 'T', footer: 'F' }, 'Body'),
+    () => vue(V.Modal, { title: 'T' }, { footer: () => 'F', default: () => 'Body' }),
+  ],
+  [
+    'Confirm',
+    () => react(R.Confirm, { title: 'T', message: 'M', danger: true }),
+    () => vue(V.Confirm, { title: 'T', message: 'M', danger: true }),
+  ],
+  [
+    'Toast',
+    () => react(R.Toast, { title: 'T', message: 'M', success: true }),
+    () => vue(V.Toast, { title: 'T', message: 'M', success: true }),
+  ],
+  [
+    'Tabs',
+    () => react(R.Tabs, { defaultValue: 'a' }, r(R.Tab, { name: 'a', title: 'A' }, 'Panel A')),
+    () => vue(V.Tabs, { modelValue: 'a' }, () => v(V.Tab, { name: 'a', title: 'A' }, () => 'Panel A')),
+  ],
+  [
+    'Dropdown',
+    () => react(R.Dropdown, { label: 'Menu' }, r(R.DropdownItem, {}, 'Edit')),
+    () => vue(V.Dropdown, { label: 'Menu' }, () => v(V.DropdownItem, {}, () => 'Edit')),
+  ],
+  [
+    'NotificationList',
+    () =>
+      react(
+        R.NotificationList,
+        { title: 'Inbox' },
+        r(R.NotificationGroup, { label: 'Today' }, r(R.NotificationItem, { title: 'T' })),
+      ),
+    () =>
+      vue(V.NotificationList, { title: 'Inbox' }, () =>
+        v(V.NotificationGroup, { label: 'Today' }, () => v(V.NotificationItem, { title: 'T' })),
+      ),
+  ],
+  [
+    'PricingCard',
+    () => react(R.PricingCard, { name: 'Pro', price: '€29', period: '/ month', features: ['A', 'B'], featured: true }),
+    () => vue(V.PricingCard, { name: 'Pro', price: '€29', period: '/ month', features: ['A', 'B'], featured: true }),
+  ],
+  [
+    'ActionCard',
+    () => react(R.ActionCard, { title: 'T', description: 'D', to: '/x' }),
+    () => vue(V.ActionCard, { title: 'T', description: 'D', to: '/x' }),
+  ],
+  [
+    'ColumnChart',
+    () => react(R.ColumnChart, { labels: ['a', 'b'], series: [{ name: 'S', values: [1, 2] }] }),
+    () => vue(V.ColumnChart, { labels: ['a', 'b'], series: [{ name: 'S', values: [1, 2] }] }),
+  ],
+  [
+    'LineChart',
+    () => react(R.LineChart, { labels: ['a', 'b'], series: [{ name: 'S', values: [1, 2] }] }),
+    () => vue(V.LineChart, { labels: ['a', 'b'], series: [{ name: 'S', values: [1, 2] }] }),
+  ],
+  [
+    'MetricCard',
+    () =>
+      react(R.MetricCard, {
+        label: 'Memory',
+        value: '2.2 GB',
+        total: '7.6 GB',
+        progress: 29,
+        caption: 'c',
+        warn: true,
+      }),
+    () =>
+      vue(V.MetricCard, { label: 'Memory', value: '2.2 GB', total: '7.6 GB', progress: 29, caption: 'c', warn: true }),
+  ],
+  [
+    'Tag',
+    () => react(R.Tag, { label: 'Design', soft: true, removable: true }),
+    () => vue(V.Tag, { label: 'Design', soft: true, removable: true }),
+  ],
+  [
+    'CodeBlock',
+    () => react(R.CodeBlock, { code: 'a\nb', title: 'f.ts', language: 'ts', lineNumbers: true }),
+    () => vue(V.CodeBlock, { code: 'a\nb', title: 'f.ts', language: 'ts', lineNumbers: true }),
+  ],
+  [
+    'Quote',
+    () => react(R.Quote, { author: 'A', source: 'S' }, 'Q'),
+    () => vue(V.Quote, { author: 'A', source: 'S' }, () => 'Q'),
+  ],
+  ['Combobox', () => react(R.Combobox, { options: ['a', 'b'] }), () => vue(V.Combobox, { options: ['a', 'b'] })],
+  [
+    'Combobox (multiple)',
+    () => react(R.Combobox, { options: [{ label: 'A', value: 'a' }], multiple: true, defaultValue: ['a'] }),
+    () => vue(V.Combobox, { options: [{ label: 'A', value: 'a' }], multiple: true, modelValue: ['a'] }),
+  ],
+  [
+    'CommandPalette',
+    () => react(R.CommandPalette, { items: [{ id: 'a', label: 'Open', group: 'G', shortcut: ['⌘', 'O'] }] }),
+    () => vue(V.CommandPalette, { items: [{ id: 'a', label: 'Open', group: 'G', shortcut: ['⌘', 'O'] }] }),
+  ],
+  [
+    'Avatar',
+    () => react(R.Avatar, { name: 'Ada Lovelace', status: 'online', size: 'large' }),
+    () => vue(V.Avatar, { name: 'Ada Lovelace', status: 'online', size: 'large' }),
+  ],
+  [
+    'AvatarGroup',
+    () => react(R.AvatarGroup, { items: [{ name: 'A B' }, { name: 'C D' }, { name: 'E F' }], max: 2, label: 'Team' }),
+    () => vue(V.AvatarGroup, { items: [{ name: 'A B' }, { name: 'C D' }, { name: 'E F' }], max: 2, label: 'Team' }),
+  ],
+  [
+    'Badge',
+    () => react(R.Badge, { count: 120, danger: true, plain: true, floating: true, hiddenText: 'unread' }),
+    () => vue(V.Badge, { count: 120, danger: true, plain: true, floating: true, hiddenText: 'unread' }),
+  ],
+  [
+    'Badge (label)',
+    () => react(R.Badge, { label: 'Paid', success: true, dot: true }),
+    () => vue(V.Badge, { label: 'Paid', success: true, dot: true }),
+  ],
+  [
+    'EmptyState',
+    () => react(R.EmptyState, { title: 'T', description: 'D', small: true, actions: 'A' }),
+    () => vue(V.EmptyState, { title: 'T', description: 'D', small: true }, { actions: () => 'A' }),
+  ],
+  [
+    'Toolbar',
+    () => react(R.Toolbar, { label: 'Filters', small: true, end: 'E' }, 'S'),
+    () => vue(V.Toolbar, { label: 'Filters', small: true }, { default: () => 'S', end: () => 'E' }),
+  ],
+  [
+    'Popover',
+    () => react(R.Popover, { title: 'T', label: 'Open', actions: 'A', footer: 'F' }, 'Body'),
+    () =>
+      vue(V.Popover, { title: 'T', label: 'Open' }, { actions: () => 'A', footer: () => 'F', default: () => 'Body' }),
+  ],
+  [
+    'DescriptionList',
+    () => react(R.DescriptionList, { columns: 2, inline: true }, r(R.DescriptionItem, { label: 'L', value: 'V' })),
+    () => vue(V.DescriptionList, { columns: 2, inline: true }, () => v(V.DescriptionItem, { label: 'L', value: 'V' })),
+  ],
+  [
+    'GridItem (sticky)',
+    () => react(R.GridItem, { sticky: true, spanCols: 4 }, 'x'),
+    () => vue(V.GridItem, { sticky: true, spanCols: 4 }, () => 'x'),
+  ],
+  ['StringInput (small)', () => react(R.StringInput, { small: true }), () => vue(V.StringInput, { small: true })],
+  [
+    'MainMenu',
+    () => react(R.MainMenu, { retracted: true }, 'Nav'),
+    () => vue(V.MainMenu, { retracted: true }, () => 'Nav'),
+  ],
+  [
+    'DonutChart',
+    () =>
+      react(R.DonutChart, {
+        items: [
+          { label: 'a', value: 1 },
+          { label: 'b', value: 3 },
+        ],
+      }),
+    () =>
+      vue(V.DonutChart, {
+        items: [
+          { label: 'a', value: 1 },
+          { label: 'b', value: 3 },
+        ],
+      }),
+  ],
+]
+
+for (const [name, renderReact, renderVue] of cases) {
+  test(name, async () => {
+    assert.equal(normalize(renderReact()), normalize(await renderVue()))
+  })
+}

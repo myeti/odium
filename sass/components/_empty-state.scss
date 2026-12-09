@@ -1,0 +1,70 @@
+// EmptyState — see docs/components/empty-state.md
+//
+// What fills a page, a panel, a table or a list that has nothing to show
+// yet: an icon, a title, a description and actions, centered. `.small` for
+// tight places (a table body, a dropdown).
+//
+// Custom properties:
+//   --od-empty-state-icon-size  default: 2.5rem (1.75rem small)
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--od-space-s);
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  padding: var(--od-space-xxl) var(--od-space-l);
+  text-align: center;
+
+  &.small {
+    --od-empty-state-icon-size: 1.75rem;
+
+    gap: var(--od-space-xs);
+    padding: var(--od-space-l) var(--od-space-m);
+  }
+}
+
+// In a soft circle.
+.empty-state_icon {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--od-empty-state-icon-size, 2.5rem) * 1.8);
+  block-size: calc(var(--od-empty-state-icon-size, 2.5rem) * 1.8);
+  margin-block-end: var(--od-space-xs);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-surface-hover);
+  color: var(--od-color-text-muted);
+
+  > img,
+  > svg {
+    inline-size: var(--od-empty-state-icon-size, 2.5rem);
+    block-size: var(--od-empty-state-icon-size, 2.5rem);
+  }
+}
+
+.empty-state_title {
+  margin: 0;
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-l);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+
+  .empty-state.small & {
+    font-size: var(--od-font-size-m);
+  }
+}
+
+.empty-state_description {
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.empty-state_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--od-space-s);
+  margin-block-start: var(--od-space-s);
+}

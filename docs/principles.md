@@ -1,0 +1,99 @@
+# Principles and design values
+
+What Odium is for, the rules it follows, and the visual language behind its
+tokens. The demo's **Foundations** page shows the same values live, in the
+current theme, density and direction.
+
+## Goals
+
+- **Dashboards, nothing else.** Dense, data-heavy screens used all day: menus,
+  tables, forms, charts, feedback. Not marketing pages.
+- **Self-sufficient.** An app built with Odium needs no CSS of its own for
+  layout, spacing or typography. The demo is the proof: it has no stylesheet
+  besides `@use 'odium/sass'`.
+- **One look, three ways to use it.** SCSS is the source of truth; Vue and
+  React render the **same markup** (checked by a test), and plain HTML with
+  the classes works for everything that needs no script.
+
+## Rules
+
+| Rule               | What it means                                                                                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accessible         | WCAG 2.2 AA in both themes: semantic HTML first, ARIA patterns from the APG, full keyboard use, visible focus, never color alone, 1.5rem targets, reduced motion respected.                                   |
+| RTL-able           | Logical properties only (`inline` / `block`), never `left` / `right`; directional icons mirror; ←/→ follow the reading direction.                                                                             |
+| Responsive         | Mobile first, three breakpoints (`mobile`, `tablet` 48rem, `desktop` 64rem), and container queries so a component adapts to its box, not only to the screen.                                                  |
+| Platform first     | Native elements and APIs before script: `<dialog>`, `popover`, `<details>`, form validation, CSS anchor positioning, `@starting-style`, registered properties, cascade layers. No polyfills: latest browsers. |
+| HTML, not wrappers | A component exists when it brings structure or behavior. A native element that only needs a look gets styles, not a component: `<code>`, `<form class="form">`, `.text`, `.stack`.                            |
+| Tokens only        | Every value is a custom property (`--od-*`): spacing, radius, colors, shadows, type, motion. No raw values in components.                                                                                     |
+| `rem` only         | Everything scales with the root font size (the density), so the whole UI zooms as one.                                                                                                                        |
+| Overridable        | All CSS lives in the `odium` cascade layer: any unlayered CSS of the app wins, whatever its specificity.                                                                                                      |
+| Plain class names  | Revisited BEM — `.block_element` and separate modifiers (`.active`, `.small`) — without a prefix. Only custom properties are prefixed (`--od-`).                                                              |
+| Dependency-free    | No runtime dependency beyond Vue or React; charts are drawn by Odium. Dependencies are kept on their latest versions.                                                                                         |
+
+See [Conventions](./conventions.md) for the details of naming, files and
+components.
+
+## Design values
+
+### Character
+
+Calm and compact: **dark greys** by default (a light theme too), content on
+slightly raised surfaces, **one accent color**, status colors only for
+status. Elevation comes from soft shadows rather than heavy borders; corners
+are small; spacing is tight but regular.
+
+### Density
+
+The root font size is **14px** (`compact`, the default) or 16px
+(`comfortable`); every size is in `rem`. Text is `1rem`, controls are
+`2.5rem` high (`2rem` when small).
+
+### Spacing
+
+A short scale, about doubling: `xxs` 0.125 · `xs` 0.25 · `s` 0.5 · `m` 1 ·
+`l` 1.5 · `xl` 2 · `xxl` 3 (rem). `s` separates items in a row, `m` blocks in
+a column and paddings, `l` panels and page padding, `xl`–`xxl` sections.
+
+### Radius
+
+Small: `s` 0.25rem (tags, inner buttons), `m` 0.375rem (controls, buttons,
+menus), `l` 0.5rem (panels, dialogs, popovers), `full` (pills, avatars).
+
+### Elevation
+
+Three shadows, darker in the dark theme: `s` (cards at rest), `m` (panels,
+the main menu), `l` (popovers, dropdowns, dialogs, toasts). `s-center` is `s`
+without offset, for selected items.
+
+### Color
+
+| Role     | Tokens                                                      | Use                                                                   |
+| -------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| Surfaces | `bg`, `surface`, `surface-raised`, `surface-hover`, `field` | The page, panels, popups, hovered rows, control backgrounds           |
+| Lines    | `border`, `border-strong`                                   | Separators and outlines; control borders                              |
+| Text     | `text`, `text-muted`                                        | Content; secondary text (still AA)                                    |
+| Accent   | `primary`, `primary-soft`, `focus`                          | Links, current items, main buttons; derived from **one brand color**  |
+| Status   | `success`, `warning`, `danger`, `danger-soft`               | States only, always with an icon or a label                           |
+| Data     | `chart-1` … `chart-6`                                       | Categorical series, validated for color-vision deficiencies, in order |
+
+The **brand color** (`$brand`, or `--od-color-brand` at runtime) sets the
+primary of both themes at a fixed lightness, so any hue keeps every pairing
+AA — see [Theming](./theming.md).
+
+Tones reuse these colors everywhere the same way: a style (`main`, `danger`,
+`warn`, `success`, `invert`) and an appearance (default, `soft`, `plain`).
+
+### Typography
+
+One sans family (Inter, then the system's) and one mono. Sizes `xxs` 0.7 ·
+`xs` 0.8 · `s` 0.9 · `m` 1 · `l` 1.15 · `xl` 1.4 · `xxl` 1.75 (rem); weights
+regular, medium (buttons, labels), semibold (titles); line heights 1.5 for
+text, 1.25 for UI.
+
+### Motion
+
+Short and functional: `fast` 120ms (hover, color), `base` 200ms (opening,
+sliding), one easing (`cubic-bezier(0.2, 0, 0, 1)`). Under reduced motion,
+every duration becomes 0.
+
+All values: [Tokens](./tokens.md).

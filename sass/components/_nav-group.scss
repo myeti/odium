@@ -1,0 +1,45 @@
+// NavGroup — see docs/components/nav-group.md
+
+@use '../tools' as od;
+@use 'nav-item';
+
+.nav-group {
+  & + & {
+    margin-block-start: var(--od-space-m);
+  }
+
+  // Retracted: the label is hidden, groups are separated by a rule instead.
+  .main-menu.retracted & + &::before {
+    content: '';
+    display: block;
+    block-size: var(--od-border-width-thin);
+    margin: 0 nav-item.$padding-inline var(--od-space-s);
+    background: var(--od-color-border);
+  }
+}
+
+.nav-group_label {
+  @include od.truncate;
+
+  display: block;
+  // Aligned with the items' icons.
+  padding: var(--od-space-s) nav-item.$padding-inline var(--od-space-xs);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xxs);
+  font-weight: var(--od-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  .main-menu.retracted & {
+    @include od.visually-hidden;
+  }
+}
+
+.nav-group_list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

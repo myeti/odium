@@ -1,0 +1,27 @@
+// NumberInput — see docs/components/number-input.md
+// Uses the shared `.input` box (see _input.scss); the stepper buttons are
+// `.input_button`s.
+
+@use 'input';
+
+// Native spinners are replaced by the stepper (arrow keys still work).
+.number-input_control {
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
+
+// −/+ segment at the edge, separated from the value by a full-height rule.
+.number-input_stepper {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  padding-inline-start: input.edge(input.$button-size);
+  border-inline-start: var(--od-border-width-thin) solid var(--od-color-border);
+}

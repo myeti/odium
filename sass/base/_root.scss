@@ -1,0 +1,74 @@
+// Emits top-level CSS custom properties (--od-*).
+
+@use 'sass:map';
+@use '../config';
+@use '../tokens';
+@use '../themes';
+
+@mixin -vars($group, $map) {
+  @each $key, $value in $map {
+    --od-#{$group}-#{$key}: #{$value};
+  }
+}
+
+@mixin -theme($name) {
+  $theme: map.get(themes.$all, $name);
+
+  color-scheme: map.get($theme, scheme);
+
+  @include -vars(color, map.get($theme, colors));
+  @include -vars(shadow, map.get($theme, shadows));
+  @include -vars(tint, map.get($theme, tints));
+}
+
+:root {
+  --od-color-brand: #{config.$brand};
+
+  @include -vars(space, tokens.$spacing);
+  @include -vars(radius, tokens.$radius);
+  @include -vars(border-width, tokens.$border-width);
+  @include -vars(font, tokens.$font-family);
+  @include -vars(font-size, tokens.$font-size);
+  @include -vars(font-weight, tokens.$font-weight);
+  @include -vars(line-height, tokens.$line-height);
+  @include -vars(duration, tokens.$duration);
+  @include -vars(easing, tokens.$easing);
+
+  @if config.$default-theme == auto {
+    @include -theme(dark);
+  } @else {
+    @include -theme(config.$default-theme);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @each $key, $value in tokens.$duration {
+      --od-duration-#{$key}: 0ms;
+    }
+  }
+}
+
+@if config.$default-theme == auto {
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      @include -theme(light);
+    }
+  }
+}
+
+@each $name in config.$themes {
+  @if $name != config.$default-theme {
+    [data-theme='#{$name}'] {
+      @include -theme($name);
+    }
+  }
+}
+
+// More contrast when the user asks for it: control-strength borders, no muted
+// text.
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --od-color-border: var(--od-color-border-strong);
+    --od-color-text-muted: var(--od-color-text);
+  }
+}

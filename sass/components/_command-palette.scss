@@ -1,0 +1,338 @@
+// CommandPalette — see docs/components/command-palette.md
+//
+// A ⌘K command menu: a native <dialog> opened with showModal() (top layer,
+// inert background, Escape) holding a search row, a listbox of options
+// grouped under labels, an empty message and a footer of keyboard hints.
+// Horizontally centered near the top of the viewport; full width but a small
+// margin on mobile. Fades and slides in and out with @starting-style +
+// allow-discrete; instant under reduced motion.
+//
+// Custom properties:
+//   --od-command-palette-width       default: 40rem
+//   --od-command-palette-offset      default: min(10dvh, 6rem) — space above, from `tablet` up
+//   --od-command-palette-max-height  default: min(24rem, 60dvh) — of the list, which then scrolls
+//   --od-command-palette-bg          default: var(--od-color-surface-raised)
+//   --od-command-palette-backdrop    default: the background color at 60%, blurred
+
+@use '../tools' as od;
+
+$margin: var(--od-space-s);
+$margin-wide: var(--od-space-xl);
+$offset: var(--od-command-palette-offset, min(10dvh, 6rem));
+$width: var(--od-command-palette-width, 40rem);
+$padding-inline: var(--od-space-m);
+$option-padding-inline: var(--od-space-s);
+$icon-size: 1rem;
+$transition:
+  opacity var(--od-duration-base) var(--od-easing-standard),
+  translate var(--od-duration-base) var(--od-easing-standard),
+  display var(--od-duration-base) allow-discrete,
+  overlay var(--od-duration-base) allow-discrete;
+
+// Prevents the page from scrolling behind an open palette.
+:root:has(.command-palette:modal) {
+  overflow: hidden;
+}
+
+// Mobile first: the whole width but a small margin, at the top.
+.command-palette {
+  position: fixed;
+  flex-direction: column;
+  inline-size: min(#{$width}, 100% - 2 * #{$margin});
+  max-inline-size: none;
+  // As tall as its content (a fixed element with both insets would stretch).
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 2 * #{$margin});
+  margin-block: $margin auto;
+  margin-inline: auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-command-palette-bg, var(--od-color-surface-raised));
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+  opacity: 0;
+  translate: 0 1rem;
+  transition: $transition;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  &::backdrop {
+    background: var(--od-command-palette-backdrop, color-mix(in srgb, var(--od-color-bg) 60%, transparent));
+    backdrop-filter: blur(0.25rem);
+    opacity: 0;
+    transition: $transition;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  // Near the top, like a top-placed Modal.
+  @include od.up(tablet) {
+    inline-size: min(#{$width}, 100% - 2 * #{$margin-wide});
+    max-block-size: calc(100dvh - #{$offset} - #{$margin-wide});
+    margin-block-start: $offset;
+  }
+
+  // No blur or dimming: keep the dialog boundary.
+  @media (forced-colors: active) {
+    outline: 0.125rem solid CanvasText;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    &::backdrop {
+      backdrop-filter: none;
+    }
+  }
+}
+
+.command-palette_search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding-inline: $padding-inline;
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+}
+
+.command-palette_search-icon {
+  display: grid;
+  flex: none;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  color: var(--od-color-text-muted);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+// Always focused while open: the caret and the active option show where the
+// keyboard is.
+.command-palette_input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  // At least 16px: no zoom on focus in iOS Safari.
+  font-size: var(--od-font-size-l);
+  outline: none;
+
+  &::placeholder {
+    color: var(--od-color-text-muted);
+    opacity: 1;
+  }
+}
+
+// Only the list scrolls: the search row and the footer stay in view.
+.command-palette_list {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  max-block-size: var(--od-command-palette-max-height, min(24rem, 60dvh));
+  padding: var(--od-space-xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--od-space-xs);
+
+  &:not(:has(.command-palette_option)) {
+    padding: 0;
+  }
+}
+
+.command-palette_group + .command-palette_group {
+  margin-block-start: var(--od-space-xs);
+}
+
+// Like NavGroup's labels.
+.command-palette_group-label {
+  @include od.truncate;
+
+  display: block;
+  padding: var(--od-space-s) $option-padding-inline var(--od-space-xs);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xxs);
+  font-weight: var(--od-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.command-palette_option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-block-size: 2.5rem;
+  padding: var(--od-space-xs) $option-padding-inline;
+  border-radius: var(--od-radius-m);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+  cursor: pointer;
+
+  // A bar on the inline-start: the active option isn't shown by color alone.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--od-space-s);
+    inset-inline-start: 0;
+    inline-size: 0.1875rem;
+    border-radius: var(--od-radius-full);
+    background: var(--od-color-primary);
+    opacity: 0;
+  }
+
+  &.active {
+    background: var(--od-color-primary-soft);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  // Lines up with the options that have an icon.
+  .command-palette_list:has(.command-palette_icon) &:not(:has(.command-palette_icon)) {
+    padding-inline-start: calc(#{$option-padding-inline} + #{$icon-size} + var(--od-space-s));
+  }
+
+  @media (forced-colors: active) {
+    &.active {
+      outline: 0.125rem solid Highlight;
+      outline-offset: -0.125rem;
+    }
+
+    &::before {
+      background: Highlight;
+    }
+  }
+}
+
+.command-palette_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  color: var(--od-color-text-muted);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .command-palette_option.active & {
+    color: var(--od-color-text);
+  }
+}
+
+.command-palette_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+}
+
+.command-palette_label,
+.command-palette_description {
+  @include od.truncate;
+}
+
+.command-palette_description {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.command-palette_shortcut {
+  display: flex;
+  flex: none;
+  gap: var(--od-space-xxs);
+  margin-inline-start: auto;
+  padding-inline-start: var(--od-space-m);
+}
+
+// A key, in the options' shortcuts and in the footer hints.
+.command-palette_key {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--od-space-xs);
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-s);
+  background: var(--od-color-surface);
+  color: var(--od-color-text-muted);
+  font-family: var(--od-font-mono);
+  font-size: var(--od-font-size-xxs);
+  line-height: 1;
+
+  .command-palette_footer & {
+    font-size: var(--od-font-size-xs);
+  }
+}
+
+// A live region: announced when nothing matches, empty otherwise.
+.command-palette_empty {
+  margin: 0;
+  padding: var(--od-space-l) $padding-inline;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.command-palette_footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-xs) var(--od-space-m);
+  padding: var(--od-space-s) $padding-inline;
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+
+  // Keyboard hints are no use without a keyboard (touch screens).
+  @media (hover: none) and (pointer: coarse) {
+    display: none;
+  }
+}
+
+.command-palette_hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+
+  > .command-palette_key:last-of-type {
+    margin-inline-end: var(--od-space-xxs);
+  }
+}

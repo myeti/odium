@@ -1,0 +1,126 @@
+// Button — see docs/components/button.md
+//
+// Tones (tools/_tones.scss): a style (`.main`, `.danger`…) and an appearance —
+// default (border + tinted background), `.soft` (tinted background), `.plain`
+// (solid background). Same height as the inputs.
+//
+// Custom properties:
+//   --od-tone           the style's color (see tools/_tones.scss), set on the button
+//   --od-tone-on        text color on the solid color (`.plain`)
+//   --od-button-height  default: the control height (2.5rem, 2rem when small)
+//
+// Sizes: `.small` (tools/_sizes.scss), also inherited from a sized container
+// (e.g. a small Toolbar).
+
+@use '../tools' as od;
+
+$height: var(--od-button-height, var(--od-control-height, 2.5rem));
+$icon-size: var(--od-control-icon-size, 1rem);
+$padding-inline: var(--od-control-padding, var(--od-space-m));
+
+// Inline space that puts an icon of `$size` as far from the side as from the
+// top and bottom.
+@function edge($size) {
+  @return calc((#{$height} - 2 * var(--od-border-width-thin) - #{$size}) / 2);
+}
+
+.button {
+  @include od.tones;
+
+  // Holds a floating Badge.
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--od-control-gap, var(--od-space-s));
+  min-block-size: $height;
+  padding-inline: $padding-inline;
+  border: var(--od-border-width-thin) solid;
+  border-radius: var(--od-radius-m);
+  font: inherit;
+  font-size: var(--od-control-font-size, 1em);
+  font-weight: var(--od-font-weight-medium);
+  line-height: var(--od-line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    border-color var(--od-duration-fast) var(--od-easing-standard),
+    color var(--od-duration-fast) var(--od-easing-standard);
+
+  // Appearances: default (border + tint), `.soft` (tint), `.plain` (solid).
+  @include od.tone-outline($interactive: true);
+
+  &.soft {
+    @include od.tone-soft($interactive: true);
+  }
+
+  &.plain {
+    @include od.tone-plain($interactive: true);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  // Corners.
+  &.round {
+    border-radius: var(--od-radius-full);
+  }
+
+  // Icons at the edge: as far from the side as from the top and bottom.
+  > .button_icon:first-child {
+    margin-inline-start: calc(#{edge($icon-size)} - #{$padding-inline});
+  }
+
+  > .button_icon:last-child {
+    margin-inline-end: calc(#{edge($icon-size)} - #{$padding-inline});
+  }
+
+  &.small {
+    @include od.size(small);
+  }
+
+  // A single icon and no text: 1:1, whatever sets the height (a circle with
+  // `.round`). An empty label counts as no text.
+  &:has(> .button_icon):not(:has(> .button_label:not(:empty), > .button_icon ~ .button_icon)) {
+    aspect-ratio: 1;
+    min-inline-size: $height;
+    padding-inline: 0;
+    // A stretched size would override the ratio (flex rows, grids).
+    place-self: center center;
+
+    > .button_label {
+      display: none;
+    }
+
+    > .button_icon {
+      margin: 0;
+    }
+  }
+}
+
+.button_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.button_label {
+  @include od.truncate;
+}

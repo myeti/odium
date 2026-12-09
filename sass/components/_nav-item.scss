@@ -1,0 +1,196 @@
+// NavItem — see docs/components/nav-item.md
+//
+// Custom properties:
+//   --od-nav-item-active-bg      default: var(--od-color-primary-soft)
+//   --od-nav-item-active-shadow  default: var(--od-shadow-s-center)
+
+@use '../tools' as od;
+
+$icon-size: 1.25rem;
+$min-height: 2.25rem;
+// The icon is as far from the item's side as from its top and bottom. The
+// MainMenu body's padding keeps it centered in the retracted rail.
+$padding-inline: ($min-height - $icon-size) * 0.5;
+
+.nav-item_link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  // Same space after the icon as before it.
+  gap: $padding-inline;
+  inline-size: 100%;
+  min-block-size: $min-height;
+  padding: 0.375rem $padding-inline;
+  border: 0;
+  border-radius: var(--od-radius-m);
+  background: none;
+  // Distinct from the muted NavGroup labels; icons stay muted (below).
+  color: var(--od-color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  &.active {
+    background: var(--od-nav-item-active-bg, var(--od-color-primary-soft));
+    box-shadow: var(--od-nav-item-active-shadow, var(--od-shadow-s-center));
+    color: var(--od-color-text);
+  }
+}
+
+.nav-item_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  color: var(--od-color-text-muted);
+  transition: color var(--od-duration-fast) var(--od-easing-standard);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .nav-item_link:hover & {
+    color: var(--od-color-text);
+  }
+
+  .nav-item_link.active & {
+    color: var(--od-color-primary);
+  }
+}
+
+.nav-item_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+
+  .main-menu.retracted & {
+    @include od.visually-hidden;
+  }
+}
+
+.nav-item_title {
+  @include od.truncate;
+
+  font-weight: var(--od-font-weight-medium);
+}
+
+.nav-item_subtitle {
+  @include od.truncate;
+
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.nav-item_tag {
+  flex: none;
+  padding: 0.0625rem var(--od-space-s);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-primary-soft);
+  color: var(--od-color-primary);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-base);
+
+  // Retracted: shrinks to a dot on the icon's corner (text kept for screen readers).
+  .main-menu.retracted & {
+    position: absolute;
+    inset-block-start: 0.375rem;
+    inset-inline-start: $padding-inline + $icon-size - 0.25rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    padding: 0;
+    overflow: hidden;
+    background: var(--od-color-primary);
+    font-size: 0;
+    outline: 0.125rem solid var(--od-color-surface);
+  }
+}
+
+// Sub-items ------------------------------------------------------------------
+
+.nav-item_chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--od-color-text-muted);
+  transition: rotate var(--od-duration-base) var(--od-easing-standard);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .nav-item.open > .nav-item_link > & {
+    rotate: 180deg;
+  }
+
+  .main-menu.retracted & {
+    display: none;
+  }
+}
+
+// A parent whose sub-item is the current page.
+.nav-item:has(> .nav-item_children :is(.active, [aria-current='page'])) > .nav-item_link .nav-item_icon {
+  color: var(--od-color-primary);
+}
+
+// Indented under the parent's text, with a guide line under its icon.
+.nav-item_children {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  margin: var(--od-space-xxs) 0 0;
+  padding: 0;
+  padding-inline-start: calc(#{$padding-inline} + #{$icon-size});
+  list-style: none;
+  transition:
+    opacity var(--od-duration-base) var(--od-easing-standard),
+    translate var(--od-duration-base) var(--od-easing-standard);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(#{$padding-inline} + #{$icon-size} * 0.5);
+    inline-size: var(--od-border-width-thin);
+    background: var(--od-color-border);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  .main-menu.retracted & {
+    display: none;
+  }
+
+  > .nav-item > .nav-item_link {
+    min-block-size: 2rem;
+  }
+}

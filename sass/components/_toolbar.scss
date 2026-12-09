@@ -1,0 +1,46 @@
+// Toolbar — see docs/components/toolbar.md
+//
+// A row of controls over a table, a list or a chart: filters and search at
+// the start (a first input grows), actions at the end. Wraps on narrow
+// widths. `.small` sizes every Button and control inside it alike.
+//
+// Custom properties:
+//   --od-toolbar-gap  default: var(--od-space-s)
+
+@use '../tools' as od;
+
+$gap: var(--od-toolbar-gap, var(--od-space-s));
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $gap;
+
+  &.small {
+    @include od.size(small);
+  }
+}
+
+.toolbar_start,
+.toolbar_end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $gap;
+  min-inline-size: 0;
+}
+
+.toolbar_start {
+  flex: 1 1 auto;
+
+  // A search or filter input takes the room left.
+  > .input:first-child {
+    flex: 1 1 16rem;
+    max-inline-size: 24rem;
+  }
+}
+
+.toolbar_end {
+  margin-inline-start: auto;
+}

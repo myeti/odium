@@ -1,0 +1,124 @@
+// CodeBlock — see docs/components/code-block.md
+//
+// A block of code: optional header (title, language) and a copy button, the
+// code scrolling on both axes, optional line numbers (CSS counters). Always
+// left to right, whatever the page's direction.
+//
+// Custom properties:
+//   --od-code-block-max-height  default: 32rem
+//   --od-code-block-bg          default: var(--od-color-bg)
+
+@use '../tools' as od;
+
+.code-block {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-code-block-bg, var(--od-color-bg));
+  direction: ltr;
+}
+
+.code-block_header {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-block-size: 2.5rem;
+  padding: var(--od-space-xs) var(--od-space-xs) var(--od-space-xs) var(--od-space-m);
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+  background: var(--od-color-surface);
+}
+
+.code-block_title {
+  @include od.truncate;
+
+  flex: 1;
+  font-family: var(--od-font-mono);
+  font-size: var(--od-font-size-xs);
+}
+
+.code-block_language {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xxs);
+  font-weight: var(--od-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Without a header, the copy button floats in the corner.
+.code-block > .code-block_copy {
+  position: absolute;
+  inset-block-start: var(--od-space-xs);
+  inset-inline-end: var(--od-space-xs);
+  z-index: 1;
+}
+
+.code-block_pre {
+  max-block-size: var(--od-code-block-max-height, 32rem);
+  margin: 0;
+  padding: var(--od-space-m);
+  overflow: auto;
+  color: var(--od-color-text);
+  font-family: var(--od-font-mono);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-base);
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-color-border) transparent;
+}
+
+// Line numbers.
+.code-block.lines .code-block_pre {
+  counter-reset: line;
+  padding-inline-start: 0;
+}
+
+.code-block_line {
+  display: block;
+
+  .code-block.lines &::before {
+    content: counter(line);
+    counter-increment: line;
+    display: inline-block;
+    inline-size: 3em;
+    margin-inline-end: var(--od-space-m);
+    padding-inline-end: var(--od-space-s);
+    border-inline-end: var(--od-border-width-thin) solid var(--od-color-border);
+    color: var(--od-color-text-muted);
+    text-align: end;
+    user-select: none;
+  }
+}
+
+// Syntax tokens, for a highlighter's output (the default slot): status and
+// accent colors, all AA as text in both themes. Modifier names never match a
+// block (`.element`, not `.tag`: that's the Tag component).
+.code-block_token {
+  &.comment {
+    color: var(--od-color-text-muted);
+    font-style: italic;
+  }
+
+  &.string {
+    color: var(--od-color-success);
+  }
+
+  &.element,
+  &.number {
+    color: var(--od-color-primary);
+  }
+
+  &.attr {
+    color: var(--od-color-warning);
+  }
+
+  &.keyword {
+    color: var(--od-color-danger);
+  }
+}
+
+// Announces "Copied" to assistive technology.
+.code-block_status {
+  @include od.visually-hidden;
+}

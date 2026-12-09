@@ -1,0 +1,56 @@
+// Suggestions — see docs/components/suggestions.md
+//
+// Custom properties:
+//   --od-suggestions-max-height  default: 16rem
+
+@use '../tools' as od;
+
+// Top-layer popover, positioned under the control by script.
+.suggestions {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: var(--od-space-xs);
+  max-block-size: var(--od-suggestions-max-height, 16rem);
+  overflow-y: auto;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-surface-raised);
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+}
+
+.suggestions_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions_item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--od-space-s);
+  padding: var(--od-space-s) var(--od-space-m);
+  border-radius: var(--od-radius-s);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+  }
+
+  &.active {
+    background: var(--od-color-primary-soft);
+  }
+}
+
+.suggestions_label {
+  @include od.truncate;
+
+  flex: 1;
+}
+
+.suggestions_hint {
+  flex: none;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}

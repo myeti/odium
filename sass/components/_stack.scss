@@ -1,0 +1,54 @@
+// Stack — see docs/components/stack.md
+//
+// CSS only: spacing between blocks, without margins. A column by default;
+// `.row` lays the items in a wrapping, centered row; `.end` pushes them to
+// the inline end; `.nowrap` keeps a row on one line; `.divided` draws a rule
+// between the items of a column. Gap: `.small`, default, `.large` — one step
+// of the spacing scale each way (column s / m / l, row xs / s / m).
+//
+// Custom properties:
+//   --od-stack-gap  default: var(--od-space-m) (row: var(--od-space-s))
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-stack-gap, var(--od-space-m));
+  min-inline-size: 0;
+
+  &.row {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--od-stack-gap, var(--od-space-s));
+  }
+
+  &.end {
+    justify-content: flex-end;
+  }
+
+  // A row that stays on one line (an avatar beside a name).
+  &.nowrap {
+    flex-wrap: nowrap;
+  }
+
+  &.small {
+    --od-stack-gap: var(--od-space-s);
+  }
+
+  &.large {
+    --od-stack-gap: var(--od-space-l);
+  }
+
+  &.row.small {
+    --od-stack-gap: var(--od-space-xs);
+  }
+
+  &.row.large {
+    --od-stack-gap: var(--od-space-m);
+  }
+
+  // Sections of a column, ruled: the gap above and below each rule.
+  &.divided:not(.row) > * + * {
+    padding-block-start: var(--od-stack-gap, var(--od-space-m));
+    border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  }
+}

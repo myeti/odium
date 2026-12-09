@@ -1,0 +1,33 @@
+// DisclosureGroup — see docs/components/disclosure-group.md
+//
+// Consecutive Disclosures drawn as one bordered block, separated by rules.
+//
+// Custom properties:
+//   --od-disclosure-group-bg  default: var(--od-color-surface)
+
+.disclosure-group {
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-disclosure-group-bg, var(--od-color-surface));
+
+  > .disclosure {
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    & + .disclosure {
+      border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+    }
+
+    // Corners of the group on the first and last summaries (hover background).
+    &:first-child > .disclosure_summary {
+      border-start-start-radius: var(--od-radius-l);
+      border-start-end-radius: var(--od-radius-l);
+    }
+
+    &:last-child:not([open]) > .disclosure_summary {
+      border-end-start-radius: var(--od-radius-l);
+      border-end-end-radius: var(--od-radius-l);
+    }
+  }
+}

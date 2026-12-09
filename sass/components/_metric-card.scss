@@ -1,0 +1,134 @@
+// MetricCard — see docs/components/metric-card.md
+//
+// A compact metric: [icon] label, a large value with an optional muted total
+// ("/ 11", "/ 7.6 GB"), an optional thin progress bar, a caption. `.display`:
+// a technical look — small label, large monospaced value, a short accent bar.
+// The bar takes the tone (main by default).
+//
+// Custom properties:
+//   --od-metric-card-bg       default: var(--od-color-surface)
+//   --od-metric-card-padding  default: var(--od-space-l)
+
+@use '../tools' as od;
+
+.metric-card {
+  @include od.tones(var(--od-color-primary));
+  // The tone doesn't inherit: handed to the bar through a plain variable.
+  --od-metric-card-tone: var(--od-tone);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-s);
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: var(--od-metric-card-padding, var(--od-space-l));
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-metric-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-shadow-s);
+}
+
+.metric-card_header {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-inline-size: 0;
+  color: var(--od-color-text-muted);
+}
+
+.metric-card_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.metric-card_label {
+  @include od.truncate;
+
+  font-size: var(--od-font-size-s);
+  font-weight: var(--od-font-weight-medium);
+}
+
+.metric-card_value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--od-space-xs);
+  margin-block-start: var(--od-space-xxs);
+  line-height: var(--od-line-height-tight);
+  // Numbers keep their order in RTL ("-5%", "2.2 GB").
+  unicode-bidi: plaintext;
+}
+
+.metric-card_number {
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-xxl);
+  font-weight: var(--od-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.metric-card_total {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-l);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-card_bar {
+  position: relative;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-surface-hover);
+}
+
+.metric-card_fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--od-metric-card-progress, 0%);
+  border-radius: inherit;
+  background: var(--od-metric-card-tone);
+  transition: inline-size var(--od-duration-base) var(--od-easing-standard);
+}
+
+.metric-card_caption {
+  @include od.truncate;
+
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+// Technical display: label small, value large and monospaced, a short accent
+// bar under it (its length is the progress).
+.metric-card.display {
+  gap: var(--od-space-m);
+
+  .metric-card_label {
+    color: var(--od-color-text-muted);
+    font-size: var(--od-font-size-xs);
+    font-weight: var(--od-font-weight-regular);
+  }
+
+  .metric-card_number {
+    font-family: var(--od-font-mono);
+    font-size: calc(var(--od-font-size-xxl) * 1.3);
+    font-weight: var(--od-font-weight-medium);
+    letter-spacing: -0.03em;
+  }
+
+  .metric-card_bar {
+    inline-size: 50%;
+    block-size: 0.1875rem;
+    background: none;
+  }
+}

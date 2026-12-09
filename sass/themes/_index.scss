@@ -1,0 +1,7 @@
+@use 'dark';
+@use 'light';
+
+$all: (
+  dark: dark.$theme,
+  light: light.$theme,
+);

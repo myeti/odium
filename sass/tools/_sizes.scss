@@ -1,0 +1,21 @@
+// Control sizes. Button, the `.input` box of every control and ToggleInput
+// read these custom properties, so `.small` on one of them — or on a
+// container like Toolbar — gives them all the same height, text and icons.
+//
+//   .my-filters { @include od.size(small); }
+//
+// Defaults (no size set): 2.5rem high, inherited text, 1rem icons.
+
+@mixin size($name) {
+  @if $name == small {
+    --od-control-height: 2rem;
+    --od-control-font-size: var(--od-font-size-s);
+    --od-control-icon-size: 0.875rem;
+    // Icon buttons inside an input (stepper, clear, reveal…).
+    --od-control-button-size: 1.25rem;
+    --od-control-padding: var(--od-space-s);
+    --od-control-gap: var(--od-space-xs);
+  } @else {
+    @error 'odium: unknown size `#{$name}` (sizes: small).';
+  }
+}

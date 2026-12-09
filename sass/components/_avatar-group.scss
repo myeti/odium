@@ -1,0 +1,41 @@
+// AvatarGroup — see docs/components/avatar-group.md
+//
+// Overlapping avatars, each with a ring of the surface around it, and a
+// "+N" counter beyond `max`.
+//
+// Custom properties:
+//   --od-avatar-group-overlap  default: 25% of the avatar size
+
+.avatar-group {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+  }
+
+  > li + li {
+    margin-inline-start: var(--od-avatar-group-overlap, calc(var(--od-avatar-size, 2rem) * -0.25));
+  }
+
+  .avatar {
+    box-shadow: 0 0 0 0.125rem var(--od-avatar-ring, var(--od-color-surface));
+  }
+
+  // The group sets the size of its avatars.
+  &.small {
+    --od-avatar-size: 1.5rem;
+  }
+
+  &.large {
+    --od-avatar-size: 3rem;
+  }
+}
+
+.avatar-group_more {
+  --od-avatar-bg: var(--od-color-surface-hover);
+  --od-avatar-color: var(--od-color-text-muted);
+}

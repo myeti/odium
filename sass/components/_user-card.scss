@@ -1,0 +1,66 @@
+// UserCard — see docs/components/user-card.md
+//
+// Custom properties:
+//   --od-user-card-avatar-size  default: 2rem
+//   --od-user-card-bg           default: var(--od-color-surface-raised)
+//   --od-user-card-shadow       default: var(--od-shadow-s)
+
+@use '../tools' as od;
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  min-inline-size: 0;
+  padding: var(--od-space-s);
+  // Drawn inside without taking space (unlike a border), so the avatar
+  // centers exactly in a retracted MainMenu.
+  outline: var(--od-border-width-thin) solid var(--od-color-border);
+  outline-offset: calc(-1 * var(--od-border-width-thin));
+  // Pill; a circle around the avatar in a retracted MainMenu.
+  border-radius: var(--od-radius-full);
+  background: var(--od-user-card-bg, var(--od-color-surface-raised));
+  box-shadow: var(--od-user-card-shadow, var(--od-shadow-s));
+  color: inherit;
+  text-decoration: none;
+
+  &:any-link {
+    transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+    &:hover {
+      background: var(--od-color-surface-hover);
+    }
+
+    &:focus-visible {
+      @include od.focus-ring(-0.125rem);
+    }
+  }
+}
+
+.user-card_avatar {
+  --od-avatar-size: var(--od-user-card-avatar-size, 2rem);
+}
+
+.user-card_text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+
+  .main-menu.retracted & {
+    @include od.visually-hidden;
+  }
+}
+
+.user-card_name {
+  @include od.truncate;
+
+  font-weight: var(--od-font-weight-medium);
+}
+
+.user-card_email {
+  @include od.truncate;
+
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}

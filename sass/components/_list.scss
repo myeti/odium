@@ -1,0 +1,24 @@
+// List — see docs/components/list.md
+//
+// A vertical list of ListItems: `.divided` (separators), `.interactive` (rows
+// highlight on hover), `.compact`.
+//
+// Custom properties:
+//   --od-list-gap  default: 0 (space between items; none with `.divided`)
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-list-gap, 0);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &.divided {
+    gap: 0;
+
+    > .list-item + .list-item {
+      border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+// DateInput — see docs/components/date-input.md
+// Uses the shared `.input` box (see _input.scss). The picker indicator's icon
+// follows `color-scheme`, set per theme.
+
+.date-input_control {
+  &::-webkit-datetime-edit {
+    padding: 0;
+  }
+
+  &::-webkit-calendar-picker-indicator {
+    // 1rem icon + padding = a 1.5rem pointer target.
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    margin-inline-start: var(--od-space-s);
+    padding: 0.25rem;
+    border-radius: var(--od-radius-s);
+    cursor: pointer;
+    opacity: 0.6;
+    transition:
+      opacity var(--od-duration-fast) var(--od-easing-standard),
+      background-color var(--od-duration-fast) var(--od-easing-standard);
+
+    &:hover {
+      background-color: var(--od-color-surface-hover);
+      opacity: 1;
+    }
+  }
+
+  &:disabled::-webkit-calendar-picker-indicator {
+    cursor: inherit;
+
+    &:hover {
+      background-color: transparent;
+      opacity: 0.6;
+    }
+  }
+}

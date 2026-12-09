@@ -1,0 +1,229 @@
+// Table — see docs/components/table.md
+//
+// A native <table> in a scroll area (horizontal scroll on narrow screens,
+// vertical too with `.sticky`). No outer border: meant to sit in a Panel.
+// Digits are tabular everywhere, so numbers line up in every column.
+//
+// Custom properties:
+//   --od-table-header-bg    default: var(--od-color-surface) (covers rows under a sticky header)
+//   --od-table-max-height   default: 30rem (`.sticky` only: height of the scroll area)
+//   --od-table-cell-padding default: var(--od-space-s) var(--od-space-m); var(--od-space-xs) var(--od-space-s) with `.compact`
+
+@use '../tools' as od;
+@use 'checkbox-input';
+
+$padding: var(--od-table-cell-padding, var(--od-space-s) var(--od-space-m));
+$compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space-s));
+
+.table {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.table_scroll {
+  overflow: auto;
+  // Keeps the rounded focus ring inside the panel.
+  border-radius: var(--od-radius-m);
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  // Sticky headers stick to the nearest scroll container: this one.
+  .table.sticky > & {
+    max-block-size: var(--od-table-max-height, 30rem);
+  }
+}
+
+.table_table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--od-duration-base) var(--od-easing-standard);
+
+  .table.loading & {
+    opacity: 0.45;
+  }
+}
+
+.table_caption {
+  padding-block-end: var(--od-space-s);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  text-align: start;
+
+  &.hidden {
+    @include od.visually-hidden;
+  }
+}
+
+.table_header,
+.table_cell {
+  padding: $padding;
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+  text-align: start;
+  vertical-align: middle;
+
+  .table.compact & {
+    padding: $compact-padding;
+  }
+
+  &.center {
+    text-align: center;
+  }
+
+  &.end,
+  &.numeric:not(.start, .center) {
+    text-align: end;
+  }
+
+  // Checkbox column: just wide enough.
+  &.check {
+    inline-size: 1%;
+    padding-inline-end: 0;
+    line-height: 0;
+  }
+}
+
+.table_header {
+  background: var(--od-table-header-bg, var(--od-color-surface));
+  border-block-end-color: var(--od-color-border-strong);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  font-weight: var(--od-font-weight-medium);
+  white-space: nowrap;
+
+  .table.sticky & {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  &[aria-sort] {
+    color: var(--od-color-text);
+  }
+}
+
+// Sortable header: the whole label is the button.
+.table_sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xs);
+  min-block-size: 1.5rem;
+  margin: 0 calc(-1 * var(--od-space-xs));
+  padding: 0 var(--od-space-xs);
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(0);
+  }
+
+  // End-aligned columns: the icon goes first, so the label lines up with the
+  // values.
+  .table_header.end > &,
+  .table_header.numeric:not(.start, .center) > & {
+    flex-direction: row-reverse;
+  }
+}
+
+.table_sort-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  opacity: 0.5;
+  transition: opacity var(--od-duration-fast) var(--od-easing-standard);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .table_sort:hover > &,
+  .table_header[aria-sort] & {
+    opacity: 1;
+  }
+
+  .table_header[aria-sort] & {
+    color: var(--od-color-primary);
+  }
+}
+
+.table_row {
+  transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+  // Low specificity: hover and `.selected` win.
+  :where(.table.striped) &:nth-child(even) {
+    background: color-mix(in srgb, var(--od-color-surface-hover) 50%, transparent);
+  }
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+  }
+
+  &.selected {
+    background: var(--od-color-primary-soft);
+  }
+
+  &:last-child > .table_cell {
+    border-block-end: 0;
+  }
+}
+
+.table_checkbox {
+  @include checkbox-input.box;
+  @include checkbox-input.check;
+
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.table_empty {
+  padding: var(--od-space-xl) var(--od-space-m);
+  color: var(--od-color-text-muted);
+  text-align: center;
+}
+
+// Loading: the table is dimmed and covered (no interaction) with a spinner.
+.table_overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: var(--od-color-primary);
+
+  > svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    // Static under reduced motion: the duration tokens become 0.
+    animation: table-spin calc(4 * var(--od-duration-base)) linear infinite;
+  }
+}
+
+// Polite live region announcing the loading state.
+.table_status {
+  @include od.visually-hidden;
+}
+
+@keyframes table-spin {
+  to {
+    rotate: 1turn;
+  }
+}

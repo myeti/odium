@@ -1,0 +1,137 @@
+// PageHeader — see docs/components/page-header.md
+//
+// The page's title row: a Heading (level 1) lined up with the MainMenu — same
+// top gap and same height as the menu's header, so the title sits on the
+// brand's line — with the page body's inline padding.
+//
+// Custom properties:
+//   --od-page-header-height  default: the MainMenu header's height (the title row)
+//   --od-page-header-bg      default: transparent
+//   --od-page-header-shadow  default: none
+
+@use '../tools' as od;
+@use 'main-menu';
+
+$padding: var(--od-page-padding, var(--od-space-l));
+$height: var(--od-page-header-height, #{main-menu.$header-height});
+
+.page-header {
+  display: flex;
+  align-items: center;
+  margin-block-start: main-menu.$gap;
+  background: var(--od-page-header-bg, transparent);
+  box-shadow: var(--od-page-header-shadow, none);
+
+  > .heading {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: $height;
+    // Small block padding: a title with its subtitle still fits the menu
+    // header's height.
+    padding: var(--od-space-xs) $padding;
+  }
+
+  // The tools follow the page's actions.
+  &:has(> .page-header_end) > .heading {
+    padding-inline-end: var(--od-space-s);
+  }
+
+  .heading_subtitle {
+    @include od.truncate;
+  }
+}
+
+// The app's tools (search, notifications…): always on the title's row.
+.page-header_end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding-inline-end: $padding;
+}
+
+// The button opening the MainMenu's drawer: only below `tablet`, after a
+// MainMenu, before the title.
+.page-header .page-header_menu {
+  display: none;
+}
+
+// Phones: a grid. The title row — [menu] title [tools] — then the page's
+// actions (and the center) on their own full-width row, on one line that
+// scrolls sideways when it's too long, never a ragged wrap. The Heading's
+// parts join the grid.
+@include od.down(tablet) {
+  .page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--od-space-xs) var(--od-space-s);
+    padding: var(--od-space-xs) $padding;
+
+    > .heading {
+      display: contents;
+    }
+
+    .heading_left {
+      grid-area: 1 / 1;
+      min-block-size: $height;
+    }
+
+    .heading_center,
+    .heading_right {
+      grid-area: auto / 1 / auto / -1;
+    }
+
+    .heading_right {
+      // A secondary row: small controls, so common action sets fit.
+      @include od.size(small);
+
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      // Room for the focus rings, which the scroll area would clip.
+      margin: 0 calc(-1 * var(--od-space-xs));
+      padding: var(--od-space-xs);
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      // Each action keeps its width: the row scrolls instead.
+      > * {
+        flex: none;
+      }
+
+      // Nothing to show (e.g. an empty container for a page's actions).
+      &:not(:has(> :not(:empty))) {
+        display: none;
+      }
+    }
+
+    .page-header_end {
+      grid-area: 1 / 2;
+      padding: 0;
+    }
+  }
+
+  .main-menu ~ .page .page-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    .heading_left {
+      grid-area: 1 / 2;
+    }
+
+    .page-header_end {
+      grid-area: 1 / 3;
+    }
+  }
+
+  // Specific enough to beat the icon-only Button's own placement.
+  .main-menu ~ .page .page-header > .page-header_menu.button {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+}
+
+// An attached MainMenu starts at the very top.
+.main-menu.attached ~ .page > .page_header > .page-header {
+  margin-block-start: 0;
+}

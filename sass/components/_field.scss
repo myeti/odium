@@ -1,0 +1,90 @@
+// Field — see docs/components/field.md
+//
+// Custom properties:
+//   --od-field-label-width  default: 12rem (inline layout)
+
+@use '../tools' as od;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  min-inline-size: 0;
+
+  // Label column + control column.
+  &.inline {
+    @include od.up(tablet) {
+      display: grid;
+      grid-template-columns: var(--od-field-label-width, 12rem) minmax(0, 1fr);
+      column-gap: var(--od-space-l);
+      align-items: start;
+
+      .field_header {
+        flex-direction: column;
+        align-items: flex-start;
+        min-block-size: var(--od-input-height, 2.5rem);
+        justify-content: center;
+      }
+
+      .field_hint {
+        margin-inline-start: 0;
+      }
+
+      .field_body,
+      .field_error {
+        grid-column: 2;
+      }
+    }
+  }
+}
+
+.field_header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--od-space-s);
+  min-inline-size: 0;
+}
+
+.field_label {
+  font-size: var(--od-font-size-s);
+  font-weight: var(--od-font-weight-medium);
+
+  // Required control inside: silent asterisk (the control is already
+  // announced as required).
+  .field:has(.field_body :is(:required, [aria-required='true'])) &::after {
+    content: ' *' / '';
+    color: var(--od-color-danger);
+  }
+
+  .field.invalid &,
+  .field:has(.field_body :is(:user-invalid, .invalid)) & {
+    color: var(--od-color-danger);
+  }
+
+  .field:has(.field_body .disabled) & {
+    color: var(--od-color-text-muted);
+  }
+}
+
+// On the inline-end edge, same line as the label.
+.field_hint {
+  @include od.truncate;
+
+  margin-inline-start: auto;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.field_body {
+  min-inline-size: 0;
+}
+
+.field_error {
+  margin: 0;
+  color: var(--od-color-danger);
+  font-size: var(--od-font-size-xs);
+
+  &:empty {
+    display: none;
+  }
+}

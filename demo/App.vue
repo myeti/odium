@@ -1,0 +1,157 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import {
+  Brand,
+  Button,
+  CommandPalette,
+  ConfirmHost,
+  MainMenu,
+  Nav,
+  NavGroup,
+  NavItem,
+  Page,
+  PageHeader,
+  QuickMenu,
+  Toaster,
+  UserCard,
+  type CommandItem,
+} from 'odium/vue'
+import { Languages, Moon, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
+import Logo from './Logo.vue'
+import NotificationsMenu from './NotificationsMenu.vue'
+import SettingsModal from './SettingsModal.vue'
+import { dashboard } from './dashboard'
+import { categories, styleguide } from './styleguide'
+import { version } from '../package.json'
+import { settings } from './settings'
+
+const route = useRoute()
+const title = computed(() => route.meta.title as string | undefined)
+const description = computed(() => route.meta.description as string | undefined)
+const quickMenu = computed(() => route.meta.quickMenu as string | undefined)
+
+const retracted = ref(false)
+const settingsOpen = ref(false)
+const paletteOpen = ref(false)
+
+// ⌘K / Ctrl+K: every page, and the display settings.
+const commands = computed<CommandItem[]>(() => [
+  ...dashboard.map((page) => ({
+    id: page.name,
+    label: page.title,
+    group: 'Dashboard',
+    icon: page.icon,
+    to: `/${page.name}`,
+  })),
+  ...styleguide.map((page) => ({
+    id: `styleguide-${page.name}`,
+    label: page.title,
+    group: 'Styleguide',
+    description: page.description,
+    keywords: [page.category.title],
+    icon: page.category.icon,
+    to: page.path,
+  })),
+  {
+    id: 'theme',
+    label: settings.theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme',
+    group: 'Display',
+    icon: settings.theme === 'dark' ? Sun : Moon,
+    keywords: ['theme', 'dark', 'light'],
+    action: () => (settings.theme = settings.theme === 'dark' ? 'light' : 'dark'),
+  },
+  {
+    id: 'direction',
+    label: settings.dir === 'ltr' ? 'Right-to-left layout' : 'Left-to-right layout',
+    group: 'Display',
+    icon: Languages,
+    keywords: ['rtl', 'ltr', 'direction'],
+    action: () => (settings.dir = settings.dir === 'ltr' ? 'rtl' : 'ltr'),
+  },
+  {
+    id: 'attached',
+    label: settings.attached ? 'Float the menu' : 'Attach the menu to the edge',
+    group: 'Display',
+    icon: PanelLeft,
+    action: () => (settings.attached = !settings.attached),
+  },
+  { id: 'settings', label: 'Settings', group: 'Display', icon: Settings, action: () => (settingsOpen.value = true) },
+])
+</script>
+
+<template>
+  <MainMenu v-model:retracted="retracted" :attached="settings.attached">
+    <template #header>
+      <Brand title="Odium" subtitle="Dashboard UI library">
+        <template #logo><Logo /></template>
+      </Brand>
+    </template>
+
+    <Nav>
+      <NavGroup label="Dashboard">
+        <NavItem
+          v-for="page in dashboard"
+          :key="page.name"
+          :title="page.title"
+          :to="`/${page.name}`"
+          :icon="page.icon"
+        />
+      </NavGroup>
+      <!-- A category per entry, opening on its components' pages. -->
+      <NavGroup label="Styleguide">
+        <NavItem v-for="category in categories" :key="category.name" :title="category.title" :icon="category.icon">
+          <NavItem
+            v-for="component in category.components"
+            :key="component.name"
+            :title="component.title"
+            :to="`/styleguide/${category.name}/${component.name}`"
+          />
+        </NavItem>
+      </NavGroup>
+    </Nav>
+
+    <template #footer>
+      <Nav label="Account">
+        <NavItem title="Settings" :icon="Settings" @click="settingsOpen = true" />
+      </Nav>
+      <UserCard username="Magalon" email="hello@odium.dev" to="/profile" />
+    </template>
+  </MainMenu>
+
+  <Page>
+    <template #header>
+      <PageHeader :title="title" :subtitle="description">
+        <!-- Pages teleport their own actions here. -->
+        <template #right>
+          <div id="page-actions" class="stack row" />
+        </template>
+        <!-- The app's tools: on the title's row, even on phones. -->
+        <template #end>
+          <Button
+            soft
+            aria-label="Search"
+            aria-keyshortcuts="Meta+K Control+K"
+            :icon-left="Search"
+            @click="paletteOpen = true"
+          />
+          <NotificationsMenu />
+        </template>
+      </PageHeader>
+    </template>
+
+    <RouterView />
+
+    <template #footer>Odium v{{ version }} · Made by Magalon</template>
+
+    <template v-if="quickMenu" #aside>
+      <QuickMenu :key="route.path" :selector="quickMenu" />
+    </template>
+  </Page>
+
+  <SettingsModal v-model:open="settingsOpen" />
+  <CommandPalette v-model:open="paletteOpen" :items="commands" />
+  <!-- One of each per app: every page's toasts and confirms. -->
+  <Toaster :placement="settings.toastPlacement" />
+  <ConfirmHost />
+</template>

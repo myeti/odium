@@ -1,0 +1,128 @@
+// ActionCard — see docs/components/action-card.md
+//
+// A whole card that is a link (`to`) or a button: icon, title, description
+// and an arrow. Same surface as a Panel; lifts with a larger shadow on hover.
+//
+// Tones (tools/_tones.scss): the style modifiers (`.main`, `.success`…) color
+// the icon; the default is the primary color.
+//
+// Custom properties:
+//   --od-tone                the style's color, set on the card
+//   --od-action-card-tone    the card's tone, read by the icon (set by the style modifiers)
+//   --od-action-card-bg      default: var(--od-color-surface)
+//   --od-action-card-shadow  default: var(--od-shadow-m)
+
+@use '../tools' as od;
+
+.action-card {
+  @include od.tones(var(--od-color-primary));
+  // `--od-tone` doesn't inherit: hand it down to the icon.
+  --od-action-card-tone: var(--od-tone);
+
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--od-space-m);
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-action-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-action-card-shadow, var(--od-shadow-m));
+  color: var(--od-color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--od-duration-base) var(--od-easing-standard),
+    box-shadow var(--od-duration-base) var(--od-easing-standard),
+    translate var(--od-duration-base) var(--od-easing-standard);
+
+  &:hover {
+    border-color: var(--od-color-border-strong);
+    box-shadow: var(--od-shadow-l);
+    translate: 0 -0.125rem;
+  }
+
+  &:active {
+    translate: 0;
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+.action-card_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--od-radius-m);
+  background: color-mix(in srgb, var(--od-action-card-tone) var(--od-tint-base), transparent);
+  color: var(--od-action-card-tone);
+
+  > img,
+  > svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}
+
+.action-card_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+}
+
+.action-card_title {
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.action-card_description {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-base);
+}
+
+.action-card_arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--od-color-text-muted);
+  transition:
+    color var(--od-duration-base) var(--od-easing-standard),
+    translate var(--od-duration-base) var(--od-easing-standard);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .action-card:hover & {
+    color: var(--od-color-text);
+    translate: 0.125rem 0;
+  }
+
+  .action-card:hover &:dir(rtl) {
+    translate: -0.125rem 0;
+  }
+}

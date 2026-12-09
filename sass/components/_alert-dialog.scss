@@ -1,0 +1,41 @@
+// AlertDialog — see docs/components/alert-dialog.md
+//
+// A centered Modal with a single acknowledgement button. Its tone (`.main` by
+// default, `.danger`, `.warn`, `.success`) colors the icon next to the title
+// and the button.
+//
+// Custom properties:
+//   --od-tone               the tone's color (see tools/_tones.scss), set on the dialog
+//   --od-alert-dialog-tone  set by the tone modifiers; hands `--od-tone` (which
+//                           doesn't inherit) down to the icon
+
+@use '../tools' as od;
+
+$icon-size: 2.25rem;
+
+.alert-dialog {
+  @include od.tones(var(--od-color-primary));
+
+  --od-alert-dialog-tone: var(--od-tone);
+}
+
+.alert-dialog_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  border-radius: var(--od-radius-full);
+  background: color-mix(in srgb, var(--od-alert-dialog-tone) var(--od-tint-base), transparent);
+  color: var(--od-alert-dialog-tone);
+
+  > svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}
+
+.alert-dialog_message {
+  margin: 0;
+  color: var(--od-color-text-muted);
+}

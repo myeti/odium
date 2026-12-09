@@ -1,0 +1,112 @@
+// LineChart — see docs/components/line-chart.md
+//
+// One or several 2-thick lines (smooth or straight), with an optional area
+// fading out under each one. Lines draw themselves on mount (instant under
+// reduced motion). Hovering / focusing snaps a crosshair to the nearest label
+// and pops the points of every series in, with a ring in the surface color.
+//
+// Custom properties:
+//   --od-line-chart-height  default: 16rem — plot + category axis
+//   --od-line-chart-ring    default: var(--od-color-surface) — ring around the
+//                           points; set it to the background behind the chart
+//   --od-line-chart-color   set inline per series (from `color`, `tone` or
+//                           --od-color-chart-1…6)
+
+@use '../tools' as od;
+@use 'chart';
+@include chart.root(line-chart);
+@include chart.cartesian(line-chart);
+@include chart.legend(line-chart);
+
+// A line key in the legend, not a box.
+.line-chart_swatch {
+  block-size: var(--od-border-width-thick);
+  inline-size: 0.875rem;
+  border-radius: var(--od-radius-full);
+}
+
+// `pathLength="1"`: the dash offset draws the line whatever its length.
+.line-chart_line {
+  fill: none;
+  stroke: var(--od-line-chart-color);
+  stroke-width: var(--od-border-width-thick);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset calc(var(--od-duration-base) * 5) var(--od-easing-standard),
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    d var(--od-duration-base) var(--od-easing-standard);
+
+  @starting-style {
+    stroke-dashoffset: 1;
+  }
+
+  &.dimmed {
+    opacity: chart.$dimmed;
+  }
+}
+
+.line-chart_area {
+  transition:
+    opacity calc(var(--od-duration-base) * 5) var(--od-easing-standard),
+    d var(--od-duration-base) var(--od-easing-standard);
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  &.dimmed {
+    opacity: chart.$dimmed;
+    transition-duration: var(--od-duration-fast);
+  }
+}
+
+.line-chart_crosshair {
+  stroke: var(--od-color-border-strong);
+  stroke-width: var(--od-border-width-thin);
+  // Positioned with `translate` (set inline): it glides between labels.
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+// Points (on hover / focus) and dots (values without neighbors): the stroke,
+// painted under the fill, is a ring in the surface color.
+.line-chart_point,
+.line-chart_dot {
+  fill: var(--od-line-chart-color);
+  stroke: var(--od-line-chart-ring, var(--od-color-surface));
+  stroke-width: calc(var(--od-border-width-thick) * 2);
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    scale var(--od-duration-fast) var(--od-easing-standard),
+    opacity var(--od-duration-fast) var(--od-easing-standard);
+
+  &.dimmed {
+    opacity: chart.$dimmed;
+  }
+}
+
+// Drawn at 0 0 and positioned with `translate`, like the crosshair.
+.line-chart_point {
+  transition:
+    scale var(--od-duration-fast) var(--od-easing-standard),
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard);
+
+  @starting-style {
+    scale: 0;
+  }
+
+  &.active {
+    scale: 1.35;
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "odium",
+  "version": "0.1.0",
+  "description": "UI dashboard library — SCSS core with Vue and React implementations.",
+  "keywords": [
+    "dashboard",
+    "ui",
+    "scss",
+    "vue",
+    "react",
+    "components"
+  ],
+  "license": "MIT",
+  "author": "Magalon",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "files": [
+    "dist",
+    "sass",
+    "docs"
+  ],
+  "exports": {
+    "./sass": {
+      "sass": "./sass/index.scss",
+      "style": "./sass/index.scss",
+      "default": "./sass/index.scss"
+    },
+    "./sass/tools": {
+      "sass": "./sass/tools/_index.scss",
+      "style": "./sass/tools/_index.scss",
+      "default": "./sass/tools/_index.scss"
+    },
+    "./css": "./dist/css/odium.css",
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./vue/*": {
+      "types": "./dist/vue/*/index.d.ts",
+      "import": "./dist/vue/*/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/*": {
+      "types": "./dist/react/*/index.d.ts",
+      "import": "./dist/react/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "vite --config build/vite.demo.ts",
+    "build": "npm run build:css && npm run build:vue && npm run build:react",
+    "build:css": "sass --no-source-map --style=compressed sass/index.scss dist/css/odium.css",
+    "build:vue": "vite build --config build/vite.vue.ts",
+    "build:react": "vite build --config build/vite.react.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint . && stylelint \"sass/**/*.scss\" \"demo/**/*.scss\"",
+    "lint:fix": "eslint . --fix && stylelint \"sass/**/*.scss\" \"demo/**/*.scss\" --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test 'build/*.test.mjs'",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "vue": "^3.5.47"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@lucide/vue": "^1.89.0",
+    "@types/react": "^19.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.1",
+    "vite-plugin-dts": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1",
+    "vue-tsc": "^3.4.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,46 @@
+// SelectInput — see docs/components/select-input.md
+// Uses the shared `.input` box (see _input.scss).
+
+$arrow-size: 1rem;
+
+.select-input_control {
+  appearance: none;
+  text-overflow: ellipsis;
+
+  // Extends under the arrow (which ignores the pointer), so clicking the
+  // arrow opens the select. Only when nothing sits in between.
+  .input_main:has(+ .select-input_arrow) > & {
+    margin-inline-end: calc(-1 * (#{$arrow-size} + var(--od-space-s)));
+    padding-inline-end: calc(#{$arrow-size} + var(--od-space-s));
+  }
+
+  cursor: pointer;
+
+  // Nothing selected: the placeholder reads like the other controls' ones.
+  &:has(> option[value='']:checked) {
+    color: var(--od-color-text-muted);
+  }
+
+  // The native list, where the platform lets us style it.
+  > option,
+  > optgroup {
+    background: var(--od-color-surface-raised);
+    color: var(--od-color-text);
+  }
+}
+
+.select-input_arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $arrow-size;
+  block-size: $arrow-size;
+  color: var(--od-color-text-muted);
+  pointer-events: none;
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

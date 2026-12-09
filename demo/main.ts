@@ -1,0 +1,45 @@
+import { createApp } from 'vue'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import App from './App.vue'
+import CategoryPage from './CategoryPage.vue'
+import ComponentPage from './ComponentPage.vue'
+import { dashboard } from './dashboard'
+import { categories, styleguide } from './styleguide'
+import './settings'
+import './styles.scss'
+
+const router = createRouter({
+  // Hash history: the demo works from any static host.
+  history: createWebHashHistory(),
+  routes: [
+    { path: '/', redirect: `/${dashboard[0].name}` },
+    // The simulated dashboard.
+    ...dashboard.map((page) => ({
+      path: `/${page.name}`,
+      component: page.component,
+      meta: { title: page.title, description: page.description, quickMenu: page.quickMenu },
+    })),
+    // The styleguide: a page per category (its components), a page per
+    // component (its examples).
+    ...categories.map((category) => ({
+      path: `/styleguide/${category.name}`,
+      component: CategoryPage,
+      props: { category },
+      meta: { title: category.title, description: category.description },
+    })),
+    ...styleguide.map((page) => ({
+      path: page.path,
+      component: ComponentPage,
+      props: { page },
+      // The examples, labelled by ComponentPage.
+      meta: { title: page.title, description: page.description, quickMenu: '[data-quick-menu-label]' },
+    })),
+    // Former styleguide URLs.
+    ...categories.map((category) => ({ path: `/${category.name}`, redirect: `/styleguide/${category.name}` })),
+    { path: '/:pathMatch(.*)*', redirect: `/${dashboard[0].name}` },
+  ],
+  // Below the sticky page header.
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 100, behavior: 'smooth' } : { top: 0 }),
+})
+
+createApp(App).use(router).mount('#app')

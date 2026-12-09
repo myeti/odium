@@ -1,0 +1,60 @@
+// All text / background pairs meet WCAG AA (>= 4.5:1), including colored
+// text on the tinted backgrounds of buttons (8–16% tints).
+// TODO: palette to be tuned from reference screenshots.
+$theme: (
+  scheme: light,
+  colors: (
+    bg: #f4f5f7,
+    surface: #fff,
+    surface-raised: #fff,
+    surface-hover: #eef0f3,
+    // Form controls' background: a faint veil, so a control stands out from
+    // whatever it sits on (page or panel).
+    field: rgb(16 24 40 / 0.03),
+    border: #e3e5e9,
+    border-strong: #868993,
+    text: #17181b,
+    text-muted: #5d606a,
+    // From the brand color (config `$brand`, or `--od-color-brand`), at a
+    // lightness that keeps every pairing AA; chroma capped to stay in gamut.
+    primary: oklch(from var(--od-color-brand) 0.5 min(c, 0.2) h),
+    primary-soft: oklch(from var(--od-color-primary) l c h / 0.1),
+    focus: var(--od-color-primary),
+    success: #106f47,
+    warning: #875500,
+    danger: #b42b2b,
+    danger-soft: oklch(from var(--od-color-danger) l c h / 0.1),
+    // Categorical palette for charts (blue, orange, aqua, yellow, magenta,
+    // green), validated with the dataviz checks: lightness band, chroma,
+    // colour-blind separation (adjacent ΔE >= 9.1), normal vision (>= 19.6).
+    // Aqua, yellow and magenta are under 3:1 on white: charts always pair
+    // color with a legend, tooltips and a data table. Never cycle past 6.
+    chart-1: #2a78d6,
+    chart-2: #eb6834,
+    chart-3: #1baf7a,
+    chart-4: #eda100,
+    chart-5: #e87ba4,
+    chart-6: #008300,
+  ),
+  // Share of a color in tinted backgrounds (buttons…), at rest / hover / active.
+  tints: (
+    base: 8%,
+    hover: 12%,
+    active: 16%,
+  ),
+  shadows: (
+    s: (
+      0 0.0625rem 0.125rem rgb(16 24 40 / 0.06),
+    ),
+    // Same as `s`, without offset: evenly around the element.
+    s-center: (
+      0 0 0.125rem rgb(16 24 40 / 0.06),
+    ),
+    m: (
+      0 0.25rem 0.75rem rgb(16 24 40 / 0.08),
+    ),
+    l: (
+      0 0.75rem 2rem rgb(16 24 40 / 0.12),
+    ),
+  ),
+);

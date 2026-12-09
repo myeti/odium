@@ -1,0 +1,34 @@
+// TextInput — see docs/components/text-input.md
+// Uses the shared `.input` box (see _input.scss).
+//
+// Custom properties (set inline from the `rows` / `max-rows` props):
+//   --od-text-input-rows      default: 3
+//   --od-text-input-max-rows  default: unset (grows without limit)
+
+// Block padding of the textarea.
+$padding-block: var(--od-space-s);
+
+// Multi-line: content aligns to the top, addons stay on the first line.
+.input:has(> .input_main > .text-input_control) {
+  align-items: flex-start;
+
+  > .input_left,
+  > .input_right {
+    min-block-size: calc(1lh + 2 * #{$padding-block});
+  }
+
+  > .input_icon {
+    margin-block-start: calc(#{$padding-block} + (1lh - 1rem) / 2);
+  }
+}
+
+.text-input_control {
+  padding-block: $padding-block;
+  // Grows with its content; utils/autosize does it in JS elsewhere.
+  field-sizing: content;
+  min-block-size: calc(var(--od-text-input-rows, 3) * 1lh + 2 * #{$padding-block});
+  // Without `--od-text-input-max-rows` the declaration is invalid at computed
+  // time and falls back to `none`; beyond it, the textarea scrolls.
+  max-block-size: calc(var(--od-text-input-max-rows) * 1lh + 2 * #{$padding-block});
+  resize: none;
+}

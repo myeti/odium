@@ -1,0 +1,38 @@
+// NotificationList — see docs/components/notification-list.md
+//
+// A list of NotificationItems, optionally in NotificationGroups ("Today"…),
+// under a header (a Heading: title and actions). No surface of its own: it
+// sits in a Panel, a popover… Given a height (or a max-height), the items
+// scroll under the header and the groups' sticky labels.
+//
+// The block is a size container: narrow, the items' actions move under their
+// text (see _notification-item.scss).
+//
+// Custom properties:
+//   --od-notification-list-max-height  default: 100% (of a parent with a height)
+
+@use '../tools' as od;
+
+.notification-list {
+  container: notification-list / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: var(--od-notification-list-max-height, 100%);
+}
+
+// A Heading (level 3): title, and the actions on the inline-end.
+.notification-list > .notification-list_header {
+  padding: var(--od-space-s) var(--od-space-m);
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+}
+
+.notification-list_items {
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}

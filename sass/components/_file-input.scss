@@ -1,0 +1,82 @@
+// FileInput — see docs/components/file-input.md
+// `.input` box (see _input.scss) holding a hidden native file input and a
+// label that opens it: [Browse…] file names.
+//
+// Custom properties:
+//   --od-file-input-button-bg  default: var(--od-color-surface-raised)
+
+@use '../tools' as od;
+@use 'input';
+
+$border: var(--od-border-width-thin) solid var(--od-color-border);
+
+// Containing block of the visually hidden native input.
+.file-input {
+  position: relative;
+
+  > .input_main {
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  // First in the box: the button is a segment flush with the start edge.
+  &.input > .input_main:first-child {
+    margin-inline-start: calc(-1 * #{input.edge(input.$button-size)});
+    padding-inline-start: 0;
+
+    .file-input_button {
+      border-start-start-radius: calc(var(--od-radius-m) - var(--od-border-width-thin));
+      border-end-start-radius: calc(var(--od-radius-m) - var(--od-border-width-thin));
+    }
+  }
+
+  // After an icon or left content: separated on both sides.
+  > .input_main:not(:first-child) .file-input_button {
+    border-inline-start: $border;
+  }
+}
+
+// Stays focusable: the box's `:focus-within` ring shows its focus, and
+// Enter / Space open the file dialog natively.
+.file-input_control {
+  @include od.visually-hidden;
+}
+
+.file-input_trigger {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: var(--od-space-m);
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+// Full-height segment separated from the names by a rule; the whole label is
+// the click target.
+.file-input_button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline: var(--od-space-m);
+  border-inline-end: $border;
+  background: var(--od-file-input-button-bg, var(--od-color-surface-raised));
+  font-size: var(--od-font-size-s);
+  font-weight: var(--od-font-weight-medium);
+  transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+  .file-input_trigger:hover & {
+    background: var(--od-color-surface-hover);
+  }
+}
+
+.file-input_names {
+  @include od.truncate;
+
+  flex: 1;
+  align-self: center;
+  min-inline-size: 0;
+
+  &.empty {
+    color: var(--od-color-text-muted);
+  }
+}

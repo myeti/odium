@@ -1,0 +1,107 @@
+// ProgressCircle — see docs/components/progress-circle.md
+//
+// An SVG ring filled clockwise from the top (like a clock, so not mirrored in
+// RTL), the value (or custom content) in the middle. The arc's circle has
+// `pathLength="100"`: its dash offset is 100 minus the percentage, set inline
+// and transitioned. Indeterminate: a quarter arc spins (a pulse under reduced
+// motion — the duration tokens can't stop an infinite animation).
+//
+// Tones (tools/_tones.scss): the block's color is the tone — `.main` without a
+// style — and the ring uses it as `currentColor`, since `--od-tone` doesn't
+// inherit.
+//
+// Custom properties:
+//   --od-tone                   the arc's color, set on the block
+//   --od-progress-circle-size   default: 4rem; 2.5rem with `.small`, 6rem with `.large`
+
+@use '../tools' as od;
+
+$stroke: 3.5;
+
+.progress-circle {
+  @include od.tones(var(--od-color-primary));
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--od-progress-circle-size, 4rem);
+  aspect-ratio: 1;
+  color: var(--od-tone);
+  font-size: var(--od-font-size-s);
+  vertical-align: middle;
+
+  // Ring and value stacked.
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  &.small {
+    inline-size: var(--od-progress-circle-size, 2.5rem);
+    font-size: var(--od-font-size-xxs);
+  }
+
+  &.large {
+    inline-size: var(--od-progress-circle-size, 6rem);
+    font-size: var(--od-font-size-l);
+  }
+}
+
+.progress-circle_svg {
+  inline-size: 100%;
+  block-size: 100%;
+  // The circle starts on the right: start at the top.
+  rotate: -90deg;
+
+  .progress-circle.indeterminate & {
+    animation: progress-circle-spin 1s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: progress-circle-pulse 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+.progress-circle_track,
+.progress-circle_arc {
+  fill: none;
+  stroke-width: $stroke;
+}
+
+.progress-circle_track {
+  stroke: color-mix(in srgb, currentcolor var(--od-tint-active), transparent);
+}
+
+.progress-circle_arc {
+  stroke: currentcolor;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset var(--od-duration-base) var(--od-easing-standard);
+
+  .progress-circle.indeterminate & {
+    stroke-dashoffset: 75;
+    stroke-linecap: round;
+  }
+}
+
+.progress-circle_value {
+  color: var(--od-color-text);
+  font-weight: var(--od-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+@keyframes progress-circle-spin {
+  from {
+    rotate: -90deg;
+  }
+
+  to {
+    rotate: 270deg;
+  }
+}
+
+@keyframes progress-circle-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

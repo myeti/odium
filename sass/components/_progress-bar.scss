@@ -1,0 +1,103 @@
+// ProgressBar — see docs/components/progress-bar.md
+//
+// A label and value over a track; the fill grows from the inline-start (RTL
+// included) with a transition. Without a value it's indeterminate: a stripe
+// slides along the track (a pulse under reduced motion — the duration tokens
+// can't stop an infinite animation, hence the media query).
+//
+// Tones (tools/_tones.scss): the block's color is the tone — `.main` without a
+// style — and the track and fill use it as `currentColor`, since `--od-tone`
+// doesn't inherit.
+//
+// Custom properties:
+//   --od-tone                  the fill's color, set on the block
+//   --od-progress-bar-height   default: 0.5rem; 0.25rem with `.small`
+
+@use '../tools' as od;
+
+.progress-bar {
+  @include od.tones(var(--od-color-primary));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  min-inline-size: 0;
+  color: var(--od-tone);
+}
+
+.progress-bar_header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--od-space-s);
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+
+  .progress-bar.small & {
+    font-size: var(--od-font-size-xs);
+  }
+}
+
+.progress-bar_label {
+  @include od.truncate;
+
+  min-inline-size: 0;
+}
+
+.progress-bar_value {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--od-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar_track {
+  position: relative;
+  block-size: var(--od-progress-bar-height, 0.5rem);
+  overflow: hidden;
+  border-radius: var(--od-radius-full);
+  background: color-mix(in srgb, currentcolor var(--od-tint-active), transparent);
+
+  .progress-bar.small & {
+    block-size: var(--od-progress-bar-height, 0.25rem);
+  }
+}
+
+// Its inline-size is set inline (the value's percentage).
+.progress-bar_fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background: currentcolor;
+  transition: inline-size var(--od-duration-base) var(--od-easing-standard);
+
+  .progress-bar.indeterminate & {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 40%;
+    animation: progress-bar-slide 1.6s var(--od-easing-standard) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      inset-inline-start: 0;
+      inline-size: 100%;
+      animation: progress-bar-pulse 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+// Logical offsets: slides toward the inline-end in both directions.
+@keyframes progress-bar-slide {
+  from {
+    inset-inline-start: -40%;
+  }
+
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@keyframes progress-bar-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

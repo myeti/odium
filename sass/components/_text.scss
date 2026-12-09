@@ -1,0 +1,31 @@
+// Text — see docs/components/text.md
+//
+// CSS only, on any element (`<p>`, `<span>`…): no margin, and modifiers for
+// secondary text — `.muted` (color), `.small` / `.xsmall` (size), `.strong`
+// (weight), `.truncate` (one line, with an ellipsis).
+
+@use '../tools' as od;
+
+.text {
+  margin: 0;
+
+  &.muted {
+    color: var(--od-color-text-muted);
+  }
+
+  &.small {
+    font-size: var(--od-font-size-s);
+  }
+
+  &.xsmall {
+    font-size: var(--od-font-size-xs);
+  }
+
+  &.strong {
+    font-weight: var(--od-font-weight-semibold);
+  }
+
+  &.truncate {
+    @include od.truncate;
+  }
+}

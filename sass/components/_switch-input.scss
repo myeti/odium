@@ -1,0 +1,74 @@
+// SwitchInput — see docs/components/switch-input.md
+// Inside a bare `.input` box. A checkbox with `role="switch"`.
+
+@use '../tools' as od;
+@use 'checkbox-input';
+
+$track-inline: 2.5rem;
+$track-block: 1.5rem;
+$thumb: 1.125rem;
+// Gap between the thumb and the track's edge (inside the border).
+$gap: 0.125rem;
+
+.switch-input {
+  @include checkbox-input.option;
+}
+
+.switch-input_control {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: $track-inline;
+  block-size: $track-block;
+  margin: 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border-strong);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-field);
+  cursor: inherit;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    border-color var(--od-duration-fast) var(--od-easing-standard);
+
+  // Thumb. Moves with `inset-inline-start`, so it follows the direction.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: $gap;
+    inline-size: $thumb;
+    block-size: $thumb;
+    margin-block: auto;
+    border-radius: var(--od-radius-full);
+    background: var(--od-color-border-strong);
+    transition:
+      inset-inline-start var(--od-duration-fast) var(--od-easing-standard),
+      background-color var(--od-duration-fast) var(--od-easing-standard);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--od-color-text-muted);
+  }
+
+  &:checked {
+    border-color: var(--od-color-primary);
+    background: var(--od-color-primary);
+
+    &::before {
+      inset-inline-start: calc(100% - #{$thumb} - #{$gap});
+      background: var(--od-color-surface);
+    }
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+
+  &:user-invalid,
+  &[aria-invalid='true'] {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.switch-input_label {
+  min-inline-size: 0;
+}

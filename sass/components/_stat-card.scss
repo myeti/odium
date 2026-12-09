@@ -1,0 +1,162 @@
+// StatCard — see docs/components/stat-card.md
+//
+// A KPI tile: label (+ icon), big value, delta with a trend arrow, optional
+// sparkline. Same surface as a Panel. A container: when the card is wide
+// enough, the sparkline moves beside the value.
+//
+// Tones (tools/_tones.scss): the style modifiers (`.main`, `.success`…) color
+// the icon and the sparkline. The delta has its own tone: success when the
+// trend is good, danger when it's bad.
+//
+// Custom properties:
+//   --od-tone                 the style's color, set on the card
+//   --od-stat-card-tone       the card's tone, read by its parts (set by the style modifiers)
+//   --od-stat-card-bg         default: var(--od-color-surface)
+//   --od-stat-card-shadow     default: var(--od-shadow-m)
+//   --od-stat-card-padding    default: var(--od-space-m)
+
+@use '../tools' as od;
+
+.stat-card {
+  @include od.tones;
+  // `--od-tone` doesn't inherit: hand it down to the parts.
+  --od-stat-card-tone: var(--od-tone);
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-s);
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: var(--od-stat-card-padding, var(--od-space-m));
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-stat-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-stat-card-shadow, var(--od-shadow-m));
+}
+
+.stat-card_header {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-inline-size: 0;
+}
+
+.stat-card_label {
+  @include od.truncate;
+
+  flex: 1;
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  font-weight: var(--od-font-weight-medium);
+}
+
+.stat-card_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--od-radius-m);
+  background: color-mix(in srgb, var(--od-stat-card-tone) var(--od-tint-base), transparent);
+  color: var(--od-stat-card-tone);
+
+  > img,
+  > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+.stat-card_body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--od-space-s);
+
+  @container (width >= 20rem) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.stat-card_figures {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  min-inline-size: 0;
+}
+
+.stat-card_value {
+  @include od.truncate;
+
+  margin: 0;
+  font-size: var(--od-font-size-xxl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+}
+
+.stat-card_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-xs) var(--od-space-s);
+  margin: 0;
+  font-size: var(--od-font-size-xs);
+}
+
+// The arrow and the sign carry the direction, not only the color.
+.stat-card_delta {
+  @include od.tones;
+  @include od.tone-soft;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  padding: var(--od-space-xxs) var(--od-space-xs);
+  border-radius: var(--od-radius-s);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--od-font-weight-semibold);
+  white-space: nowrap;
+
+  > svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+}
+
+.stat-card_caption {
+  color: var(--od-color-text-muted);
+}
+
+.stat-card_sparkline {
+  display: block;
+  flex: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  overflow: visible;
+  color: var(--od-stat-card-tone);
+
+  @container (width >= 20rem) {
+    inline-size: 45%;
+  }
+}
+
+.stat-card_line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 0.125rem;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  // The viewBox is stretched: keep the stroke even.
+  vector-effect: non-scaling-stroke;
+}
+
+.stat-card_area {
+  fill: currentcolor;
+  opacity: 0.12;
+}

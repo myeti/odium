@@ -1,0 +1,83 @@
+// Avatar — see docs/components/avatar.md
+//
+// A person's (or an organization's, `.square`) picture, or their initials
+// when there's none or it fails to load. Sizes: `.small`, default, `.large`,
+// `.xlarge`. An optional status dot at the bottom end.
+//
+// Custom properties:
+//   --od-avatar-size   default: 2rem (1.5rem small, 3rem large, 4rem xlarge)
+//   --od-avatar-bg     default: var(--od-color-primary-soft)
+//   --od-avatar-color  initials; default: var(--od-color-primary)
+//   --od-avatar-ring   space around it, e.g. in an AvatarGroup; default: var(--od-color-surface)
+
+$size: var(--od-avatar-size, 2rem);
+
+.avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: $size;
+  block-size: $size;
+  border-radius: var(--od-radius-full);
+  background: var(--od-avatar-bg, var(--od-color-primary-soft));
+  color: var(--od-avatar-color, var(--od-color-primary));
+  // Initials scale with the avatar.
+  font-size: calc(#{$size} * 0.4);
+  font-weight: var(--od-font-weight-semibold);
+  vertical-align: middle;
+
+  &.small {
+    --od-avatar-size: 1.5rem;
+  }
+
+  &.large {
+    --od-avatar-size: 3rem;
+  }
+
+  &.xlarge {
+    --od-avatar-size: 4rem;
+  }
+
+  &.square {
+    border-radius: var(--od-radius-m);
+  }
+}
+
+.avatar_image {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+// Trimmed to the capitals, so they center optically.
+.avatar_initials {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  user-select: none;
+}
+
+// At the bottom end, with a ring of the surface around it.
+.avatar_status {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: max(0.5rem, #{$size} * 0.28);
+  block-size: max(0.5rem, #{$size} * 0.28);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-text-muted);
+  box-shadow: 0 0 0 0.125rem var(--od-avatar-ring, var(--od-color-surface));
+
+  &.online {
+    background: var(--od-color-success);
+  }
+
+  &.busy {
+    background: var(--od-color-danger);
+  }
+
+  &.away {
+    background: var(--od-color-warning);
+  }
+}

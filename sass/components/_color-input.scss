@@ -1,0 +1,101 @@
+// ColorInput — see docs/components/color-input.md
+//
+//   .color-input
+//     .input  [left] [icon] [picker swatch + hex text] [right]
+//     .color-input_swatches  (preset colors, optional)
+//
+// The picker is the native <input type="color">, drawn as a swatch at the
+// inline-start of the box; the hex text input next to it is the control
+// (Field label, validation, form value).
+//
+// Custom properties:
+//   --od-color-input-swatch-size  default: 1.5rem
+
+@use '../tools' as od;
+@use 'input';
+
+$swatch-size: var(--od-color-input-swatch-size, 1.5rem);
+
+.color-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-s);
+  min-inline-size: 0;
+}
+
+// Native color input, reduced to its swatch.
+.color-input_picker {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border-strong);
+  border-radius: var(--od-radius-s);
+  background: none;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: 0;
+    border-radius: calc(var(--od-radius-s) - var(--od-border-width-thin));
+  }
+
+  &::-moz-color-swatch {
+    border: 0;
+    border-radius: calc(var(--od-radius-s) - var(--od-border-width-thin));
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+
+  // At the edge: as far from the side as from the top and bottom.
+  .input_main:first-child > & {
+    margin-inline-start: calc(#{input.edge(1.5rem)} - var(--od-space-m));
+  }
+}
+
+.color-input_control {
+  font-family: var(--od-font-mono);
+  text-transform: lowercase;
+}
+
+.color-input_swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--od-space-xs);
+}
+
+// Preset color (a radio); the selected one gets a ring, not only a color.
+.color-input_swatch {
+  inline-size: $swatch-size;
+  block-size: $swatch-size;
+  padding: 0;
+  border: var(--od-border-width-thin) solid color-mix(in srgb, var(--od-color-text) 20%, transparent);
+  border-radius: var(--od-radius-s);
+  cursor: pointer;
+  transition: box-shadow var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 0 0.125rem var(--od-color-border-strong);
+  }
+
+  &[aria-checked='true'] {
+    box-shadow:
+      0 0 0 0.125rem var(--od-color-bg),
+      0 0 0 0.25rem var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(0.25rem);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

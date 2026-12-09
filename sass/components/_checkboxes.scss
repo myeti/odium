@@ -1,0 +1,53 @@
+// Checkboxes — see docs/components/checkboxes.md
+// A group of checkboxes inside a bare `.input` box. Same checkbox visuals as
+// CheckboxInput.
+
+@use 'checkbox-input';
+
+.checkboxes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  min-inline-size: 0;
+
+  // Horizontal, wrapping.
+  &.inline {
+    flex-flow: row wrap;
+    column-gap: var(--od-space-l);
+  }
+}
+
+// Control + label on the first row, hint under the label.
+.checkboxes_option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--od-space-s);
+  min-block-size: 1.5rem;
+  cursor: pointer;
+
+  // Not dimmed twice when the whole group is disabled.
+  &.disabled {
+    cursor: not-allowed;
+
+    &:not(.disabled *) {
+      opacity: 0.55;
+    }
+  }
+}
+
+.checkboxes_control {
+  @include checkbox-input.box;
+  @include checkbox-input.check;
+
+  .checkboxes[aria-invalid='true'] & {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.checkboxes_hint {
+  grid-column: 2;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}

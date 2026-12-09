@@ -1,0 +1,105 @@
+// MediaCard — see docs/components/media-card.md
+//
+// An image on top (fixed aspect ratio), a title, a text and footer actions.
+// Same surface as a Panel. With `to`, the title is a link stretched over the
+// whole card (the footer actions stay clickable above it) and the card lifts
+// on hover.
+//
+// Custom properties:
+//   --od-media-card-ratio    default: 16 / 9
+//   --od-media-card-bg       default: var(--od-color-surface)
+//   --od-media-card-shadow   default: var(--od-shadow-m)
+//   --od-media-card-padding  default: var(--od-space-m)
+
+@use '../tools' as od;
+
+$padding: var(--od-media-card-padding, var(--od-space-m));
+
+.media-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-media-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-media-card-shadow, var(--od-shadow-m));
+  transition:
+    box-shadow var(--od-duration-base) var(--od-easing-standard),
+    translate var(--od-duration-base) var(--od-easing-standard);
+
+  &:has(.media-card_link):hover {
+    box-shadow: var(--od-shadow-l);
+    translate: 0 -0.125rem;
+  }
+
+  &:has(.media-card_link:focus-visible) {
+    @include od.focus-ring;
+  }
+}
+
+.media-card_media {
+  aspect-ratio: var(--od-media-card-ratio, 16 / 9);
+  overflow: hidden;
+  background: var(--od-color-surface-raised);
+
+  > img,
+  > video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale var(--od-duration-base) var(--od-easing-standard);
+  }
+
+  .media-card:has(.media-card_link):hover & > img {
+    scale: 1.03;
+  }
+}
+
+.media-card_body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  padding: $padding;
+}
+
+.media-card_title {
+  margin: 0;
+  font-size: var(--od-font-size-l);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+}
+
+// Covers the whole card.
+.media-card_link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.media-card_text {
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+// Above the stretched link.
+.media-card_footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding: 0 $padding $padding;
+}

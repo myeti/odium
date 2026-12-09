@@ -1,0 +1,50 @@
+// Pagination — see docs/components/pagination.md
+//
+// A list of Buttons (`.pagination_button`): soft, the current page `.main
+// .plain`. Page numbers are at least square; the chevrons are mirrored in
+// right-to-left. Wraps on narrow screens.
+
+@use '../tools' as od;
+
+.pagination_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .pagination.small & {
+    gap: var(--od-space-xxs);
+  }
+}
+
+// On a Button: numbers as wide as high at least, with aligned digits.
+.pagination_button {
+  min-inline-size: var(--od-button-height, 2.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination_chevron {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+.pagination_ellipsis {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.5rem;
+  color: var(--od-color-text-muted);
+  user-select: none;
+}

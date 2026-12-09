@@ -1,0 +1,46 @@
+// DonutChart — see docs/components/donut-chart.md
+//
+// A PieChart with a hole: the center shows the total, or the share and label
+// of the hovered / focused slice (or any content, from the default slot /
+// `center` prop).
+//
+// Custom properties:
+//   --od-donut-chart-size       default: 12rem — the donut's diameter (shrinks to fit)
+//   --od-donut-chart-thickness  set inline from `thickness` (share of the radius)
+//   --od-donut-chart-color      set inline per slice (from `color` or
+//                               --od-color-chart-1…6)
+
+@use '../tools' as od;
+@use 'chart';
+@include chart.root(donut-chart);
+@include chart.legend(donut-chart);
+@include chart.radial(donut-chart);
+
+// Fits in the hole.
+.donut-chart_center {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  place-self: center;
+  align-items: center;
+  max-inline-size: calc((1 - var(--od-donut-chart-thickness, 0.3)) * 80%);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+  line-height: var(--od-line-height-tight);
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-chart_total {
+  max-inline-size: 100%;
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-xl);
+  font-weight: var(--od-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.donut-chart_total-label {
+  @include od.truncate;
+
+  max-inline-size: 100%;
+}

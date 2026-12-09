@@ -1,0 +1,57 @@
+// Quote — see docs/components/quote.md
+//
+// A quotation: the quoted text with a tone accent on the inline-start, and an
+// optional caption (author, source). Tones as on Button (main by default);
+// `.soft` adds a tinted background.
+
+@use '../tools' as od;
+
+.quote {
+  @include od.tones(var(--od-color-primary));
+  --od-quote-tone: var(--od-tone);
+
+  margin: 0;
+  padding: var(--od-space-s) var(--od-space-l);
+  border-inline-start: 0.1875rem solid var(--od-quote-tone);
+
+  &.soft {
+    border-start-end-radius: var(--od-radius-m);
+    border-end-end-radius: var(--od-radius-m);
+    background: od.tint(base);
+  }
+}
+
+.quote_text {
+  margin: 0;
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-l);
+  line-height: var(--od-line-height-base);
+  text-wrap: pretty;
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.quote_caption {
+  margin-block-start: var(--od-space-s);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+
+  &::before {
+    content: '— ';
+  }
+}
+
+.quote_author {
+  color: var(--od-color-text);
+  font-weight: var(--od-font-weight-medium);
+}
+
+.quote_source {
+  font-style: italic;
+}

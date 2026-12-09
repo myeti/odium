@@ -1,0 +1,16 @@
+// PieChart — see docs/components/pie-chart.md
+//
+// Slices separated by small parallel gaps, with rounded corners; the hovered
+// / focused slice moves out and the others dim. Beside its legend (label,
+// value, share) when the block is at least 26rem wide, under it otherwise.
+//
+// Custom properties:
+//   --od-pie-chart-size   default: 12rem — the pie's diameter (shrinks to fit)
+//   --od-pie-chart-color  set inline per slice (from `color` or
+//                         --od-color-chart-1…6)
+
+@use '../tools' as od;
+@use 'chart';
+@include chart.root(pie-chart);
+@include chart.legend(pie-chart);
+@include chart.radial(pie-chart);

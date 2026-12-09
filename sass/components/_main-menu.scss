@@ -1,0 +1,166 @@
+// MainMenu — see docs/components/main-menu.md
+//
+// Custom properties (override on :root or any ancestor):
+//   --od-main-menu-width            default: 18rem
+//   --od-main-menu-width-retracted  default: 4rem
+//   --od-main-menu-bg               default: var(--od-color-surface)
+//   --od-main-menu-shadow           default: var(--od-shadow-m)
+//   --od-main-menu-z                default: 100
+//   --od-main-menu-gap              default: var(--od-space-m) (space to the viewport edges)
+//   --od-main-menu-header-height    default: 4rem (also the PageHeader's)
+//   --od-main-menu-backdrop         default: the background color at 60% (drawer, small screens)
+//
+// Below `tablet` the menu is an off-canvas drawer: hidden, `.open` (set by
+// script, see utils/main-menu) slides it in.
+
+@use '../tools' as od;
+
+// Also read by _page.scss to offset the page.
+$width: var(--od-main-menu-width, 18rem);
+$width-retracted: var(--od-main-menu-width-retracted, 4rem);
+$gap: var(--od-main-menu-gap, var(--od-space-m));
+$header-height: var(--od-main-menu-header-height, 4rem);
+// Distance from a nav item's inline-start edge to its icon's center: item
+// padding (0.5rem) + half the icon (0.625rem). See _nav-item.scss.
+$item-icon-center: 1.125rem;
+
+// A floating panel by default: away from the viewport edges, all corners
+// rounded. `.attached` sticks it to the edge.
+.main-menu {
+  position: fixed;
+  inset-block: $gap;
+  inset-inline-start: $gap;
+  z-index: var(--od-main-menu-z, 100);
+  display: flex;
+  flex-direction: column;
+  inline-size: $width;
+  background: var(--od-main-menu-bg, var(--od-color-surface));
+  // Drawn inside without taking space (unlike a border), so the rail's
+  // content — logo, icons, separators, avatar — centers exactly.
+  outline: var(--od-border-width-thin) solid var(--od-color-border);
+  outline-offset: calc(-1 * var(--od-border-width-thin));
+  border-radius: var(--od-radius-l);
+  box-shadow: var(--od-main-menu-shadow, var(--od-shadow-m));
+  transition: inline-size var(--od-duration-base) var(--od-easing-standard);
+
+  &.retracted {
+    inline-size: $width-retracted;
+  }
+
+  // Full height, against the inline-start edge of the viewport.
+  &.attached {
+    inset-block: 0;
+    inset-inline-start: 0;
+    outline: none;
+    border-radius: 0;
+
+    // Inline-end rule, also without taking space.
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: var(--od-border-width-thin);
+      background: var(--od-color-border);
+      pointer-events: none;
+    }
+  }
+
+  // Small screens: an off-canvas drawer, expanded, over a dimmed page.
+  @include od.down(tablet) {
+    inline-size: min(#{$width}, 100vw - 2 * #{$gap});
+    visibility: hidden;
+    translate: calc(-100% - 2 * #{$gap}) 0;
+    transition:
+      translate var(--od-duration-base) var(--od-easing-standard),
+      box-shadow var(--od-duration-base) var(--od-easing-standard),
+      visibility var(--od-duration-base) allow-discrete;
+
+    &:dir(rtl) {
+      translate: calc(100% + 2 * #{$gap}) 0;
+    }
+
+    &.attached {
+      inline-size: min(#{$width}, 100vw - #{$gap});
+    }
+
+    &.open {
+      visibility: visible;
+      translate: 0 0;
+      // The page behind, dimmed (a backdrop that takes no element).
+      box-shadow:
+        var(--od-shadow-l),
+        0 0 0 100vmax var(--od-main-menu-backdrop, color-mix(in srgb, var(--od-color-bg) 60%, transparent));
+    }
+  }
+}
+
+.main-menu_header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: $header-height;
+  padding-inline: var(--od-space-m);
+}
+
+.main-menu_body {
+  flex: 1;
+  min-block-size: 0;
+  // Inline padding centers the nav items' icons in the retracted rail, in
+  // line with the brand logo and the user avatar.
+  padding: var(--od-space-s) calc(#{$width-retracted} / 2 - #{$item-icon-center});
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-color-border) transparent;
+}
+
+.main-menu_footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  padding: var(--od-space-s);
+}
+
+// Retract / expand button, straddling the inline-end edge next to the header.
+.main-menu_toggle {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: -0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-surface-raised);
+  color: var(--od-color-text-muted);
+  box-shadow: var(--od-shadow-s);
+  cursor: pointer;
+  transition: color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+}
+
+.main-menu_toggle-icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  transition: rotate var(--od-duration-base) var(--od-easing-standard);
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .main-menu.retracted & {
+    rotate: 180deg;
+  }
+}

@@ -1,0 +1,83 @@
+// Panel — see docs/components/panel.md
+//
+// A card-like container: header (a Heading: title, subtitle, actions), body,
+// footer.
+// Fills its grid cell, so panels in a row share their height.
+//
+// Custom properties:
+//   --od-panel-bg       default: var(--od-color-surface)
+//   --od-panel-shadow   default: var(--od-shadow-m) (as the MainMenu)
+//   --od-panel-padding  default: var(--od-space-m)
+
+@use '../tools' as od;
+
+$padding: var(--od-panel-padding, var(--od-space-m));
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-inline-size: 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-panel-bg, var(--od-color-surface));
+  box-shadow: var(--od-panel-shadow, var(--od-shadow-m));
+}
+
+// A Heading (level 3): title, subtitle, and the header slot on the right.
+.panel > .panel_header {
+  padding: $padding;
+}
+
+.panel_body {
+  flex: 1;
+  // Content can adapt to the panel's width (container queries).
+  container-type: inline-size;
+  min-block-size: 0;
+  padding: $padding;
+
+  // The header's padding already separates them.
+  .panel_header + & {
+    padding-block-start: 0;
+  }
+}
+
+.panel_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--od-space-s);
+  padding: var(--od-space-s) $padding;
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+}
+
+// Tones (as on Button): a style colors the border and tints the background;
+// `.soft` tints without a border, `.plain` fills with the tone.
+.panel {
+  @include od.tones(var(--od-color-border));
+
+  &:is(.main, .danger, .warn, .success, .invert) {
+    border-color: var(--od-tone);
+    background: color-mix(in srgb, var(--od-tone) var(--od-tint-base), var(--od-panel-bg, var(--od-color-surface)));
+  }
+
+  &.soft {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--od-tone) var(--od-tint-base), var(--od-panel-bg, var(--od-color-surface)));
+  }
+
+  &.plain {
+    border-color: transparent;
+    background: var(--od-tone);
+    color: var(--od-tone-on);
+
+    .heading_subtitle {
+      color: color-mix(in srgb, var(--od-tone-on) 80%, transparent);
+    }
+
+    .panel_footer {
+      border-color: color-mix(in srgb, var(--od-tone-on) 25%, transparent);
+    }
+  }
+}

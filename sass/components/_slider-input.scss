@@ -1,0 +1,136 @@
+// SliderInput — see docs/components/slider-input.md
+// Inside a bare `.input` box: a track with a fill, under a transparent native
+// range input that only shows its thumb. The fill grows from the inline-start
+// edge and the native input already reverses under `dir="rtl"`.
+//
+// Custom properties:
+//   --od-slider-input-fill   set inline by the component (0%–100%)
+//   --od-slider-input-track  default: var(--od-color-border)
+//   --od-slider-input-color  default: var(--od-color-primary)
+
+@use '../tools' as od;
+
+// Height of the native input: the pointer target.
+$height: 2rem;
+$thumb: 1.5rem;
+$track: 0.5rem;
+
+// Native range input reduced to its thumb.
+@mixin control {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: $height;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+
+  &::-webkit-slider-runnable-track {
+    block-size: 100%;
+    background: none;
+  }
+
+  &::-moz-range-track {
+    background: none;
+  }
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+
+    appearance: none;
+    // WebKit aligns the thumb on the top of the track.
+    margin-block-start: ($height - $thumb) * 0.5;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    @include thumb-focus;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    @include thumb-focus;
+  }
+
+  &:disabled {
+    cursor: inherit;
+  }
+}
+
+@mixin thumb {
+  box-sizing: border-box;
+  inline-size: $thumb;
+  block-size: $thumb;
+  border: 0.1875rem solid var(--od-color-surface);
+  border-radius: var(--od-radius-full);
+  background: var(--od-slider-input-color, var(--od-color-primary));
+  box-shadow: var(--od-shadow-s);
+  cursor: inherit;
+  transition: box-shadow var(--od-duration-fast) var(--od-easing-standard);
+}
+
+@mixin thumb-focus {
+  box-shadow:
+    0 0 0 0.125rem var(--od-color-surface),
+    0 0 0 0.25rem var(--od-color-focus);
+}
+
+// Track inset by half a thumb on each side, so that a percentage of it ends
+// exactly under the thumb's center.
+@mixin track {
+  position: relative;
+  block-size: $track;
+  margin-inline: $thumb * 0.5;
+  border-radius: var(--od-radius-full);
+  background: var(--od-slider-input-track, var(--od-color-border));
+}
+
+@mixin fill {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: var(--od-slider-input-color, var(--od-color-primary));
+}
+
+@mixin value {
+  flex: none;
+  min-inline-size: 2.5rem;
+  color: var(--od-color-text);
+  font-size: var(--od-font-size-s);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.slider-input {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: $height;
+}
+
+.slider-input_track {
+  @include track;
+}
+
+.slider-input_fill {
+  @include fill;
+
+  inset-inline-start: 0;
+  inline-size: var(--od-slider-input-fill, 0%);
+}
+
+.slider-input_control {
+  @include control;
+}
+
+.slider-input_value {
+  @include value;
+}

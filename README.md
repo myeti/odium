@@ -48,8 +48,8 @@ utils/           shared framework-agnostic TS (positioning, validation, storesâ€
 docs/            Markdown documentation (shipped in the package)
 demo/            Vue demo app (not published)
   dashboard/       a simulated dashboard (Overview, Customers, Profile) built with Odium
-  pages.ts         styleguide pages and their section order
-  showcases/       <page>/<name>.vue, auto-discovered, shown with their source
+  styleguide.ts    the styleguide: categories, one page per component
+  showcases/       <component>/<n>-<example>.vue: one panel per example, shown with its source
 build/           Vite configs (library + demo), Vue â†” React parity test
 eslint.config.js, stylelint.config.js, .prettierrc.json   lint and format
 ```

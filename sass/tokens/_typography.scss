@@ -1,0 +1,39 @@
+// TODO: values to be tuned from reference screenshots.
+$font-family: (
+  base: (
+    inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    roboto,
+    sans-serif,
+  ),
+  mono: (
+    ui-monospace,
+    'SF Mono',
+    menlo,
+    consolas,
+    monospace,
+  ),
+);
+
+// Sizes are relative to the 14px root (see $root-font-size).
+$font-size: (
+  xxs: 0.7rem,
+  xs: 0.8rem,
+  s: 0.9rem,
+  m: 1rem,
+  l: 1.15rem,
+  xl: 1.4rem,
+  xxl: 1.75rem,
+);
+$font-weight: (
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+);
+$line-height: (
+  tight: 1.25,
+  base: 1.5,
+);

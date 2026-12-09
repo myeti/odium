@@ -1,0 +1,144 @@
+// Announcement — see docs/components/announcement.md
+//
+// An important message (callout): icon, title, message, actions and an
+// optional dismiss button. Tones (tools/_tones.scss): without a style it looks
+// like `.main` (info); appearances: default (border + tint), `.soft` (tint),
+// `.plain` (solid).
+//
+// The block is its own size container: when it's narrow, the actions move
+// under the text instead of sitting on the inline-end.
+//
+// Custom properties:
+//   --od-tone                      the style's color (see tools/_tones.scss), set on the block
+//   --od-tone-on                   text color on the solid color (`.plain`)
+//   --od-announcement-padding      default: var(--od-space-s) var(--od-space-m)
+
+@use '../tools' as od;
+
+$icon-size: 1.25rem;
+$icon-gap: var(--od-space-s);
+// One line of message text: the icon and dismiss button center on it.
+$line: calc(var(--od-font-size-m) * var(--od-line-height-base));
+
+.announcement {
+  @include od.tones(var(--od-color-primary));
+
+  container: announcement / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--od-space-s) $icon-gap;
+  padding: var(--od-announcement-padding, var(--od-space-s) var(--od-space-m));
+  border: var(--od-border-width-thin) solid;
+  border-radius: var(--od-radius-m);
+  line-height: var(--od-line-height-base);
+
+  // The block's color is the tone: the icon and dismiss button inherit it,
+  // the text resets it (`--od-tone` doesn't inherit).
+  @include od.tone-outline;
+
+  &.soft {
+    @include od.tone-soft;
+  }
+
+  &.plain {
+    @include od.tone-plain;
+  }
+}
+
+.announcement_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $line;
+
+  > img,
+  > svg {
+    inline-size: $icon-size;
+    block-size: $icon-size;
+  }
+}
+
+.announcement_text {
+  flex: 1 1 0;
+  min-inline-size: 10rem;
+  color: var(--od-color-text);
+
+  .announcement.plain & {
+    color: inherit;
+  }
+}
+
+.announcement_title {
+  margin: 0;
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.announcement_message {
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.announcement_actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: var(--od-space-xs);
+  margin-inline-start: var(--od-space-s);
+
+  // Narrow: on their own row, under the text.
+  @container announcement (width < 32rem) {
+    flex-basis: 100%;
+    order: 1;
+    margin-inline-start: 0;
+    padding-inline-start: calc(#{$icon-size} + #{$icon-gap});
+  }
+}
+
+.announcement_dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  // Centered on the first line, its icon lined up with the padding.
+  margin-block: calc((#{$line} - 2rem) / 2);
+  margin-inline-end: calc(-1 * var(--od-space-s));
+  padding: 0;
+  border: 0;
+  border-radius: var(--od-radius-m);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    background: color-mix(in srgb, currentcolor var(--od-tint-hover), transparent);
+  }
+
+  &:active {
+    background: color-mix(in srgb, currentcolor var(--od-tint-active), transparent);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+
+    // The focus color could match a solid tone.
+    .announcement.plain & {
+      outline-color: currentcolor;
+    }
+  }
+
+  > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}

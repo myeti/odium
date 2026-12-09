@@ -1,0 +1,63 @@
+// DescriptionList — see docs/components/description-list.md
+//
+// Label / value pairs (a `<dl>` of DescriptionItems): stacked by default,
+// `.inline` puts each label beside its value, `.divided` rules the items,
+// `--od-description-list-columns` lays them in columns. Narrow containers
+// go back to one column, stacked.
+//
+// Custom properties:
+//   --od-description-list-columns     default: 1 (set by the `columns` prop)
+//   --od-description-list-term-width  `.inline`; default: 12rem
+//   --od-description-list-gap         default: var(--od-space-m)
+
+$gap: var(--od-description-list-gap, var(--od-space-m));
+
+.description-list {
+  display: grid;
+  grid-template-columns: repeat(var(--od-description-list-columns, 1), minmax(0, 1fr));
+  gap: $gap var(--od-space-xl);
+  margin: 0;
+
+  &.divided {
+    row-gap: 0;
+
+    > .description-item {
+      padding-block: var(--od-space-s);
+      border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+    }
+  }
+
+  &.inline > .description-item {
+    grid-template-columns: var(--od-description-list-term-width, 12rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--od-space-m);
+  }
+
+  @container (width < 36rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @container (width < 28rem) {
+    &.inline > .description-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--od-space-xxs);
+    }
+  }
+}
+
+.description-item {
+  display: grid;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+}
+
+.description-item_term {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.description-item_details {
+  margin: 0;
+  color: var(--od-color-text);
+  overflow-wrap: anywhere;
+}

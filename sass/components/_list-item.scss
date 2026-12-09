@@ -1,0 +1,144 @@
+// ListItem — see docs/components/list-item.md
+//
+//   [leading: slot | avatar | icon] title + subtitle … [meta] [actions]
+//
+// With `to`, the title is a link stretched over the whole row; the actions stay
+// above it, clickable.
+//
+// Custom properties:
+//   --od-list-item-avatar-size  default: 2rem
+//   --od-list-item-padding      default: var(--od-space-s) var(--od-space-m); var(--od-space-xs) var(--od-space-s) in a `.compact` List
+
+@use '../tools' as od;
+
+.list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  min-inline-size: 0;
+  padding: var(--od-list-item-padding, var(--od-space-s) var(--od-space-m));
+  border-radius: var(--od-radius-m);
+  transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+  .list.compact > & {
+    gap: var(--od-space-s);
+    padding: var(--od-list-item-padding, var(--od-space-xs) var(--od-space-s));
+  }
+
+  // Separators run edge to edge: square corners.
+  .list.divided > & {
+    border-radius: 0;
+  }
+
+  // Low specificity: `.selected` wins.
+  :where(.list.interactive) > &:hover,
+  &:where(:has(.list-item_link)):hover {
+    background: var(--od-color-surface-hover);
+  }
+
+  &.selected {
+    background: var(--od-color-primary-soft);
+  }
+
+  // The stretched link draws the row's focus ring.
+  &:has(.list-item_link:focus-visible) {
+    @include od.focus-ring(-0.125rem);
+  }
+}
+
+.list-item_leading {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--od-color-text-muted);
+
+  > img,
+  > svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .list-item.selected & {
+    color: var(--od-color-primary);
+  }
+}
+
+.list-item_avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--od-list-item-avatar-size, 2rem);
+  block-size: var(--od-list-item-avatar-size, 2rem);
+  overflow: hidden;
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-primary-soft);
+  color: var(--od-color-primary);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+
+  > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  // Initials: trim the line box to the capitals, so they center optically.
+  > span {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.list-item_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+}
+
+.list-item_title {
+  @include od.truncate;
+
+  font-weight: var(--od-font-weight-medium);
+}
+
+// Covers the whole row (the item is the containing block).
+.list-item_link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.list-item_subtitle {
+  @include od.truncate;
+
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.list-item_meta {
+  flex: none;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Above the stretched link.
+.list-item_actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-xs);
+}

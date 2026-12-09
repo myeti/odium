@@ -1,0 +1,199 @@
+// Tabs — see docs/components/tabs.md
+//
+// A tab list (scrolls horizontally when it overflows, never wraps), an
+// optional `right` area, and the panels (`.tabs_panel`, rendered by each Tab).
+// Default: underlined, the indicator sliding to the active tab. `.pills`: a
+// segmented control like ToggleInput, the indicator being the sliding pill.
+// The indicator's position and width are set inline by script.
+//
+// Custom properties:
+//   --od-tabs-color         the indicator (underline or pill); default: var(--od-color-primary)
+//   --od-tabs-on            text of the active pill; default: var(--od-color-surface)
+//   --od-tabs-panel-gap     space above the panels; default: var(--od-space-m)
+
+@use '../tools' as od;
+@use 'input';
+
+$pills-padding: 0.1875rem;
+$icon-size: 1rem;
+$color: var(--od-tabs-color, var(--od-color-primary));
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.tabs_header {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  min-inline-size: 0;
+  // The rule under the list, drawn inside so the indicator covers it.
+  box-shadow: inset 0 calc(-1 * var(--od-border-width-thin)) var(--od-color-border);
+
+  .tabs.pills > & {
+    box-shadow: none;
+  }
+}
+
+.tabs_list {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow-x: auto;
+  // A thin scrollbar keeps overflowing tabs reachable with a mouse too (the
+  // focused tab also scrolls into view with the keyboard).
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-color-border) transparent;
+  overscroll-behavior-x: contain;
+
+  .tabs.stretch & {
+    flex: 1;
+  }
+
+  .tabs.pills & {
+    gap: 0.125rem;
+    padding: $pills-padding;
+    border: var(--od-border-width-thin) solid var(--od-color-border-strong);
+    border-radius: var(--od-radius-m);
+    background: var(--od-color-surface);
+  }
+}
+
+.tabs_tab {
+  position: relative;
+  // Above the pill indicator.
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--od-space-xs);
+  min-block-size: input.$height;
+  padding-inline: var(--od-space-m);
+  border: 0;
+  border-radius: var(--od-radius-m) var(--od-radius-m) 0 0;
+  background: none;
+  color: var(--od-color-text-muted);
+  font: inherit;
+  font-weight: var(--od-font-weight-medium);
+  line-height: var(--od-line-height-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    color: var(--od-color-text);
+  }
+
+  &.active {
+    color: var(--od-color-text);
+  }
+
+  // Inside: the list clips its overflow.
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .tabs.stretch & {
+    flex: 1;
+  }
+
+  .tabs.pills & {
+    // Same height as the inputs, with the list's border and padding.
+    min-block-size: calc(#{input.$height} - 2 * var(--od-border-width-thin) - 2 * #{$pills-padding});
+    border-radius: calc(var(--od-radius-m) - #{$pills-padding});
+    font-size: var(--od-font-size-s);
+
+    &:hover:not(.active, :disabled) {
+      background: var(--od-color-surface-hover);
+    }
+
+    &.active {
+      color: var(--od-tabs-on, var(--od-color-surface));
+    }
+
+    &:focus-visible {
+      @include od.focus-ring(0.0625rem);
+    }
+  }
+}
+
+.tabs_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.tabs_label {
+  @include od.truncate;
+}
+
+.tabs_tag {
+  flex: none;
+  padding: 0.0625rem var(--od-space-s);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-primary-soft);
+  color: var(--od-color-primary);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-base);
+
+  .tabs.pills .tabs_tab.active & {
+    background: var(--od-color-surface);
+  }
+}
+
+// Positioned (left, width) by script, in physical pixels.
+.tabs_indicator {
+  position: absolute;
+  inset-block-end: 0;
+  block-size: var(--od-border-width-thick);
+  border-radius: var(--od-radius-full);
+  background: $color;
+  pointer-events: none;
+  transition:
+    left var(--od-duration-base) var(--od-easing-standard),
+    width var(--od-duration-base) var(--od-easing-standard);
+
+  .tabs.pills & {
+    inset-block: $pills-padding;
+    block-size: auto;
+    border-radius: calc(var(--od-radius-m) - #{$pills-padding});
+  }
+}
+
+.tabs_right {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-s);
+  margin-inline-start: auto;
+}
+
+.tabs_panel {
+  padding-block-start: var(--od-tabs-panel-gap, var(--od-space-m));
+
+  &:focus-visible {
+    @include od.focus-ring;
+
+    border-radius: var(--od-radius-s);
+  }
+}

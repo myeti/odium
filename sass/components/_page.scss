@@ -1,0 +1,136 @@
+// Page — see docs/components/page.md
+//
+// A column: header, body, footer. With an aside (e.g. a QuickMenu), the body
+// and the aside share a row (`.page_content`), the aside on the inline-end
+// side, sticky, from desktop up.
+//
+// Custom properties:
+//   --od-page-padding       default: var(--od-space-l)
+//   --od-page-sticky-offset  where the aside and sticky GridItems stick, under
+//                            the sticky header; default: a PageHeader's height
+
+@use '../tools' as od;
+@use 'main-menu';
+
+$padding: var(--od-page-padding, var(--od-space-l));
+
+.page {
+  // Under the sticky header (a PageHeader's height): where the aside and
+  // sticky content stick.
+  --od-page-sticky-offset-default: var(--od-page-padding, var(--od-space-l));
+
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+
+  &:has(> .page_header) {
+    --od-page-sticky-offset-default: calc(#{main-menu.$gap} + #{main-menu.$header-height} + #{$padding});
+  }
+
+  // An attached MainMenu: the PageHeader has no top gap.
+  .main-menu.attached ~ &:has(> .page_header) {
+    --od-page-sticky-offset-default: calc(#{main-menu.$header-height} + #{$padding});
+  }
+
+  transition: margin-inline-start var(--od-duration-base) var(--od-easing-standard);
+}
+
+// Leave room for a MainMenu placed before the page. The same gap separates
+// the menu from the page whether it floats (a gap on both of its sides) or is
+// attached (no gap on the screen side).
+.main-menu ~ .page {
+  margin-inline-start: calc(#{main-menu.$width} + 2 * #{main-menu.$gap});
+}
+
+.main-menu.retracted ~ .page {
+  margin-inline-start: calc(#{main-menu.$width-retracted} + 2 * #{main-menu.$gap});
+}
+
+.main-menu.attached ~ .page {
+  margin-inline-start: calc(#{main-menu.$width} + #{main-menu.$gap});
+}
+
+.main-menu.attached.retracted ~ .page {
+  margin-inline-start: calc(#{main-menu.$width-retracted} + #{main-menu.$gap});
+}
+
+// Small screens: the menu is a drawer over the page, which takes the whole
+// width.
+@include od.down(tablet) {
+  .main-menu ~ .page,
+  .main-menu.attached ~ .page {
+    margin-inline-start: 0;
+  }
+}
+
+.page_header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  // Room under the header, so scrolled content disappears away from its edge.
+  padding-block-end: var(--od-page-padding, var(--od-space-l));
+  // The page's own color: invisible, but scrolled content passes under it.
+  background: var(--od-color-bg);
+
+  // Phones: the header (title and wrapped actions) scrolls away, leaving the
+  // screen to the content.
+  @include od.down(tablet) {
+    position: static;
+  }
+}
+
+.page_content {
+  display: flex;
+  flex: 1;
+  // Not stretched: a stretched body would have a definite height, and
+  // children sized in percent (a Panel's `block-size: 100%`) would fill it.
+  align-items: flex-start;
+}
+
+.page_body {
+  flex: 1;
+  min-inline-size: 0;
+  // Content can adapt to the body's width (container queries), not only the
+  // viewport's.
+  container-type: inline-size;
+  padding: var(--od-page-padding, var(--od-space-l));
+
+  // The header's bottom room already separates it from the content.
+  .page_header + &,
+  .page_header + .page_content > & {
+    padding-block-start: 0;
+  }
+}
+
+.page_aside {
+  position: sticky;
+  inset-block-start: 0;
+  flex: none;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  // The body's padding already separates them.
+  padding: var(--od-page-padding, var(--od-space-l));
+  padding-inline-start: 0;
+  // Below the sticky header, lined up with the top of the content.
+  .page_header + .page_content > & {
+    inset-block-start: var(--od-page-sticky-offset, var(--od-page-sticky-offset-default));
+    max-block-size: calc(100dvh - var(--od-page-sticky-offset, var(--od-page-sticky-offset-default)));
+    padding-block-start: 0;
+  }
+
+  // No room on smaller screens.
+  @include od.down(desktop) {
+    display: none;
+  }
+}
+
+// Its rule lines up with the content (inset by the page padding), the text
+// centered.
+.page_footer {
+  margin-inline: $padding;
+  padding-block: var(--od-space-m);
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  text-align: center;
+}

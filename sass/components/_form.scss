@@ -1,0 +1,11 @@
+// Form — see docs/components/form.md
+// Layout of a native `<form>` (no component): a column with a gap.
+//
+// Custom properties:
+//   --od-form-gap  default: var(--od-space-l)
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-form-gap, var(--od-space-l));
+}

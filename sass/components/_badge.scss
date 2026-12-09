@@ -1,0 +1,76 @@
+// Badge — see docs/components/badge.md
+//
+// A status or a count, as a pill. Tones as on Button; appearances: default
+// (tint, no border), `.outline` (border + tint), `.plain` (solid). `.dot`
+// starts it with a dot; `.floating` pins it on the top end corner of its
+// positioned parent (an icon Button, an Avatar…).
+//
+// Custom properties:
+//   --od-badge-ring  around a floating badge; default: var(--od-color-bg)
+
+@use '../tools' as od;
+
+.badge {
+  @include od.tones;
+  @include od.tone-soft;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--od-space-xxs);
+  min-inline-size: 1.25rem;
+  min-block-size: 1.25rem;
+  padding-inline: var(--od-space-xs);
+  border: var(--od-border-width-thin) solid;
+  border-radius: var(--od-radius-full);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-medium);
+  // Counts don't shift as they change.
+  font-variant-numeric: tabular-nums;
+  line-height: var(--od-line-height-tight);
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &.outline {
+    @include od.tone-outline;
+  }
+
+  &.plain {
+    @include od.tone-plain;
+  }
+
+  &.dot {
+    padding-inline-start: var(--od-space-xs);
+
+    &::before {
+      content: '';
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-radius: var(--od-radius-full);
+      background: currentcolor;
+    }
+  }
+
+  &.floating {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    min-inline-size: 1.125rem;
+    min-block-size: 1.125rem;
+    padding-inline: 0.25rem;
+    box-shadow: 0 0 0 0.125rem var(--od-badge-ring, var(--od-color-bg));
+    font-size: var(--od-font-size-xxs);
+    font-weight: var(--od-font-weight-bold);
+    pointer-events: none;
+    translate: 35% -35%;
+
+    &:dir(rtl) {
+      translate: -35% -35%;
+    }
+  }
+}
+
+.badge_hidden {
+  @include od.visually-hidden;
+}

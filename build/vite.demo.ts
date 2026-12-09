@@ -1,0 +1,19 @@
+import { resolve } from 'node:path'
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { root } from './entries.ts'
+
+// Demo app. `odium/*` imports resolve to the sources, so the demo uses the
+// library exactly like a consumer would, with HMR and no build step.
+export default defineConfig({
+  root: resolve(root, 'demo'),
+  plugins: [vue()],
+  resolve: {
+    alias: [
+      { find: /^odium\/sass$/, replacement: resolve(root, 'sass/index.scss') },
+      { find: /^odium\/sass\/tools$/, replacement: resolve(root, 'sass/tools/_index.scss') },
+      { find: /^odium\/vue$/, replacement: resolve(root, 'vue/index.ts') },
+      { find: /^odium\/vue\/(.*)$/, replacement: resolve(root, 'vue/$1/index.ts') },
+    ],
+  },
+})

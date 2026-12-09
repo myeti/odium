@@ -1,0 +1,138 @@
+// ProfileCard — see docs/components/profile-card.md
+//
+// Avatar, name, role, a stats row and actions. Same surface as a Panel. A
+// container: centered when narrow, the avatar beside the name when wide.
+//
+// Custom properties:
+//   --od-profile-card-avatar-size  default: 4rem
+//   --od-profile-card-bg           default: var(--od-color-surface)
+//   --od-profile-card-shadow       default: var(--od-shadow-m)
+//   --od-profile-card-padding      default: var(--od-space-l)
+
+@use '../tools' as od;
+
+$wide: 26rem;
+
+.profile-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-m);
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: var(--od-profile-card-padding, var(--od-space-l));
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-profile-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-profile-card-shadow, var(--od-shadow-m));
+}
+
+.profile-card_header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--od-space-s) var(--od-space-m);
+  min-inline-size: 0;
+  text-align: center;
+
+  @container (width >= #{$wide}) {
+    flex-direction: row;
+    text-align: start;
+  }
+}
+
+.profile-card_avatar {
+  --od-avatar-size: var(--od-profile-card-avatar-size, 4rem);
+
+  box-shadow:
+    0 0 0 0.1875rem var(--od-color-surface),
+    0 0 0 0.25rem var(--od-color-border);
+  font-size: var(--od-font-size-l);
+}
+
+.profile-card_identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.profile-card_name {
+  @include od.truncate;
+
+  margin: 0;
+  font-size: var(--od-font-size-l);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+}
+
+.profile-card_role {
+  @include od.truncate;
+
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.profile-card_body {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  text-align: center;
+
+  @container (width >= #{$wide}) {
+    text-align: start;
+  }
+}
+
+// Equal columns separated by rules.
+.profile-card_stats {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding-block: var(--od-space-s);
+  border-block: var(--od-border-width-thin) solid var(--od-color-border);
+}
+
+// Value above its label (the <dt> comes first in the markup).
+.profile-card_stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  padding-inline: var(--od-space-xs);
+
+  & + & {
+    border-inline-start: var(--od-border-width-thin) solid var(--od-color-border);
+  }
+}
+
+.profile-card_stat-label {
+  @include od.truncate;
+
+  max-inline-size: 100%;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.profile-card_stat-value {
+  margin: 0;
+  font-size: var(--od-font-size-l);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+}
+
+.profile-card_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--od-space-s);
+  margin-block-start: auto;
+
+  @container (width >= #{$wide}) {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,221 @@
+// Shared `.input` box of every control — see docs/forms.md
+//
+//   [left] [icon] [main] [right] [addons]
+//
+// Built-in addons (stepper, reveal toggle, clear, select arrow) sit at the
+// inline-end edge, after the user's `right` content.
+//
+// Sizes: `.small` (tools/_sizes.scss), also inherited from a sized container.
+//
+// Custom properties:
+//   --od-input-height  default: the control height (2.5rem, 2rem when small)
+//   --od-input-bg      default: var(--od-color-field)
+//   --od-input-border  default: var(--od-color-border-strong)
+
+@use '../tools' as od;
+
+$height: var(--od-input-height, var(--od-control-height, 2.5rem));
+$button-size: var(--od-control-button-size, 1.5rem);
+$icon-size: var(--od-control-icon-size, 1rem);
+
+// Inline padding that puts an item of `$size` as far from the box's edge as
+// from its top and bottom. Also used by the controls' own segments.
+@function edge($size) {
+  @return calc((#{$height} - 2 * var(--od-border-width-thin) - #{$size}) / 2);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-block-size: $height;
+  // Icons and buttons hug the edge; text gets its own inset (below).
+  padding-inline: edge($button-size);
+  border: var(--od-border-width-thin) solid var(--od-input-border, var(--od-color-border-strong));
+  border-radius: var(--od-radius-m);
+  background: var(--od-input-bg, var(--od-color-field));
+  color: var(--od-color-text);
+  font-size: var(--od-control-font-size, 1em);
+  transition:
+    border-color var(--od-duration-fast) var(--od-easing-standard),
+    box-shadow var(--od-duration-fast) var(--od-easing-standard);
+
+  &.small {
+    @include od.size(small);
+  }
+
+  // Tones (as on Button): a style colors the border and the focus ring;
+  // `.soft` tints the box without a border, `.plain` fills it.
+  @include od.tones(var(--od-input-border, var(--od-color-border-strong)));
+
+  &:not(.bare):is(.main, .danger, .warn, .success, .invert) {
+    border-color: var(--od-tone);
+
+    &:focus-within {
+      border-color: var(--od-tone);
+      box-shadow: 0 0 0 0.1875rem od.tint(hover);
+    }
+  }
+
+  &:not(.bare).soft {
+    border-color: transparent;
+    background: od.tint(base);
+  }
+
+  &:not(.bare).plain {
+    border-color: transparent;
+    background: var(--od-tone);
+    color: var(--od-tone-on);
+
+    .input_control::placeholder,
+    .input_icon,
+    .input_left,
+    .input_right {
+      color: color-mix(in srgb, var(--od-tone-on) 75%, transparent);
+    }
+  }
+
+  // Box states. Bare controls have no box: they style their own parts.
+  &:not(.bare) {
+    &:hover {
+      border-color: var(--od-color-text-muted);
+    }
+
+    // The ring is on the box; the native control has no outline of its own.
+    &:focus-within {
+      border-color: var(--od-color-primary);
+      box-shadow: 0 0 0 0.1875rem var(--od-color-primary-soft);
+    }
+
+    &.valid {
+      border-color: var(--od-color-success);
+    }
+
+    &.invalid,
+    &:has(:user-invalid) {
+      border-color: var(--od-color-danger);
+
+      &:focus-within {
+        box-shadow: 0 0 0 0.1875rem var(--od-color-danger-soft);
+      }
+    }
+  }
+
+  &.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+
+    * {
+      cursor: inherit;
+    }
+  }
+
+  // No box: groups, sliders, drop zones.
+  // Icons and slot content at the edge: as far from the side as from the top
+  // and bottom (the box padding is sized for the larger buttons).
+  // Text at the edge keeps a comfortable inset.
+  &:not(.bare) {
+    > .input_icon:first-child,
+    > .input_left:first-child {
+      margin-inline-start: calc((#{$button-size} - #{$icon-size}) / 2);
+    }
+
+    > .input_right:last-child {
+      margin-inline-end: calc((#{$button-size} - #{$icon-size}) / 2);
+    }
+
+    > .input_main:first-child {
+      padding-inline-start: calc(var(--od-space-m) - #{edge($button-size)});
+    }
+
+    > .input_main:last-child {
+      padding-inline-end: calc(var(--od-space-m) - #{edge($button-size)});
+    }
+  }
+
+  &.bare {
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+.input_left,
+.input_right {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-xs);
+  color: var(--od-color-text-muted);
+}
+
+.input_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  color: var(--od-color-text-muted);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.input_main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+// The native element inside the box.
+.input_control {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  // Small enough for the box's min-height to set its height.
+  padding: var(--od-space-xs) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+
+  &::placeholder {
+    color: var(--od-color-text-muted);
+    opacity: 1;
+  }
+}
+
+// Small icon button inside the box (stepper, reveal toggle, remove…).
+.input_button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $button-size;
+  block-size: $button-size;
+  padding: 0;
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: var(--od-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(0);
+  }
+
+  > svg {
+    inline-size: $icon-size;
+    block-size: $icon-size;
+  }
+}

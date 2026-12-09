@@ -1,0 +1,26 @@
+// Hides content visually while keeping it available to assistive technology.
+@mixin visually-hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Keyboard focus indicator. Use inside `&:focus-visible`.
+// A negative $offset draws it inside, for elements in a clipping container.
+@mixin focus-ring($offset: 0.125rem) {
+  outline: 0.125rem solid var(--od-color-focus);
+  outline-offset: $offset;
+}
+
+// Single-line text truncated with an ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,122 @@
+// QuickMenu — see docs/components/quick-menu.md
+//
+// "On this page": links to the page's headings along a rail, the section being
+// read marked on the rail. Meant for the Page's aside, on the inline-end side.
+// The marker slides from item to item where CSS anchor positioning is scoped
+// (`anchor-scope`); elsewhere each link shows its own.
+//
+// Custom properties:
+//   --od-quick-menu-width   default: 14rem
+//   --od-quick-menu-indent  per heading level; default: var(--od-space-m)
+//   --od-quick-menu-color   the marker; default: var(--od-color-primary)
+//   --od-quick-menu-gap     block padding of each link; default: var(--od-space-xs)
+
+@use '../tools' as od;
+
+$rail: 0.125rem;
+$color: var(--od-quick-menu-color, var(--od-color-primary));
+
+.quick-menu {
+  inline-size: var(--od-quick-menu-width, 14rem);
+  max-inline-size: 100%;
+  font-size: var(--od-font-size-s);
+  anchor-scope: --od-quick-menu-active;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Same style as the NavGroup labels.
+.quick-menu_title {
+  margin-block-end: var(--od-space-xs);
+  padding-inline-start: calc(#{$rail} + var(--od-space-m));
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xxs);
+  font-weight: var(--od-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quick-menu_list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border-inline-start: $rail solid var(--od-color-border);
+  list-style: none;
+}
+
+.quick-menu_link {
+  position: relative;
+  display: block;
+  // Padding, not margins: the rail and the markers stay continuous.
+  padding-block: var(--od-quick-menu-gap, var(--od-space-xs));
+  padding-inline: calc(
+      var(--od-space-m) + var(--od-quick-menu-depth, 0) * var(--od-quick-menu-indent, var(--od-space-m))
+    )
+    var(--od-space-xs);
+  border-radius: var(--od-radius-s);
+  color: var(--od-color-text-muted);
+  line-height: var(--od-line-height-tight);
+  text-decoration: none;
+  transition: color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  // The marker, over the rail.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -$rail;
+    inline-size: $rail;
+    border-radius: var(--od-radius-full);
+    background: $color;
+    opacity: 0;
+    transition: opacity var(--od-duration-fast) var(--od-easing-standard);
+  }
+
+  &.active {
+    color: var(--od-color-text);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+// One marker, sliding to the current link.
+@supports (anchor-scope: all) {
+  .quick-menu_link.active {
+    anchor-name: --od-quick-menu-active;
+
+    &::before {
+      opacity: 0;
+    }
+  }
+
+  .quick-menu_list::after {
+    content: '';
+    position: absolute;
+    position-anchor: --od-quick-menu-active;
+    inset-block: anchor(start) anchor(end);
+    inset-inline-start: -$rail;
+    inline-size: $rail;
+    border-radius: var(--od-radius-full);
+    background: $color;
+    transition:
+      inset-block-start var(--od-duration-base) var(--od-easing-standard),
+      inset-block-end var(--od-duration-base) var(--od-easing-standard);
+  }
+
+  // No current link: no marker.
+  .quick-menu_list:not(:has(.active))::after {
+    display: none;
+  }
+}

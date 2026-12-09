@@ -1,0 +1,250 @@
+// Combobox — see docs/components/combobox.md
+// `.input` box (see _input.scss) whose text input filters a listbox, shown in
+// `.combobox_popup`: a top-layer popover positioned under the box by script
+// (utils/anchor), at least as wide as it, that fades in with
+// @starting-style. With `.multiple`, the selected values are tags before the
+// input and the content wraps, as in TagsInput.
+//
+// Custom properties:
+//   --od-combobox-max-height  default: 16rem (then the list scrolls)
+//   --od-combobox-max-width   default: 24rem (never narrower than the box)
+//   --od-combobox-tag-bg      default: var(--od-color-surface-raised)
+
+@use '../tools' as od;
+@use 'input';
+
+$arrow-size: 1rem;
+$check-size: 1rem;
+$tag-height: 1.75rem;
+// Tags sit as far from the box's edge as from its top and bottom.
+$edge: input.edge($tag-height);
+
+.combobox.multiple {
+  padding-inline: $edge;
+
+  > .input_main {
+    flex-wrap: wrap;
+    gap: var(--od-space-xs);
+    padding-block: $edge;
+  }
+
+  &.input > .input_main:first-child {
+    padding-inline-start: 0;
+  }
+
+  // Same rule as the other boxes, against this box's own padding.
+  &.input > .input_icon:first-child,
+  &.input > .input_left:first-child {
+    margin-inline-start: calc((#{$tag-height} - #{input.$icon-size}) / 2);
+  }
+
+  // The addons keep the place they have without tags.
+  > .combobox_arrow {
+    margin-inline-end: calc((#{$tag-height} - #{input.$button-size}) / 2);
+  }
+
+  // The input keeps a usable width and wraps to its own line when needed.
+  .combobox_control {
+    flex: 1 0 6rem;
+    padding-block: var(--od-space-xxs);
+
+    // No tags yet: the input keeps the usual text inset.
+    &:first-child {
+      padding-inline-start: calc(var(--od-space-m) - #{$edge});
+    }
+  }
+}
+
+.combobox_control {
+  text-overflow: ellipsis;
+}
+
+.combobox_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: $tag-height;
+  padding-inline: var(--od-space-s) 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-s);
+  background: var(--od-combobox-tag-bg, var(--od-color-surface-raised));
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+}
+
+.combobox_tag-text {
+  @include od.truncate;
+}
+
+.combobox_remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: var(--od-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  > svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+}
+
+// Clicking it toggles the list (handled on the box); turned while open.
+.combobox_arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $arrow-size;
+  block-size: $arrow-size;
+  color: var(--od-color-text-muted);
+  cursor: pointer;
+  transition: rotate var(--od-duration-fast) var(--od-easing-standard);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .combobox.open > & {
+    rotate: 180deg;
+  }
+}
+
+.combobox_popup {
+  position: fixed;
+  inset: auto;
+  max-inline-size: var(--od-combobox-max-width, 24rem);
+  max-block-size: var(--od-combobox-max-height, 16rem);
+  margin: 0;
+  padding: var(--od-space-xs);
+  overflow-y: auto;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-surface-raised);
+  // Not the box's (a `.plain` box has its own text color).
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard),
+    display var(--od-duration-fast) allow-discrete,
+    overlay var(--od-duration-fast) allow-discrete;
+
+  // Slides from the box's side (set by utils/anchor after flipping).
+  &[data-placement='top'] {
+    translate: 0 0.25rem;
+  }
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  &[data-placement='top']:popover-open {
+    @starting-style {
+      translate: 0 0.25rem;
+    }
+  }
+}
+
+.combobox_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combobox_option {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding-block: var(--od-space-s);
+  padding-inline: var(--od-space-s) var(--od-space-m);
+  border-radius: var(--od-radius-s);
+  line-height: var(--od-line-height-tight);
+  cursor: pointer;
+
+  // Keyboard or pointer: hovering an option makes it active.
+  &.active {
+    background: var(--od-color-primary-soft);
+  }
+
+  &.disabled {
+    color: var(--od-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    &.active {
+      outline: 0.125rem solid Highlight;
+      outline-offset: -0.125rem;
+    }
+  }
+}
+
+// Check mark of the selected options; its room is kept on the others.
+.combobox_check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $check-size;
+  block-size: $check-size;
+  color: var(--od-color-primary);
+  visibility: hidden;
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .combobox_option.selected > & {
+    visibility: visible;
+  }
+}
+
+.combobox_label {
+  @include od.truncate;
+
+  flex: 1;
+}
+
+.combobox_hint {
+  flex: none;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+// A live region: announced when nothing matches, empty otherwise.
+.combobox_empty {
+  padding-block: var(--od-space-s);
+  padding-inline: var(--od-space-m);
+  color: var(--od-color-text-muted);
+
+  &:empty {
+    display: none;
+  }
+}

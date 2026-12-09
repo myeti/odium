@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use '../config';
+
+@function -bp($name) {
+  @if not map.has-key(config.$breakpoints, $name) {
+    @error 'odium: unknown breakpoint `#{$name}`. Available: #{map.keys(config.$breakpoints)}.';
+  }
+
+  @return map.get(config.$breakpoints, $name);
+}
+
+// width >= $name
+@mixin up($name) {
+  @media (width >= -bp($name)) {
+    @content;
+  }
+}
+
+// width < $name
+@mixin down($name) {
+  @media (width < -bp($name)) {
+    @content;
+  }
+}
+
+// $from <= width < $to
+@mixin between($from, $to) {
+  @media (-bp($from) <= width < -bp($to)) {
+    @content;
+  }
+}

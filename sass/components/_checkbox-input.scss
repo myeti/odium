@@ -1,0 +1,102 @@
+// CheckboxInput — see docs/components/checkbox-input.md
+// Inside a bare `.input` box. Its mixins are reused by Checkboxes and
+// Radioboxes.
+//
+// Custom properties:
+//   --od-checkbox-input-size  default: 1.25rem
+
+@use '../tools' as od;
+
+// Shared base of the custom checkbox / radio (`appearance: none`): an
+// outlined square, filled with the primary color when checked. The invalid
+// state is left to each block (groups mark the whole group, not only the
+// first input carrying the validity).
+@mixin box {
+  appearance: none;
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--od-checkbox-input-size, 1.25rem);
+  block-size: var(--od-checkbox-input-size, 1.25rem);
+  margin: 0;
+  border: var(--od-border-width-thin) solid var(--od-color-border-strong);
+  border-radius: var(--od-radius-s);
+  background: var(--od-color-field);
+  // Color of the checkmark / dot.
+  color: var(--od-color-surface);
+  cursor: inherit;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    border-color var(--od-duration-fast) var(--od-easing-standard),
+    box-shadow var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover:not(:disabled) {
+    border-color: var(--od-color-text-muted);
+  }
+
+  &:checked {
+    border-color: var(--od-color-primary);
+    background-color: var(--od-color-primary);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+}
+
+// Checkmark (and dash when indeterminate), drawn with a mask so it has no
+// direction to mirror.
+@mixin check {
+  &::before {
+    content: '';
+    inline-size: 75%;
+    block-size: 75%;
+    background: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    scale: 0;
+    transition: scale var(--od-duration-fast) var(--od-easing-standard);
+  }
+
+  &:checked::before,
+  &:indeterminate::before {
+    scale: 1;
+  }
+
+  &:indeterminate {
+    border-color: var(--od-color-primary);
+    background-color: var(--od-color-primary);
+
+    &::before {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+// Label row: control + text; the whole row is the pointer target.
+@mixin option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-block-size: 1.5rem;
+  cursor: pointer;
+}
+
+.checkbox-input {
+  @include option;
+}
+
+.checkbox-input_control {
+  @include box;
+  @include check;
+
+  &:user-invalid,
+  &[aria-invalid='true'] {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.checkbox-input_label {
+  min-inline-size: 0;
+}

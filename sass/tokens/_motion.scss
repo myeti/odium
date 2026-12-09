@@ -1,0 +1,9 @@
+// Durations collapse to 0ms under `prefers-reduced-motion: reduce`
+// (see base/_root.scss), so components never need their own media query.
+$duration: (
+  fast: 120ms,
+  base: 200ms,
+);
+$easing: (
+  standard: cubic-bezier(0.2, 0, 0, 1),
+);

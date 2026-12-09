@@ -1,0 +1,59 @@
+// Dark greys. All text / background pairs meet WCAG AA (>= 4.5:1), including
+// colored text on the tinted backgrounds of buttons (12–24% tints).
+// TODO: palette to be tuned from reference screenshots.
+$theme: (
+  scheme: dark,
+  colors: (
+    bg: #16171a,
+    surface: #1d1e22,
+    surface-raised: #232428,
+    surface-hover: #28292e,
+    // Form controls' background: a light veil, so a control stands out from
+    // whatever it sits on (page or panel).
+    field: rgb(255 255 255 / 0.04),
+    border: #313238,
+    border-strong: #70727b,
+    text: #ececee,
+    text-muted: #aaabb1,
+    // From the brand color (config `$brand`, or `--od-color-brand`), at a
+    // lightness that keeps every pairing AA; chroma capped to stay in gamut.
+    primary: oklch(from var(--od-color-brand) 0.76 min(c, 0.13) h),
+    primary-soft: oklch(from var(--od-color-primary) l c h / 0.16),
+    focus: var(--od-color-primary),
+    success: #3ccf8e,
+    warning: #f5b544,
+    danger: #ff8585,
+    danger-soft: oklch(from var(--od-color-danger) l c h / 0.16),
+    // Categorical palette for charts (blue, orange, aqua, yellow, magenta,
+    // green), validated with the dataviz checks on this surface: lightness band,
+    // chroma, colour-blind separation (adjacent ΔE >= 8.4), normal vision
+    // (>= 19.3), >= 3:1 contrast. Assign in order, never cycle past 6.
+    chart-1: #3987e5,
+    chart-2: #d95926,
+    chart-3: #199e70,
+    chart-4: #c98500,
+    chart-5: #d55181,
+    chart-6: #008300,
+  ),
+  // Share of a color in tinted backgrounds (buttons…), at rest / hover / active.
+  tints: (
+    base: 12%,
+    hover: 18%,
+    active: 24%,
+  ),
+  shadows: (
+    s: (
+      0 0.0625rem 0.125rem rgb(0 0 0 / 0.4),
+    ),
+    // Same as `s`, without offset: evenly around the element.
+    s-center: (
+      0 0 0.125rem rgb(0 0 0 / 0.4),
+    ),
+    m: (
+      0 0.25rem 0.75rem rgb(0 0 0 / 0.45),
+    ),
+    l: (
+      0 0.75rem 2rem rgb(0 0 0 / 0.55),
+    ),
+  ),
+);

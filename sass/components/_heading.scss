@@ -1,0 +1,133 @@
+// Heading — see docs/components/heading.md
+//
+// The title row of the library: [left] title + subtitle | [center] | [right].
+// Used alone to divide a page (more room above it than below), and inside
+// PageHeader for the page's own title. The title's size follows its level;
+// levels 4 to 6, titling a group inside a block, have no room of their own.
+//
+// Custom properties:
+//   --od-heading-space-before  default: var(--od-space-xxl)
+//   --od-heading-space-after   default: var(--od-space-xl)
+
+@use '../tools' as od;
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-s) var(--od-space-m);
+  padding-block: var(--od-heading-space-before, var(--od-space-xxl)) var(--od-heading-space-after, var(--od-space-xl));
+
+  // Levels 4 to 6 title a group inside a block (a panel's sections): no room
+  // of their own around them, the layout spaces them.
+  &:has(> .heading_left .heading_title:is(h4, h5, h6)) {
+    padding-block: var(--od-heading-space-before, 0) var(--od-heading-space-after, 0);
+  }
+
+  // With a center: left | center | right, the center truly centered.
+  &:has(> .heading_center) {
+    @include od.up(tablet) {
+      display: grid;
+      grid-template-areas: 'left center right';
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+  }
+}
+
+.heading_left {
+  display: flex;
+  flex: 1;
+  grid-area: left;
+  align-items: center;
+  gap: var(--od-space-s);
+  min-inline-size: 0;
+}
+
+.heading_text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.heading_title {
+  @include od.truncate;
+
+  margin: 0;
+  font-size: var(--od-font-size-m);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+
+  &:is(h1) {
+    font-size: var(--od-font-size-xxl);
+  }
+
+  &:is(h2) {
+    font-size: var(--od-font-size-xl);
+  }
+
+  &:is(h3) {
+    font-size: var(--od-font-size-l);
+  }
+}
+
+.heading_subtitle {
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+}
+
+// Small screens: the center wraps to its own row.
+.heading_center {
+  display: flex;
+  flex-basis: 100%;
+  grid-area: center;
+  order: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--od-space-s);
+
+  @include od.up(tablet) {
+    order: 0;
+  }
+}
+
+.heading_right {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: right;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--od-space-s);
+  margin-inline-start: auto;
+}
+
+// Tones (as on Button): a style colors the title; `.soft` and `.plain` make
+// the heading a tinted / solid band.
+.heading {
+  @include od.tones(var(--od-color-text));
+
+  &:is(.main, .danger, .warn, .success, .invert) {
+    color: var(--od-tone);
+  }
+
+  &:is(.soft, .plain) {
+    margin-block: var(--od-heading-space-before, var(--od-space-xxl)) var(--od-heading-space-after, var(--od-space-xl));
+    padding: var(--od-space-m);
+    border-radius: var(--od-radius-l);
+  }
+
+  &.soft {
+    background: od.tint(base);
+    color: var(--od-tone);
+  }
+
+  &.plain {
+    background: var(--od-tone);
+    color: var(--od-tone-on);
+  }
+
+  &.plain .heading_subtitle {
+    color: color-mix(in srgb, var(--od-tone-on) 80%, transparent);
+  }
+}

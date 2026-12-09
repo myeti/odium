@@ -1,0 +1,127 @@
+// FileDropInput — see docs/components/file-drop-input.md
+// Bare `.input` box (see _input.scss): a drop zone wrapping a hidden native
+// file input, then the list of selected files.
+//
+// Custom properties:
+//   --od-file-drop-input-min-height  default: 8rem
+
+@use '../tools' as od;
+
+.file-drop-input {
+  > .input_main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--od-space-s);
+  }
+}
+
+.file-drop-input_zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--od-space-s);
+  min-block-size: var(--od-file-drop-input-min-height, 8rem);
+  padding: var(--od-space-l);
+  border: var(--od-border-width-thin) dashed var(--od-color-border-strong);
+  background: var(--od-color-field);
+  border-radius: var(--od-radius-l);
+  color: var(--od-color-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--od-duration-fast) var(--od-easing-standard),
+    background-color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    border-color: var(--od-color-text-muted);
+  }
+
+  &:has(:focus-visible) {
+    @include od.focus-ring;
+  }
+
+  &.dragover {
+    border-color: var(--od-color-primary);
+    background: var(--od-color-primary-soft);
+  }
+
+  .file-drop-input.valid & {
+    border-color: var(--od-color-success);
+  }
+
+  .file-drop-input.invalid &,
+  .file-drop-input:has(:user-invalid) & {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.file-drop-input_control {
+  @include od.visually-hidden;
+}
+
+.file-drop-input_icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.file-drop-input_browse {
+  color: var(--od-color-primary);
+  font-weight: var(--od-font-weight-medium);
+  text-decoration: underline;
+}
+
+.file-drop-input_files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-drop-input_file {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding-block: var(--od-space-xs);
+  padding-inline: var(--od-space-s) var(--od-space-xs);
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-surface);
+}
+
+.file-drop-input_file-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--od-color-text-muted);
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.file-drop-input_name {
+  @include od.truncate;
+
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.file-drop-input_size {
+  flex: none;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}

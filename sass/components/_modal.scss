@@ -1,0 +1,159 @@
+// Modal — see docs/components/modal.md
+//
+// A native <dialog> opened with showModal(): top layer, inert background
+// (focus trap), Escape. Header (a Heading: title, subtitle, actions, close
+// button), scrollable body, footer. From `tablet` up: horizontally centered,
+// as tall as its content, near the top (or vertically centered with
+// `.center`); a bottom sheet below. Fades and slides in and out with
+// @starting-style + allow-discrete; instant under reduced motion.
+//
+// Sizes: default, `.wide`, `.full` (the whole viewport, minus a margin).
+//
+// Custom properties:
+//   --od-modal-width     default: 40rem; 64rem with `.wide`
+//   --od-modal-offset    default: min(10dvh, 6rem) — space above a top-placed modal
+//   --od-modal-bg        default: var(--od-color-surface-raised)
+//   --od-modal-padding   default: var(--od-space-m)
+//   --od-modal-backdrop  default: the background color at 60%, blurred
+
+@use '../tools' as od;
+
+$padding: var(--od-modal-padding, var(--od-space-m));
+$margin: var(--od-space-xl);
+$transition:
+  opacity var(--od-duration-base) var(--od-easing-standard),
+  translate var(--od-duration-base) var(--od-easing-standard),
+  display var(--od-duration-base) allow-discrete,
+  overlay var(--od-duration-base) allow-discrete;
+
+// Prevents the page from scrolling behind an open modal.
+:root:has(.modal:modal) {
+  overflow: hidden;
+}
+
+// Mobile first: a bottom sheet.
+.modal {
+  position: fixed;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  // As tall as its content (a fixed element with both insets would stretch).
+  block-size: fit-content;
+  max-block-size: calc(100dvh - #{$margin});
+  margin: auto 0 0;
+  padding: 0;
+  padding-block-end: env(safe-area-inset-bottom, 0);
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-block-end: 0;
+  border-radius: var(--od-radius-l);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  background: var(--od-modal-bg, var(--od-color-surface-raised));
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-l);
+  opacity: 0;
+  translate: 0 100%;
+  transition: $transition;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 100%;
+    }
+  }
+
+  &::backdrop {
+    background: var(--od-modal-backdrop, color-mix(in srgb, var(--od-color-bg) 60%, transparent));
+    backdrop-filter: blur(0.25rem);
+    opacity: 0;
+    transition: $transition;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  &.full {
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border-radius: 0;
+  }
+
+  // Horizontally centered, near the top, sliding in from just below.
+  @include od.up(tablet) {
+    inline-size: min(var(--od-modal-width, 40rem), 100% - 2 * #{$margin});
+    max-block-size: calc(100dvh - var(--od-modal-offset, min(10dvh, 6rem)) - #{$margin});
+    margin: var(--od-modal-offset, min(10dvh, 6rem)) auto auto;
+    padding-block-end: 0;
+    border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+    border-radius: var(--od-radius-l);
+    translate: 0 1rem;
+
+    &[open] {
+      @starting-style {
+        translate: 0 1rem;
+      }
+    }
+
+    // Vertically centered (alerts, confirmations…).
+    &.center {
+      max-block-size: calc(100dvh - 2 * #{$margin});
+      margin: auto;
+    }
+
+    &.wide {
+      --od-modal-width: 64rem;
+    }
+
+    &.full {
+      inline-size: calc(100% - 2 * #{$margin});
+      block-size: calc(100dvh - 2 * #{$margin});
+      max-block-size: calc(100dvh - 2 * #{$margin});
+      margin: auto;
+      border-radius: var(--od-radius-l);
+    }
+  }
+}
+
+// A Heading (level 2): title, subtitle, the header slot and the close button
+// on the inline-end.
+.modal > .modal_header {
+  flex: none;
+  padding: $padding;
+}
+
+// Only the body scrolls: header and footer stay in view.
+.modal_body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: $padding;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  // The header's padding already separates them.
+  .modal_header + & {
+    padding-block-start: 0;
+  }
+}
+
+.modal_footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--od-space-s);
+  padding: var(--od-space-s) $padding;
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+}

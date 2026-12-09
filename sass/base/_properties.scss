@@ -1,0 +1,15 @@
+// Registered custom properties. Emitted outside the `odium` layer: @property
+// rules are global.
+
+// Tones (tools/_tones.scss): non-inheriting, so a tone stays on its element.
+@property --od-tone {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --od-tone-on {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}

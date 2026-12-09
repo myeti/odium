@@ -1,0 +1,168 @@
+// Toast — see docs/components/toast.md
+//
+// Notifications stacked in a corner of the viewport. `.toaster` is the host:
+// a top-layer `popover="manual"` region (never clipped, above the page),
+// transparent to the pointer except on the toasts. `.toast` is one
+// notification: tone icon, title, message, action, close button.
+//
+// Tones (tools/_tones.scss): `.main`, `.danger`, `.warn`, `.success`, neutral
+// by default, in a soft appearance (tinted, on an opaque surface). Toasts slide
+// in with @starting-style and collapse out with `.leaving`; the duration tokens
+// make both instant under reduced motion.
+//
+// Custom properties:
+//   --od-tone            the toast's color (see tools/_tones.scss), set on the toast
+//   --od-toaster-width   default: 24rem
+//   --od-toaster-offset  default: var(--od-space-m) — distance to the viewport edges
+
+@use '../tools' as od;
+
+$offset: var(--od-toaster-offset, var(--od-space-m));
+$space: var(--od-space-s);
+
+.toaster {
+  position: fixed;
+  inset: auto;
+  inline-size: min(var(--od-toaster-width, 24rem), 100%);
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: calc(#{$offset} - #{$space} / 2) $offset;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--od-color-text);
+  pointer-events: none;
+  // Lets a leaving toast's height collapse from `auto`.
+  interpolate-size: allow-keywords;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // The newest toast is always next to the viewport edge.
+  &.top-end,
+  &.top-center {
+    inset-block-start: 0;
+
+    &:popover-open {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &.bottom-end,
+  &.bottom-center {
+    inset-block-end: 0;
+  }
+
+  &.top-end,
+  &.bottom-end {
+    inset-inline-end: 0;
+  }
+
+  &.top-center,
+  &.bottom-center {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}
+
+.toast {
+  @include od.tones(var(--od-color-text));
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-s);
+  margin-block: calc(#{$space} / 2);
+  padding-block: var(--od-space-s);
+  padding-inline: var(--od-space-m) var(--od-space-s);
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  // Soft appearance, opaque: the tint over the raised surface.
+  background: linear-gradient(od.tint(base), od.tint(base)), var(--od-color-surface-raised);
+  // The icon and the title take the tone; the message stays in the text color.
+  color: var(--od-tone);
+  box-shadow: var(--od-shadow-m);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+  pointer-events: auto;
+  transition:
+    opacity var(--od-duration-base) var(--od-easing-standard),
+    translate var(--od-duration-base) var(--od-easing-standard),
+    block-size var(--od-duration-base) var(--od-easing-standard),
+    margin-block var(--od-duration-base) var(--od-easing-standard),
+    padding-block var(--od-duration-base) var(--od-easing-standard),
+    border-width var(--od-duration-base) var(--od-easing-standard);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+
+  .toaster:is(.bottom-end, .bottom-center) > & {
+    @starting-style {
+      opacity: 0;
+      translate: 0 100%;
+    }
+  }
+
+  &.leaving {
+    block-size: 0;
+    margin-block: 0;
+    padding-block: 0;
+    border-block-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.toast_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  // The duration token stops the spin under reduced motion.
+  .toast.loading > & > svg {
+    animation: toast-spin calc(var(--od-duration-base) * 4) linear infinite;
+  }
+}
+
+.toast_content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  padding-block: var(--od-space-xs);
+}
+
+.toast_title {
+  margin: 0;
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.toast_message {
+  margin: 0;
+  color: var(--od-color-text);
+  overflow-wrap: anywhere;
+}
+
+.toast_action,
+.toast_close {
+  flex: none;
+}
+
+@keyframes toast-spin {
+  to {
+    rotate: 1turn;
+  }
+}

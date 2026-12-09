@@ -1,0 +1,99 @@
+// Tag — see docs/components/tag.md
+//
+// A small label (status, category, keyword). Tones and appearances as on
+// Button: default (border + tint), `.soft` (tint), `.plain` (solid). Optional
+// icon, optional remove button, `.round`, `.small`.
+
+@use '../tools' as od;
+
+.tag {
+  @include od.tones;
+  @include od.tone-outline;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  max-inline-size: 100%;
+  min-block-size: 1.5rem;
+  padding-inline: var(--od-space-s);
+  border: var(--od-border-width-thin) solid;
+  border-radius: var(--od-radius-s);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-medium);
+  line-height: var(--od-line-height-tight);
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &.soft {
+    @include od.tone-soft;
+  }
+
+  &.plain {
+    @include od.tone-plain;
+  }
+
+  &.round {
+    border-radius: var(--od-radius-full);
+  }
+
+  &.small {
+    min-block-size: 1.25rem;
+    padding-inline: var(--od-space-xs);
+  }
+
+  // Icon or remove button at the edge: tighter padding.
+  &:has(> .tag_icon:first-child) {
+    padding-inline-start: var(--od-space-xs);
+  }
+
+  &:has(> .tag_remove:last-child) {
+    padding-inline-end: var(--od-space-xxs);
+  }
+}
+
+.tag_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.tag_label {
+  @include od.truncate;
+}
+
+.tag_remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, currentcolor 15%, transparent);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(0);
+  }
+
+  > svg {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+}

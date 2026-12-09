@@ -1,0 +1,87 @@
+// ToggleInput — see docs/components/toggle-input.md
+// Inside a bare `.input` box: a segmented control whose segments are labels
+// wrapping visually hidden radios (or checkboxes with `multiple`).
+//
+// Custom properties:
+//   --od-toggle-input-selected-bg     default: var(--od-color-primary)
+//   --od-toggle-input-selected-color  default: var(--od-color-surface)
+
+@use '../tools' as od;
+@use 'input';
+
+$padding: 0.1875rem;
+
+.toggle-input {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  max-inline-size: 100%;
+  // Same height as the other controls and the buttons; segments stretch.
+  min-block-size: input.$height;
+  padding: $padding;
+  border: var(--od-border-width-thin) solid var(--od-color-border-strong);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-field);
+
+  &.stretch {
+    display: flex;
+    flex: 1;
+
+    > .toggle-input_option {
+      flex: 1;
+    }
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.toggle-input_option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Keeps wrapped rows as tall as a single one (the group's min-height sets
+  // the exact single-row height).
+  min-block-size: calc(#{input.$height} - 2 * var(--od-border-width-thin) - 2 * #{$padding});
+  padding-inline: var(--od-control-padding, var(--od-space-m));
+  border-radius: calc(var(--od-radius-m) - #{$padding});
+  color: var(--od-color-text-muted);
+  font-size: var(--od-control-font-size, var(--od-font-size-s));
+  font-weight: var(--od-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:has(:checked) {
+    background: var(--od-toggle-input-selected-bg, var(--od-color-primary));
+    color: var(--od-toggle-input-selected-color, var(--od-color-surface));
+  }
+
+  &:has(:focus-visible) {
+    @include od.focus-ring(0.0625rem);
+
+    z-index: 1;
+  }
+
+  // Not dimmed twice when the whole control is disabled.
+  &.disabled {
+    cursor: not-allowed;
+
+    &:not(.disabled *) {
+      opacity: 0.55;
+    }
+  }
+}
+
+.toggle-input_control {
+  @include od.visually-hidden;
+}

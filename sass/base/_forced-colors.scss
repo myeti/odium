@@ -1,0 +1,53 @@
+// Forced colors (Windows High Contrast…): the system replaces colors and
+// drops backgrounds, so states shown only with a background or a transparent
+// border need a system-colored outline or border instead.
+
+@media (forced-colors: active) {
+  // Boundaries drawn with transparent borders.
+  :is(.button, .input, .panel, .toggle-input_option, .tags-input_tag).soft,
+  :is(.button, .input, .panel).plain {
+    border-color: ButtonText;
+  }
+
+  // Selected / current states shown with a background.
+  .nav-item_link.active,
+  .toggle-input_option:has(:checked),
+  .suggestions_item.active {
+    outline: 0.125rem solid Highlight;
+    outline-offset: -0.125rem;
+  }
+
+  // Custom checkboxes, radios and switches: show the checked state.
+  :is(.checkbox-input_control, .checkboxes_control, .radioboxes_control, .switch-input_control):checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  // Bars, fills and indicators drawn with backgrounds.
+  :is(.slider-input_fill, .range-input_fill, .progress-bar_fill, .tabs_indicator, .notification-item_dot),
+  .quick-menu_link::before,
+  .quick-menu_list::after {
+    background: Highlight;
+  }
+
+  :is(.slider-input_track, .range-input_track, .progress-bar_track) {
+    outline: 0.0625rem solid CanvasText;
+  }
+
+  // Tinted surfaces that carry a state or a tone.
+  :is(.announcement, .toast, .pricing-card.featured, .list-item.selected) {
+    outline: 0.0625rem solid CanvasText;
+  }
+
+  // Modal backdrops: no blur or dimming, keep the dialog boundary.
+  .modal {
+    outline: 0.125rem solid CanvasText;
+  }
+}
+
+// Less transparency when the user asks for it: no backdrop blur.
+@media (prefers-reduced-transparency: reduce) {
+  .modal::backdrop {
+    backdrop-filter: none;
+  }
+}

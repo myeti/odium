@@ -1,0 +1,55 @@
+// RangeInput — see docs/components/range-input.md
+// Same as SliderInput with two overlaid native range inputs. Only their thumbs
+// receive the pointer.
+//
+// Custom properties:
+//   --od-range-input-from    set inline by the component (0%–100%)
+//   --od-range-input-to      set inline by the component (0%–100%)
+//   --od-slider-input-track  default: var(--od-color-border)
+//   --od-slider-input-color  default: var(--od-color-primary)
+
+@use 'slider-input';
+
+.range-input {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: slider-input.$height;
+}
+
+.range-input_track {
+  @include slider-input.track;
+}
+
+.range-input_fill {
+  @include slider-input.fill;
+
+  inset-inline-start: var(--od-range-input-from, 0%);
+  inline-size: calc(var(--od-range-input-to, 100%) - var(--od-range-input-from, 0%));
+}
+
+.range-input_control {
+  @include slider-input.control;
+
+  pointer-events: none;
+
+  &::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  &::-moz-range-thumb {
+    pointer-events: auto;
+  }
+
+  // The thumb that has room to move when both overlap.
+  &.front {
+    z-index: 1;
+  }
+}
+
+.range-input_value {
+  @include slider-input.value;
+}

@@ -1,0 +1,51 @@
+// ColumnChart — see docs/components/column-chart.md
+//
+// Vertical columns, grouped or `.stacked`, with a nice-ticked value axis.
+// Columns are rounded at their value end, filled with a soft vertical
+// gradient of their series color, and grow from the baseline on mount, label
+// after label (instant under reduced motion: the durations are 0).
+//
+// Custom properties:
+//   --od-column-chart-height  default: 16rem — plot + category axis
+//   --od-column-chart-color   set inline per series (from `color`, `tone` or
+//                             --od-color-chart-1…6)
+
+@use '../tools' as od;
+@use 'chart';
+@include chart.root(column-chart);
+@include chart.cartesian(column-chart);
+@include chart.legend(column-chart);
+
+// One label's columns: grow from the baseline (transform-origin set inline),
+// staggered by label.
+.column-chart_group {
+  transition: scale calc(var(--od-duration-base) * 3) var(--od-easing-standard);
+  transition-delay: calc(var(--od-duration-fast) * var(--od-column-chart-index, 0) / 4);
+
+  @starting-style {
+    scale: 1 0;
+  }
+}
+
+.column-chart_column {
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    d var(--od-duration-base) var(--od-easing-standard);
+
+  &.dimmed {
+    opacity: chart.$dimmed;
+  }
+}
+
+// Soft highlight behind the hovered / focused label.
+.column-chart_band {
+  fill: var(--od-color-text);
+  opacity: 0;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    x var(--od-duration-base) var(--od-easing-standard);
+
+  &.active {
+    opacity: 0.06;
+  }
+}

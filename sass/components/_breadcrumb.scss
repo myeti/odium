@@ -1,0 +1,129 @@
+// Breadcrumb — see docs/components/breadcrumb.md
+//
+// An ordered list of links; the separators are chevrons drawn by CSS (a
+// masked pseudo-element, so not part of the accessible text), mirrored in
+// right-to-left. The current page is the item with `aria-current="page"`.
+//
+// Custom properties:
+//   --od-breadcrumb-max-width  of an item's label before truncating; default: 15rem
+
+@use '../tools' as od;
+
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+$icon-size: 1rem;
+// Pointer targets of at least 1.5rem (WCAG 2.5.8).
+$target: 1.5rem;
+
+.breadcrumb {
+  min-inline-size: 0;
+  font-size: var(--od-font-size-s);
+}
+
+.breadcrumb_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb_item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+  color: var(--od-color-text-muted);
+
+  & + &::before {
+    content: '';
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background: currentcolor;
+    mask: $chevron center / contain no-repeat;
+  }
+
+  & + &:dir(rtl)::before {
+    scale: -1 1;
+  }
+}
+
+.breadcrumb_link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--od-space-xs);
+  min-inline-size: 0;
+  min-block-size: $target;
+  padding-inline: var(--od-space-xxs);
+  border-radius: var(--od-radius-s);
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:any-link:hover {
+    color: var(--od-color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+
+  &[aria-current='page'] {
+    color: var(--od-color-text);
+    font-weight: var(--od-font-weight-medium);
+  }
+}
+
+.breadcrumb_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  // Optically centered on the label's lowercase letters (the x-height), not
+  // on its capitals: the line box centers on the latter.
+  translate: 0 calc((1cap - 1ex) / 2);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.breadcrumb_label {
+  @include od.truncate;
+
+  max-inline-size: var(--od-breadcrumb-max-width, 15rem);
+}
+
+.breadcrumb_more {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: $target;
+  min-block-size: $target;
+  padding: 0 var(--od-space-xxs);
+  border: 0;
+  border-radius: var(--od-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--od-font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--od-duration-fast) var(--od-easing-standard),
+    color var(--od-duration-fast) var(--od-easing-standard);
+
+  &:hover {
+    background: var(--od-color-surface-hover);
+    color: var(--od-color-text);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring;
+  }
+}

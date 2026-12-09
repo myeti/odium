@@ -1,0 +1,76 @@
+// Tooltip — see docs/components/tooltip.md
+//
+// A top-layer popover (never clipped), positioned by utils/anchor. Fades in
+// with @starting-style; the duration tokens make it instant under reduced
+// motion. Data rows (`.tooltip_item`) are used by the charts.
+//
+// Custom properties:
+//   --od-tooltip-max-width  default: 20rem
+
+@use '../tools' as od;
+
+.tooltip_trigger {
+  display: inline-flex;
+}
+
+.tooltip {
+  position: fixed;
+  inset: auto;
+  max-inline-size: var(--od-tooltip-max-width, 20rem);
+  margin: 0;
+  padding: var(--od-space-xs) var(--od-space-s);
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-m);
+  background: var(--od-color-surface-raised);
+  color: var(--od-color-text);
+  box-shadow: var(--od-shadow-m);
+  font-size: var(--od-font-size-s);
+  line-height: var(--od-line-height-tight);
+  opacity: 0;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    display var(--od-duration-fast) allow-discrete,
+    overlay var(--od-duration-fast) allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+.tooltip_title {
+  margin-block-end: var(--od-space-xxs);
+  font-weight: var(--od-font-weight-semibold);
+}
+
+// A data row: [swatch] label … value.
+.tooltip_item {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-xs);
+  white-space: nowrap;
+}
+
+.tooltip_swatch {
+  flex: none;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--od-radius-s);
+  background: var(--od-tooltip-swatch, currentColor);
+}
+
+.tooltip_label {
+  color: var(--od-color-text-muted);
+}
+
+.tooltip_value {
+  margin-inline-start: auto;
+  // Numbers keep their own order in RTL ("-€10K", not "€10K-").
+  unicode-bidi: plaintext;
+  padding-inline-start: var(--od-space-m);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--od-font-weight-medium);
+}

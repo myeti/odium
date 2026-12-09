@@ -1,0 +1,36 @@
+// Demo display settings, applied to <html> and remembered per viewer.
+import { reactive, watchEffect } from 'vue'
+
+export type Settings = {
+  theme: 'dark' | 'light'
+  dir: 'ltr' | 'rtl'
+  density: 'compact' | 'comfortable'
+  attached: boolean
+  // Where the app's Toaster shows toasts (changed on the Toast showcase).
+  toastPlacement: 'top-end' | 'bottom-end' | 'top-center' | 'bottom-center'
+}
+
+const key = 'odium-demo-settings'
+const defaults: Settings = { theme: 'dark', dir: 'ltr', density: 'compact', attached: false, toastPlacement: 'top-end' }
+
+function load(): Settings {
+  try {
+    return { ...defaults, ...JSON.parse(localStorage.getItem(key) ?? '{}') }
+  } catch {
+    return { ...defaults }
+  }
+}
+
+export const settings = reactive<Settings>(load())
+
+watchEffect(() => {
+  const root = document.documentElement
+  root.dataset.theme = settings.theme
+  root.dir = settings.dir
+  root.dataset.density = settings.density
+  try {
+    localStorage.setItem(key, JSON.stringify(settings))
+  } catch {
+    // Storage blocked (private mode…): settings last for the session.
+  }
+})

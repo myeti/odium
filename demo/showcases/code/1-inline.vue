@@ -1,0 +1,14 @@
+<script lang="ts">
+export const meta = {
+  title: 'Inline code',
+  description:
+    'Not a component: the native code element is styled wherever it is, monospaced on a subtle tint. Nothing to import or add.',
+}
+</script>
+
+<template>
+  <p>
+    Load the styles once with <code>@use 'odium/sass';</code>, then import components from <code>odium/vue</code> or
+    <code>odium/react</code>.
+  </p>
+</template>

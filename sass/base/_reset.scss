@@ -1,0 +1,50 @@
+@use '../config';
+@use '../tools';
+
+html {
+  font-size: config.$root-font-size * 100%;
+  // Reserve the scrollbar's room: no layout shift when a page starts scrolling.
+  scrollbar-gutter: stable;
+  // Lets `height: auto` (and other keywords) animate (Disclosure, sub-items…).
+  interpolate-size: allow-keywords;
+  // Native controls (scrollbars, range thumbs, checkboxes…) in the accent.
+  accent-color: var(--od-color-primary);
+  text-size-adjust: 100%;
+
+  @each $name, $factor in config.$densities {
+    &[data-density='#{$name}'] {
+      font-size: $factor * 100%;
+    }
+  }
+
+  @each $breakpoint, $factor in config.$font-scale {
+    @include tools.up($breakpoint) {
+      font-size: config.$root-font-size * $factor * 100%;
+    }
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--od-color-bg);
+  color: var(--od-color-text);
+  font-family: var(--od-font-base);
+  font-size: var(--od-font-size-m);
+  line-height: var(--od-line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Balanced titles, no orphans in paragraphs.
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption) {
+  text-wrap: pretty;
+}

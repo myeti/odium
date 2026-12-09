@@ -1,0 +1,290 @@
+// Chart — shared by ColumnChart, LineChart, PieChart and DonutChart; see
+// docs/components/charts.md.
+//
+// Mixins only, no CSS output (not registered in _index.scss): each chart file
+// includes them with its own block name, so every chart stays one block
+// (`.column-chart_legend`, `.pie-chart_legend`…).
+//
+// Text is HTML (axis labels, legend, donut center), never SVG text: it stays
+// crisp, upright and in reading order when the SVG is mirrored in RTL.
+
+@use '../tools' as od;
+
+// Opacity of the marks that aren't hovered / focused / highlighted.
+$dimmed: 0.4;
+
+// Values, labels and legends: muted text tokens, never the series color.
+@mixin root($b) {
+  .#{$b} {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--od-space-m);
+    min-inline-size: 0;
+  }
+
+  // Visually hidden: the data table, the chart's description and the live
+  // region announcing the focused data on keyboard navigation.
+  .#{$b}_table,
+  .#{$b}_description,
+  .#{$b}_status {
+    @include od.visually-hidden;
+  }
+
+  // Positioned on the hovered / focused data for the Tooltip.
+  .#{$b}_anchor {
+    position: absolute;
+    pointer-events: none;
+  }
+}
+
+// Value axis on the inline-start, plot, category axis under it.
+@mixin cartesian($b, $height: 16rem) {
+  .#{$b}_chart {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--od-space-xs) var(--od-space-s);
+    block-size: var(--od-#{$b}-height, #{$height});
+    color: var(--od-color-text-muted);
+    font-size: var(--od-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--od-line-height-tight);
+  }
+
+  // Every tick in the same cell: the column is as wide as the widest label,
+  // and each one is moved down by a share of the plot's height.
+  .#{$b}_ticks {
+    display: grid;
+    grid-area: 1 / 1;
+  }
+
+  .#{$b}_tick {
+    position: relative;
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    align-self: start;
+    justify-content: flex-end;
+    block-size: 0;
+    white-space: nowrap;
+    // Numbers keep their own order in RTL ("-€10K", not "€10K-").
+    unicode-bidi: plaintext;
+  }
+
+  .#{$b}_plot {
+    position: relative;
+    grid-area: 1 / 2;
+    min-inline-size: 0;
+    border-radius: var(--od-radius-s);
+    outline: none;
+    touch-action: pan-y;
+
+    &:focus-visible {
+      @include od.focus-ring;
+    }
+  }
+
+  // Drawn left to right: mirrored in RTL so the categories start on the
+  // inline-start.
+  .#{$b}_svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  // Recessive hairlines; the 0 baseline a step stronger.
+  .#{$b}_gridline {
+    stroke: var(--od-color-border);
+    stroke-width: var(--od-border-width-thin);
+    shape-rendering: crispedges;
+
+    &.zero {
+      stroke: var(--od-color-border-strong);
+    }
+  }
+
+  // Category labels: zero-width boxes at their x, text centered on them.
+  .#{$b}_labels {
+    position: relative;
+    grid-area: 2 / 2;
+    block-size: 1lh;
+  }
+
+  .#{$b}_label {
+    position: absolute;
+    inset-block-start: 0;
+    display: flex;
+    justify-content: center;
+    inline-size: 0;
+    white-space: nowrap;
+
+    &.start {
+      justify-content: flex-start;
+    }
+
+    &.end {
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Series / slices key: wraps; dims the entries that aren't highlighted.
+@mixin legend($b) {
+  .#{$b}_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--od-space-xs) var(--od-space-m);
+    margin: 0;
+    padding: 0;
+    color: var(--od-color-text-muted);
+    font-size: var(--od-font-size-s);
+    line-height: var(--od-line-height-tight);
+    list-style: none;
+  }
+
+  .#{$b}_legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--od-space-xs);
+    transition: opacity var(--od-duration-fast) var(--od-easing-standard);
+
+    &.dimmed {
+      opacity: $dimmed;
+    }
+  }
+
+  // Mirrors the mark: a rounded square (columns, slices) by default.
+  .#{$b}_swatch {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: var(--od-radius-s);
+    background: var(--od-#{$b}-color);
+  }
+}
+
+// Pie / donut beside its legend when there's room (a container query on the
+// block), under it otherwise.
+@mixin radial($b, $size: 12rem) {
+  .#{$b} {
+    container-type: inline-size;
+  }
+
+  .#{$b}_body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--od-space-l);
+
+    @container (width >= 26rem) {
+      flex-direction: row;
+    }
+  }
+
+  .#{$b}_figure {
+    position: relative;
+    display: grid;
+    flex: none;
+    inline-size: min(100%, var(--od-#{$b}-size, #{$size}));
+    aspect-ratio: 1;
+    border-radius: var(--od-radius-full);
+    outline: none;
+
+    &:focus-visible {
+      @include od.focus-ring(0.25rem);
+    }
+  }
+
+  // Drawn clockwise from 12 o'clock: mirrored in RTL (counter-clockwise).
+  .#{$b}_svg {
+    display: block;
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  // Spins and scales in on mount, around the viewBox center.
+  .#{$b}_slices {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition:
+      rotate calc(var(--od-duration-base) * 4) var(--od-easing-standard),
+      scale calc(var(--od-duration-base) * 4) var(--od-easing-standard),
+      opacity calc(var(--od-duration-base) * 2) var(--od-easing-standard);
+
+    @starting-style {
+      rotate: -0.25turn;
+      scale: 0.8;
+      opacity: 0;
+    }
+  }
+
+  // The round-joined stroke in the slice's own color rounds its corners
+  // (the geometry is inset to compensate). Moved out along its middle with
+  // `translate` (set inline) when active.
+  .#{$b}_slice {
+    fill: var(--od-#{$b}-color);
+    stroke: var(--od-#{$b}-color);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      translate var(--od-duration-base) var(--od-easing-standard),
+      opacity var(--od-duration-fast) var(--od-easing-standard),
+      d var(--od-duration-base) var(--od-easing-standard);
+
+    &.dimmed {
+      opacity: $dimmed;
+    }
+  }
+
+  // Legend as a table-like grid: swatch, label, value, share — the columns
+  // line up across items (subgrid).
+  .#{$b}_legend {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: var(--od-space-s) var(--od-space-m);
+    align-content: center;
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+
+  .#{$b}_legend-item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: var(--od-space-s);
+  }
+
+  .#{$b}_legend-label {
+    @include od.truncate;
+
+    color: var(--od-color-text);
+  }
+
+  .#{$b}_legend-value,
+  .#{$b}_legend-share {
+    unicode-bidi: plaintext;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .#{$b}_legend-value {
+    color: var(--od-color-text);
+    font-weight: var(--od-font-weight-medium);
+  }
+}

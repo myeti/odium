@@ -1,0 +1,54 @@
+// Brand — see docs/components/brand.md
+//
+// Custom properties:
+//   --od-brand-logo-size  default: 2rem
+
+@use '../tools' as od;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  min-inline-size: 0;
+}
+
+.brand_logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--od-brand-logo-size, 2rem);
+  block-size: var(--od-brand-logo-size, 2rem);
+  overflow: hidden;
+  border-radius: var(--od-radius-m);
+
+  > img,
+  > svg {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+.brand_text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+
+  .main-menu.retracted & {
+    @include od.visually-hidden;
+  }
+}
+
+.brand_title {
+  @include od.truncate;
+
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.brand_subtitle {
+  @include od.truncate;
+
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}

@@ -1,0 +1,24 @@
+// Odium — full stylesheet.
+//
+//   @use 'odium/sass';
+//   @use 'odium/sass' with ($themes: (dark), $default-theme: dark);
+//
+// Emits CSS. To get mixins/functions only (e.g. inside a component's
+// <style> block), use `odium/sass/tools` instead.
+//
+// Everything is emitted inside the `odium` cascade layer, so any unlayered
+// user CSS overrides it regardless of selector specificity.
+
+@use 'sass:meta';
+@forward 'tools';
+@include meta.load-css('base/properties');
+
+@layer odium {
+  @layer base {
+    @include meta.load-css('base');
+  }
+
+  @layer components {
+    @include meta.load-css('components');
+  }
+}

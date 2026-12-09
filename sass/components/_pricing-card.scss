@@ -1,0 +1,140 @@
+// PricingCard — see docs/components/pricing-card.md
+//
+// Plan name, price and period, feature list, call to action. Same surface as
+// a Panel; `.featured` highlights it with the main tone (border, badge,
+// solid call to action).
+//
+// Custom properties:
+//   --od-pricing-card-bg       default: var(--od-color-surface)
+//   --od-pricing-card-shadow   default: var(--od-shadow-m); var(--od-shadow-l) with `.featured`
+//   --od-pricing-card-padding  default: var(--od-space-l)
+
+@use '../tools' as od;
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-m);
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: var(--od-pricing-card-padding, var(--od-space-l));
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  background: var(--od-pricing-card-bg, var(--od-color-surface));
+  box-shadow: var(--od-pricing-card-shadow, var(--od-shadow-m));
+
+  &.featured {
+    border-color: var(--od-color-primary);
+    background:
+      linear-gradient(var(--od-color-primary-soft), transparent 8rem),
+      var(--od-pricing-card-bg, var(--od-color-surface));
+    box-shadow:
+      0 0 0 var(--od-border-width-thin) var(--od-color-primary),
+      var(--od-pricing-card-shadow, var(--od-shadow-l));
+  }
+}
+
+.pricing-card_header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--od-space-s);
+}
+
+.pricing-card_name {
+  margin: 0;
+  font-size: var(--od-font-size-l);
+  font-weight: var(--od-font-weight-semibold);
+  line-height: var(--od-line-height-tight);
+}
+
+.pricing-card_badge {
+  margin-inline-start: auto;
+  padding: var(--od-space-xxs) var(--od-space-s);
+  border-radius: var(--od-radius-full);
+  background: var(--od-color-primary-soft);
+  color: var(--od-color-primary);
+  font-size: var(--od-font-size-xs);
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.pricing-card_description {
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.pricing-card_price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--od-space-xs);
+  margin: 0;
+}
+
+.pricing-card_amount {
+  font-size: var(--od-font-size-xxl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--od-font-weight-bold);
+  line-height: var(--od-line-height-tight);
+}
+
+.pricing-card_period {
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-s);
+}
+
+.pricing-card_features {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-s);
+  margin: 0;
+  padding: var(--od-space-m) 0 0;
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  list-style: none;
+}
+
+.pricing-card_feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--od-space-s);
+  font-size: var(--od-font-size-s);
+
+  // Struck out in meaning, not only in color: the icon and a hidden prefix.
+  &.excluded {
+    color: var(--od-color-text-muted);
+  }
+}
+
+.pricing-card_icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1lh;
+  color: var(--od-color-primary);
+
+  > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .pricing-card_feature.excluded > & {
+    color: var(--od-color-text-muted);
+  }
+}
+
+.pricing-card_hidden {
+  @include od.visually-hidden;
+}
+
+.pricing-card_footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-s);
+}
+
+.pricing-card_cta {
+  inline-size: 100%;
+}
