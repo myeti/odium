@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-09
+
 ### Fixed
 
 - Badge: the default and `plain` appearances drew a border in the text
@@ -16,6 +18,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 - README screenshots (dashboard in both themes, a table, a styleguide page,
   the phone layout and drawer).
+- Package: `repository`, `homepage` and `bugs` links; the changelog is
+  shipped in the package.
+- README rewritten for the library's users; working on the repository moved
+  to `CONTRIBUTING.md`.
 - Demo: display settings from the URL (`?theme=`, `?dir=`, `?density=`,
   `?attached=`).
 
@@ -65,5 +71,6 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/myeti/odium/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/myeti/odium/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/myeti/odium/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 {
   "name": "odium",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "UI dashboard library — SCSS core with Vue and React implementations.",
   "keywords": [
     "dashboard",
@@ -12,6 +12,14 @@
   ],
   "license": "MIT",
   "author": "Magalon",
+  "homepage": "https://github.com/myeti/odium#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myeti/odium.git"
+  },
+  "bugs": {
+    "url": "https://github.com/myeti/odium/issues"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css",
@@ -20,7 +28,8 @@
   "files": [
     "dist",
     "sass",
-    "docs"
+    "docs",
+    "CHANGELOG.md"
   ],
   "exports": {
     "./sass": {

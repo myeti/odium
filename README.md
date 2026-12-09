@@ -1,36 +1,125 @@
 # Odium
 
-UI dashboard library — an SCSS core with Vue and React implementations.
+**Dashboards that look finished on day one.** A dark-first UI library for
+data-heavy apps — an SCSS core with matching Vue and React components.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/overview-dark.png" />
   <img src=".github/screenshots/overview-light.png" alt="The demo dashboard's overview: a side menu, key figures with sparklines, system metrics and charts." />
 </picture>
 
-- **80+ components**: layout shell (with a mobile drawer), forms with
-  validation, combobox, tables, charts, dialogs, popovers, a ⌘K command
-  palette, toasts, navigation…
-- **Self-sufficient**: no CSS of your own needed for layout, spacing or text
-  (`.stack`, `.text`, Toolbar, EmptyState…) — the demo has none.
-- **Dependency-free**: no runtime dependency beyond Vue or React; charts are
-  drawn by Odium (SVG + CSS).
-- **Accessible** (WCAG 2.2 AA, keyboard, screen readers, forced colors),
-  **RTL-ready** (logical properties only), **responsive** from mobile to large
-  screens (breakpoints and container queries).
-- **Themed**: dark and light (or following the system), one brand color
-  deriving the accent of both themes, runtime density, tokens as CSS
-  variables, shared tone modifiers (`main`, `danger`, `soft`, `plain`…) and
-  sizes (`small`, also set by a container).
-- **Platform-first**: native `<dialog>`, popover API, `@starting-style`,
-  registered custom properties, cascade layers — no polyfills, latest browsers.
+## Why Odium
 
-## Screenshots
+- **80+ components, one look.** App shell, navigation, forms with validation,
+  tables, charts, dialogs, toasts, a ⌘K command palette — designed together,
+  so they fit together.
+- **Vue or React, same result.** Both render the exact same markup (a test
+  checks it), so the styles, the docs and your CSS work everywhere.
+- **No CSS to write.** Layout, spacing and text come with the library
+  (`.stack`, `.text`, Toolbar, EmptyState…). The demo has no stylesheet of its
+  own.
+- **Zero runtime dependencies.** Just Vue or React. Charts are drawn by Odium,
+  in SVG and CSS.
+- **Accessible by default.** WCAG 2.2 AA in both themes, full keyboard
+  support, screen readers, forced colors, reduced motion.
+- **Ready for every reader.** Right-to-left layouts with no extra code, from
+  phones (the menu becomes a drawer) to wide screens.
+- **Built on the platform.** Native `<dialog>`, popover, form validation, CSS
+  anchor positioning, container queries, cascade layers. No polyfills.
 
-| Customers, in the light theme                                                                                                          | A styleguide page, in the dark theme                                                                                                       |
+## Install
+
+```bash
+npm install odium
+```
+
+Load the styles once, at your app's entry point — either the SCSS (configurable)
+or the precompiled CSS:
+
+```scss
+@use 'odium/sass';
+```
+
+```ts
+import 'odium/css'
+```
+
+## Use it
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Button, Panel, StatCard } from 'odium/vue'
+</script>
+
+<template>
+  <Panel title="This month" subtitle="Compared with October">
+    <StatCard label="Revenue" value="€184,210" :delta="12.4" caption="vs last month" />
+    <template #footer>
+      <Button main plain small>Open report</Button>
+    </template>
+  </Panel>
+</template>
+```
+
+**React**
+
+```tsx
+import { Button, Panel, StatCard } from 'odium/react'
+
+export function ThisMonth() {
+  return (
+    <Panel
+      title="This month"
+      subtitle="Compared with October"
+      footer={
+        <Button main plain small>
+          Open report
+        </Button>
+      }
+    >
+      <StatCard label="Revenue" value="€184,210" delta={12.4} caption="vs last month" />
+    </Panel>
+  )
+}
+```
+
+**Plain HTML** works too, for everything that needs no script: the classes are
+the API (`.panel`, `.button.main.plain`…).
+
+Import everything from `odium/vue` / `odium/react`, or one component at a time
+from `odium/vue/<name>` / `odium/react/<name>`. React components are marked
+`'use client'`, ready for server components.
+
+## Make it yours
+
+```scss
+@use 'odium/sass' with (
+  $brand: #0f9d6e,
+  // one color sets the accent of both themes, contrast kept AA
+  $default-theme: auto // dark, light, or follow the system
+);
+```
+
+- **Dark and light** themes, switched with `data-theme` on any element.
+- **One brand color**: each theme derives its primary from it at a fixed
+  lightness, so any hue stays readable. Also settable at runtime with
+  `--od-color-brand`.
+- **Density**: compact (14px) or comfortable (16px), with `data-density`. Everything
+  is in `rem`, so the whole UI scales as one.
+- **Tokens** for everything — spacing, radius, colors, shadows, type, motion —
+  as `--od-*` custom properties.
+- **Your CSS always wins**: Odium lives in the `odium` cascade layer, so any of
+  your rules overrides it, whatever its specificity.
+
+## A closer look
+
+| Data tables, in the light theme                                                                                                        | A styleguide page, in the dark theme                                                                                                       |
 | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | ![A table of customers with avatars, status badges, a search and filters toolbar and a pagination.](.github/screenshots/customers.png) | ![The Combobox page of the styleguide: one panel per example, each with its explanation and its code.](.github/screenshots/styleguide.png) |
 
-On phones, the menu becomes a drawer opened from the page header:
+On phones, the menu turns into a drawer and the header reorganizes itself:
 
 <p>
   <img src=".github/screenshots/mobile.png" width="260" alt="The overview on a phone: the menu button, the title and the tools on one row, the page's actions below." />
@@ -38,58 +127,45 @@ On phones, the menu becomes a drawer opened from the page header:
   <img src=".github/screenshots/mobile-menu.png" width="260" alt="The menu open as a drawer over the dimmed page." />
 </p>
 
-The demo (`npm run dev`) takes display settings from the URL:
-`?theme=light`, `?dir=rtl`, `?density=comfortable`, `?attached=true`.
+## What's inside
 
-## Usage
+| Category   | Components                                                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout     | MainMenu, Nav, PageHeader, Page, Heading, Grid, Panel, Disclosure, StatCard, MetricCard, MediaCard, ProfileCard, ActionCard, PricingCard |
+| Navigation | Tabs, Breadcrumb, Dropdown, Pagination, QuickMenu, CommandPalette                                                                        |
+| Actions    | Button, Toolbar                                                                                                                          |
+| Elements   | Avatar, AvatarGroup, Badge, Tag, CodeBlock, Quote, inline `<code>`, `.text`, `.stack`                                                    |
+| Form       | Field and 18 controls: text, number, date, select, Combobox, tags, checkboxes, switches, colors, files… with validation                  |
+| Feedback   | Toast, Announcement, EmptyState, NotificationList, Tooltip, Loader, ProgressBar, ProgressCircle                                          |
+| Dialogs    | Modal, Confirm, AlertDialog, Popover                                                                                                     |
+| Data       | Table, List, DescriptionList                                                                                                             |
+| Charts     | ColumnChart, LineChart, PieChart, DonutChart                                                                                             |
 
-```scss
-@use 'odium/sass';
-```
+## Documentation
 
-```ts
-import { Page, Panel, Button } from 'odium/vue' // or 'odium/react'
-import Panel from 'odium/vue/panel' // per component
-```
+The docs ship with the package, in [`docs/`](./docs/README.md):
 
-Full docs: [docs/](./docs/README.md) — start with
-[Principles and design values](./docs/principles.md).
+- [Getting started](./docs/getting-started.md)
+- [Principles and design values](./docs/principles.md) — the rules and the
+  visual language behind every component
+- [Theming](./docs/theming.md), [Tokens](./docs/tokens.md),
+  [Responsive](./docs/responsive.md), [Forms](./docs/forms.md)
+- [Every component](./docs/components/README.md), with its props, classes,
+  accessibility notes and custom properties
 
-## Repository layout
+## Browser support
 
-```
-sass/            SCSS core — the source of truth          → odium/sass
-  index.scss       entry: emits all CSS (in the `odium` cascade layer)
-  _config.scss     compile-time options (themes, densities, breakpoints)
-  tools/           mixins & functions, no CSS output     → odium/sass/tools
-  tokens/          spacing, radius, typography, motion
-  themes/          dark, light palettes (colors, shadows, tints, chart colors)
-  base/            :root variables, registered properties, reset, forced colors
-  components/      one partial per component
-vue/             Vue components                          → odium/vue, odium/vue/<name>
-react/           React components ('use client')         → odium/react, odium/react/<name>
-utils/           shared framework-agnostic TS (positioning, validation, stores…)
-docs/            Markdown documentation (shipped in the package)
-demo/            Vue demo app (not published)
-  dashboard/       a simulated dashboard (Overview, Customers, Profile) built with Odium
-  styleguide.ts    the styleguide: categories, one page per component
-  showcases/       <component>/<n>-<example>.vue: one panel per example, shown with its source
-build/           Vite configs (library + demo), Vue ↔ React parity test
-eslint.config.js, stylelint.config.js, .prettierrc.json   lint and format
-```
+The latest versions of Chrome, Edge, Firefox and Safari. Odium builds on modern
+HTML and CSS (popover, `<dialog>`, `@starting-style`, relative colors) and ships
+no polyfills. The newest touches — like the QuickMenu's sliding marker, drawn
+with CSS anchor positioning — have a plain fallback where they aren't
+supported yet.
 
-## Development
+## Contributing
 
-```bash
-npm install
-npm run dev            # demo at http://localhost:5173
-npm run build          # dist/css, dist/vue, dist/react
-npm run typecheck
-npm run lint           # ESLint (TS, Vue, React hooks) + Stylelint (rem only, logical properties, tokens)
-npm run format         # Prettier
-npm test               # build, then check Vue and React render the same markup
-```
+Want to help? Everything about the repository — setup, structure, conventions
+and releases — is in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © Magalon
