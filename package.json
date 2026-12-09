@@ -1,6 +1,6 @@
 {
   "name": "odium",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "UI dashboard library — SCSS core with Vue and React implementations.",
   "keywords": [
     "dashboard",
@@ -42,7 +42,10 @@
       "style": "./sass/tools/_index.scss",
       "default": "./sass/tools/_index.scss"
     },
-    "./css": "./dist/css/odium.css",
+    "./css": {
+      "types": "./dist/css/odium.d.ts",
+      "default": "./dist/css/odium.css"
+    },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
       "import": "./dist/vue/index.js"
@@ -64,7 +67,7 @@
   "scripts": {
     "dev": "vite --config build/vite.demo.ts",
     "build": "npm run build:css && npm run build:vue && npm run build:react",
-    "build:css": "sass --no-source-map --style=compressed sass/index.scss dist/css/odium.css",
+    "build:css": "sass --no-source-map --style=compressed sass/index.scss dist/css/odium.css && node -e \"require('node:fs').writeFileSync('dist/css/odium.d.ts', '// Side-effect import: the stylesheet.\\nexport {}\\n')\"",
     "build:vue": "vite build --config build/vite.vue.ts",
     "build:react": "vite build --config build/vite.react.ts",
     "typecheck": "vue-tsc --noEmit",

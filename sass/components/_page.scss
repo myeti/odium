@@ -4,8 +4,13 @@
 // and the aside share a row (`.page_content`), the aside on the inline-end
 // side, sticky, from desktop up.
 //
+// Layouts: default (the page scrolls), `.paper` (a centered reading column),
+// `.screen` (the page is the viewport, its content fills it and scrolls
+// inside: editors, inboxes, consoles — from `tablet` up).
+//
 // Custom properties:
 //   --od-page-padding       default: var(--od-space-l)
+//   --od-page-paper-width   `.paper`: the column's width; default: 46rem
 //   --od-page-sticky-offset  where the aside and sticky GridItems stick, under
 //                            the sticky header; default: a PageHeader's height
 
@@ -69,8 +74,27 @@ $padding: var(--od-page-padding, var(--od-space-l));
   z-index: 10;
   // Room under the header, so scrolled content disappears away from its edge.
   padding-block-end: var(--od-page-padding, var(--od-space-l));
-  // The page's own color: invisible, but scrolled content passes under it.
-  background: var(--od-color-bg);
+  // Glass of the page's own color: invisible at rest, scrolled content passes
+  // blurred under it. Opaque under reduced transparency.
+  background-color: color-mix(in srgb, var(--od-color-bg) 80%, transparent);
+  backdrop-filter: blur(1rem) saturate(1.4);
+
+  // The body's backdrop, fixed to the viewport as it is: no seam where the
+  // header ends.
+  @if od.$backdrop {
+    background-image: var(--od-gradient-backdrop), var(--od-gradient-grid);
+    background-attachment: fixed;
+    background-size:
+      auto,
+      auto,
+      3rem 3rem,
+      3rem 3rem;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--od-color-bg);
+    backdrop-filter: none;
+  }
 
   // Phones: the header (title and wrapped actions) scrolls away, leaving the
   // screen to the content.
@@ -133,4 +157,83 @@ $padding: var(--od-page-padding, var(--od-space-l));
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-s);
   text-align: center;
+}
+
+// `.paper`: a centered reading column — header, body and footer line up on it.
+$paper-width: var(--od-page-paper-width, 46rem);
+
+.page.paper {
+  .page_body,
+  > .page_header > .page-header {
+    inline-size: 100%;
+    max-inline-size: calc(#{$paper-width} + 2 * #{$padding});
+    margin-inline: auto;
+  }
+
+  .page_footer {
+    inline-size: calc(100% - 2 * #{$padding});
+    max-inline-size: $paper-width;
+    margin-inline: auto;
+  }
+
+  // With an aside: the column stays centered on the whole page (in line with
+  // the header), the aside in the margin — or taking what it needs when the
+  // margin is too narrow.
+  .page_content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(#{$paper-width} + 2 * #{$padding})) minmax(auto, 1fr);
+    align-items: start;
+
+    > .page_body {
+      grid-column: 2;
+      max-inline-size: none;
+    }
+
+    > .page_aside {
+      grid-column: 3;
+    }
+  }
+}
+
+// `.screen`: exactly the viewport's height, never scrolling. The body is a
+// column its content fills (`fill` on a Grid, Panel, Stack or Table), and
+// what's too long scrolls inside (`scroll` on a Panel, a filled Table). On
+// phones, where panes side by side don't fit, it's a scrolling page again.
+@include od.up(tablet) {
+  .page.screen {
+    block-size: 100dvh;
+    overflow: hidden;
+
+    > .page_body,
+    > .page_content {
+      flex: 1 1 0;
+      min-block-size: 0;
+    }
+
+    .page_body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--od-space-m);
+      overflow: hidden;
+
+      // Only what's asked to fill takes the extra height; the rest keeps its
+      // size (a Panel fills its grid cell, not the whole body).
+      > :not(.fill) {
+        flex: none;
+      }
+
+      > .panel:not(.fill) {
+        block-size: auto;
+      }
+    }
+
+    .page_content {
+      align-items: stretch;
+    }
+
+    .page_aside {
+      position: static;
+      max-block-size: none;
+    }
+  }
 }

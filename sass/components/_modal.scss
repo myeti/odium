@@ -51,7 +51,7 @@ $transition:
   border-end-end-radius: 0;
   background: var(--od-modal-bg, var(--od-color-surface-raised));
   color: var(--od-color-text);
-  box-shadow: var(--od-shadow-l);
+  box-shadow: var(--od-shadow-edge), var(--od-shadow-l);
   opacity: 0;
   translate: 0 100%;
   transition: $transition;

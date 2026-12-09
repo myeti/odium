@@ -7,15 +7,63 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
-## [0.1.1] — 2026-12-09
+## [0.2.0] — 2026-12-09
 
-### Fixed
+A new look — "mission control" — page layouts, and fixes found by installing
+the package in real apps.
 
-- Badge: the default and `plain` appearances drew a border in the text
-  color; only `outline` has one.
+### Changed
+
+- **New look, "mission control"**: deep blue-black dark theme and cool
+  light theme; Geist for text, Space Grotesk for titles and key figures,
+  Geist Mono for small uppercase labels (menu groups, table headers, KPI
+  labels).
+- **Accent gradient** (`$gradient`, `--od-gradient-from` / `-to`), with the
+  Nebula (cyan to violet, default) and Ember (dark orange to forest green)
+  presets, AA by construction and interpolated in OKLCH: main plain
+  buttons, badges and tags, the active nav item (with a rail), tab and
+  quick-menu markers, progress and slider fills, checked switches and boxes,
+  selected segments, avatars, empty states, the featured pricing card, main
+  key figures.
+- **Glass** for floating layers (main menu, page header, dropdowns,
+  popovers, suggestions, tooltips, command palette), opaque under reduced
+  transparency.
+- **Details**: a lit top edge on panels, the menu, modals and toasts; a glow
+  on the main button and the featured card; status dots that glow; a
+  gradient border on hovered action cards; accent text selection; thin
+  themed scrollbars.
+- **Chart palette**: cyan, violet, lime, magenta, amber, azure — neon on
+  the dark theme, deeper on the light one — validated again for each
+  theme's surface (all >= 3:1, neighbors ΔE >= 14 for color-blind readers);
+  lines and points glow faintly in the dark theme (`--od-chart-glow`).
+- **Neon**: toned panels and cards (`main`, `danger`, `warn`, `success`)
+  are lit from below by their tone, with a neon border and a halo; every
+  panel and card has a faint surface light (`--od-gradient-surface`); lit
+  elements glow — outline and plain badges, progress, slider and metric
+  fills, chart columns, the active nav rail, tab and quick-menu markers,
+  checked switches, the main button and main key figures. Halos only in the
+  dark theme (`--od-neon-radius`, `0` in the light one).
+- Default brand color: `#7c5cff`.
 
 ### Added
 
+- Page layouts (`layout`): `paper`, a centered reading column
+  (`--od-page-paper-width`), and `screen`, the page as the viewport — it
+  never scrolls, its content fills it and scrolls inside (from `tablet` up).
+- Helpers for screen pages: `fill` on Grid (rows share the height), Panel
+  (its body becomes a column), Table (scrolls inside, header sticky) and
+  `.stack.fill`; `scroll` on Panel (the body scrolls, header and footer
+  stay).
+- Panel: `framed`, corner brackets like a display's frame (`--od-panel-frame`).
+- A backdrop behind the app: auroras of the gradient and an engineering grid
+  (`$backdrop`, on by default).
+- Tokens: `--od-font-display`, `--od-letter-spacing-{tight,label}`,
+  `--od-color-{glass,glass-raised,gradient-from,gradient-to}`,
+  `--od-gradient-{accent,soft,backdrop,grid}`,
+  `--od-shadow-{edge,highlight,glow}`.
+- Tools: `od.micro-label`, `od.display`, `od.glass`, `od.gradient-border`,
+  `od.surface`, `od.neon-surface`, `od.neon()`.
+- Demo: an Accent setting (Nebula / Ember, also `?accent=`).
 - README screenshots (dashboard in both themes, a table, a styleguide page,
   the phone layout and drawer).
 - Package: `repository`, `homepage` and `bugs` links; the changelog is
@@ -24,6 +72,17 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
   to `CONTRIBUTING.md`.
 - Demo: display settings from the URL (`?theme=`, `?dir=`, `?density=`,
   `?attached=`).
+
+### Fixed
+
+- Package: the type declarations of the shared utils weren't shipped, so the
+  components' types didn't resolve in apps (`dist/utils` now mirrors the
+  sources); `odium/css` has a declaration, for TypeScript's checked
+  side-effect imports.
+- Screen pages: only `fill` children take the extra height (a Panel keeps
+  its own height instead of the body's).
+- Badge: the default and `plain` appearances drew a border in the text
+  color; only `outline` has one.
 
 ## [0.1.0] — 2026-12-09
 
@@ -71,6 +130,6 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/myeti/odium/compare/v0.1.0...v0.1.1
+[Unreleased]: https://github.com/myeti/odium/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/myeti/odium/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/myeti/odium/releases/tag/v0.1.0

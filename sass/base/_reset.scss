@@ -9,6 +9,9 @@ html {
   interpolate-size: allow-keywords;
   // Native controls (scrollbars, range thumbs, checkboxes…) in the accent.
   accent-color: var(--od-color-primary);
+  // Thin scrollbars, in the theme's colors.
+  scrollbar-color: var(--od-color-border-strong) transparent;
+  scrollbar-width: thin;
   text-size-adjust: 100%;
 
   @each $name, $factor in config.$densities {
@@ -38,6 +41,40 @@ body {
   font-size: var(--od-font-size-m);
   line-height: var(--od-line-height-base);
   -webkit-font-smoothing: antialiased;
+}
+
+// Behind the app: the gradient's auroras and a faint grid, fading downward,
+// fixed while the page scrolls. Purely decorative.
+@if config.$backdrop {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--od-gradient-backdrop), var(--od-gradient-grid);
+    background-size:
+      auto,
+      auto,
+      3rem 3rem,
+      3rem 3rem;
+    mask-image: linear-gradient(to bottom, #000, transparent 75%);
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+}
+
+// Selected text: a tint of the accent.
+::selection {
+  background: oklch(from var(--od-color-gradient-to) l c h / 0.32);
+}
+
+// Titles in the display face.
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--od-font-display);
+  letter-spacing: var(--od-letter-spacing-tight);
 }
 
 // Balanced titles, no orphans in paragraphs.

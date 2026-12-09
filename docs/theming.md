@@ -54,6 +54,49 @@ lightness** (0.76 in OKLCH for dark, 0.5 for light) and a capped chroma: the
 hue is yours, the contrast stays AA whatever the brand color.
 `primary-soft` and the focus ring follow the primary.
 
+## Accent gradient
+
+A two-color gradient marks what matters: the main buttons, the current menu
+item, tab and quick-menu markers, progress fills, checked switches and
+boxes, selected segments, the featured pricing card, main key figures.
+
+```scss
+// Nebula, the default: cyan to violet
+@use 'odium/sass' with (
+  $gradient: (
+    from: #06b6d4,
+    to: #8b5cf6,
+  ),
+  $brand: #7c5cff
+);
+
+// Ember: dark orange to forest green
+@use 'odium/sass' with (
+  $gradient: (
+    from: #ea580c,
+    to: #15803d,
+  ),
+  $brand: #ea580c
+);
+```
+
+or at runtime: `--od-gradient-from`, `--od-gradient-to` (and
+`--od-color-brand`) on `:root`. As for the brand, each theme takes the stops
+at a fixed lightness — text on the gradient stays AA — and interpolates them
+in OKLCH, so the colors between stay vivid. The resulting tokens:
+`--od-gradient-accent`, `--od-gradient-soft` (tinted backgrounds).
+
+## Backdrop and glass
+
+Behind the app, two faint auroras of the gradient's colors and an
+engineering grid fade down the page (`body::before`, fixed). Turn them off
+with `$backdrop: false`.
+
+Floating layers are glass — translucent surfaces over a blur: the main menu,
+the page header, dropdowns, popovers, suggestions, tooltips, the command
+palette. Under `prefers-reduced-transparency`, they become opaque. In your
+own SCSS: `@include od.glass;` or `@include od.glass(raised);`.
+
 ## Customizing colors
 
 Override any color token at runtime, per theme if needed:
@@ -105,4 +148,4 @@ Handled by the base styles, no configuration needed:
 | `prefers-reduced-motion: reduce` | Duration tokens become `0ms`; spinners pulse instead of turning                                 |
 | `prefers-contrast: more`         | Borders use `border-strong`, muted text uses the text color                                     |
 | `forced-colors: active`          | System-colored outlines for states shown with backgrounds (active items, checked boxes, fills…) |
-| `prefers-reduced-transparency`   | No backdrop blur behind modals                                                                  |
+| `prefers-reduced-transparency`   | No blur behind modals; glass surfaces become opaque                                             |

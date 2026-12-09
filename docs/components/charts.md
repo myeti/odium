@@ -55,8 +55,15 @@ their range).
 ## Colors
 
 Series and slices take the theme's categorical palette **in order**:
-`--od-color-chart-1` … `--od-color-chart-6`, each at least 3:1 against the
-surfaces in both themes. Past 6, colors repeat: fold the tail into an "Other"
+`--od-color-chart-1` … `--od-color-chart-6` — cyan, violet, lime, magenta,
+amber, azure, saturated like instrument displays. The first two are the
+Nebula gradient's hues, so a two-series chart echoes the accent. Each theme
+has its own steps, validated against its surface: all at least 3:1, neighbors
+far apart for color-blind readers (OKLab ΔE ≥ 14 under deuteranopia and
+protanopia) and for everyone (≥ 23).
+
+In the dark theme, lines and points glow faintly in their own color, like
+traces on a screen (`--od-chart-glow`, `0` in the light theme). Past 6, colors repeat: fold the tail into an "Other"
 item or split the chart instead. A color follows its position, so keep an
 entity at the same index when filtering, or pin it with `color`.
 

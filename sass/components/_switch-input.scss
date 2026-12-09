@@ -50,8 +50,9 @@ $gap: 0.125rem;
   }
 
   &:checked {
-    border-color: var(--od-color-primary);
-    background: var(--od-color-primary);
+    border-color: transparent;
+    background: var(--od-gradient-accent);
+    box-shadow: od.neon(var(--od-color-gradient-to), 40%);
 
     &::before {
       inset-inline-start: calc(100% - #{$thumb} - #{$gap});

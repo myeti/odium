@@ -5,7 +5,9 @@ import { entries, root } from './entries.ts'
 
 export default defineConfig({
   root,
-  plugins: [vue(), dts({ processor: 'vue', entryRoot: 'vue', include: ['vue'], outDir: 'dist/vue' })],
+  // Declarations mirror the sources (dist/vue, dist/utils), so the components'
+  // relative imports of the shared utils resolve in the package too.
+  plugins: [vue(), dts({ processor: 'vue', entryRoot: '.', include: ['vue', 'utils'], outDirs: 'dist' })],
   build: {
     outDir: 'dist/vue',
     emptyOutDir: true,

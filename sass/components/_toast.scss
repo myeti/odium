@@ -84,7 +84,7 @@ $space: var(--od-space-s);
   background: linear-gradient(od.tint(base), od.tint(base)), var(--od-color-surface-raised);
   // The icon and the title take the tone; the message stays in the text color.
   color: var(--od-tone);
-  box-shadow: var(--od-shadow-m);
+  box-shadow: var(--od-shadow-edge), var(--od-shadow-m);
   font-size: var(--od-font-size-s);
   line-height: var(--od-line-height-tight);
   pointer-events: auto;

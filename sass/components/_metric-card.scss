@@ -24,7 +24,9 @@
   padding: var(--od-metric-card-padding, var(--od-space-l));
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-metric-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-metric-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-shadow-s);
 }
 
@@ -52,9 +54,7 @@
 
 .metric-card_label {
   @include od.truncate;
-
-  font-size: var(--od-font-size-s);
-  font-weight: var(--od-font-weight-medium);
+  @include od.micro-label;
 }
 
 .metric-card_value {
@@ -69,11 +69,12 @@
 }
 
 .metric-card_number {
+  @include od.display;
+
   color: var(--od-color-text);
   font-size: var(--od-font-size-xxl);
   font-weight: var(--od-font-weight-semibold);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 }
 
 .metric-card_total {
@@ -97,6 +98,7 @@
   inline-size: var(--od-metric-card-progress, 0%);
   border-radius: inherit;
   background: var(--od-metric-card-tone);
+  box-shadow: od.neon(var(--od-metric-card-tone), 60%);
   transition: inline-size var(--od-duration-base) var(--od-easing-standard);
 }
 
@@ -131,4 +133,10 @@
     block-size: 0.1875rem;
     background: none;
   }
+}
+
+// Toned: lit from below, a neon border and halo (not `.invert`: the text
+// color isn't a light).
+.metric-card:is(.main, .danger, .warn, .success) {
+  @include od.neon-surface(var(--od-metric-card-bg, var(--od-color-surface)));
 }

@@ -22,6 +22,15 @@ const open = defineModel<boolean>('open', { default: false })
           ]"
         />
       </Field>
+      <Field label="Accent" inline hint="The gradient and the brand color">
+        <ToggleInput
+          v-model="settings.accent"
+          :options="[
+            { label: 'Nebula', value: 'nebula' },
+            { label: 'Ember', value: 'ember' },
+          ]"
+        />
+      </Field>
       <Field label="Direction" inline hint="Right-to-left mirrors the layout">
         <ToggleInput
           v-model="settings.dir"

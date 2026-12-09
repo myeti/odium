@@ -2,7 +2,8 @@
 //
 // CSS only: spacing between blocks, without margins. A column by default;
 // `.row` lays the items in a wrapping, centered row; `.end` pushes them to
-// the inline end; `.nowrap` keeps a row on one line; `.divided` draws a rule
+// the inline end; `.nowrap` keeps a row on one line; `.fill` takes the
+// remaining height of a column; `.divided` draws a rule
 // between the items of a column. Gap: `.small`, default, `.large` — one step
 // of the spacing scale each way (column s / m / l, row xs / s / m).
 //
@@ -23,6 +24,12 @@
 
   &.end {
     justify-content: flex-end;
+  }
+
+  // Takes the remaining height of a column (`.screen` pages, filled panels).
+  &.fill {
+    flex: 1 1 auto;
+    min-block-size: 0;
   }
 
   // A row that stays on one line (an avatar beside a name).

@@ -53,18 +53,22 @@ a [Grid](./grid.md) row share their height.
 
 ## Props
 
-| Vue slot / prop | React prop | Type        | Description                                 |
-| --------------- | ---------- | ----------- | ------------------------------------------- |
-| `title`         | `title`    | `string`    | `<h3>`                                      |
-| `subtitle`      | `subtitle` | `string`    |                                             |
-| `header` slot   | `header`   | `ReactNode` | Header content on the inline-end (actions…) |
-| default slot    | `children` |             | Body                                        |
-| `footer` slot   | `footer`   | `ReactNode` | Footer                                      |
+| Vue slot / prop | React prop | Type        | Description                                                    |
+| --------------- | ---------- | ----------- | -------------------------------------------------------------- |
+| `title`         | `title`    | `string`    | `<h3>`                                                         |
+| `subtitle`      | `subtitle` | `string`    |                                                                |
+| `header` slot   | `header`   | `ReactNode` | Header content on the inline-end (actions…)                    |
+| default slot    | `children` |             | Body                                                           |
+| `footer` slot   | `footer`   | `ReactNode` | Footer                                                         |
+| `framed`        | `framed`   | `boolean`   | Corner brackets, like a display's frame: in the tone, or muted |
 
 ## Tones
 
 `main`, `danger`, `warn`, `success`, `invert` and `soft`, `plain` — as on
-[Button](./button.md) ([Tones](../conventions.md#tones)): a style colors the border and tints the background; `.soft` tints without a border; `.plain` fills with the tone (contrasting text). Boolean props
+[Button](./button.md) ([Tones](../conventions.md#tones)): a style lights the panel from below with its color, with a neon border and a halo (the halo only in the dark theme); `.soft` does without the border; `.plain` fills with the tone (contrasting text).
+
+`.framed` adds corner brackets, like a display's frame — for the one panel
+that matters on a screen: a headline figure, an alert. Boolean props
 in Vue and React.
 
 ## Accessibility
@@ -76,8 +80,9 @@ in Vue and React.
 
 ## Custom properties
 
-| Variable             | Default                                |
-| -------------------- | -------------------------------------- |
-| `--od-panel-bg`      | `var(--od-color-surface)`              |
-| `--od-panel-shadow`  | `var(--od-shadow-m)` (as the MainMenu) |
-| `--od-panel-padding` | `var(--od-space-m)`                    |
+| Variable             | Default                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| `--od-panel-bg`      | `var(--od-color-surface)`, under the theme's surface light (`--od-gradient-surface`) |
+| `--od-panel-shadow`  | `var(--od-shadow-m)` (as the MainMenu)                                               |
+| `--od-panel-padding` | `var(--od-space-m)`                                                                  |
+| `--od-panel-frame`   | the brackets of `.framed`; the tone, or `var(--od-color-text-muted)`                 |

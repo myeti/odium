@@ -4,11 +4,23 @@ import Heading from '../heading/Heading.vue'
 
 defineOptions({ name: 'OdPanel' })
 
-const props = defineProps<ToneProps & { title?: string; subtitle?: string }>()
+const props = defineProps<
+  ToneProps & {
+    title?: string
+    subtitle?: string
+    // Corner brackets, like a display's frame (in the tone, or muted).
+    framed?: boolean
+    // Takes the remaining height of a column (a screen page, a filled Grid
+    // cell); its body becomes a column too.
+    fill?: boolean
+    // The body scrolls; the header and the footer stay.
+    scroll?: boolean
+  }
+>()
 </script>
 
 <template>
-  <section class="panel" :class="toneClasses(props)">
+  <section class="panel" :class="[...toneClasses(props), { framed, fill, scroll }]">
     <Heading
       v-if="title || subtitle || $slots.header"
       class="panel_header"

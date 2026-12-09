@@ -60,6 +60,18 @@ $padding-inline: var(--od-control-padding, var(--od-space-m));
     @include od.tone-plain($interactive: true);
   }
 
+  // The main action: the accent gradient, a lit top edge, a halo on hover.
+  &.main.plain:not(:disabled, [aria-disabled='true']) {
+    box-shadow: var(--od-shadow-highlight), od.neon(var(--od-color-gradient-to), 30%);
+    transition:
+      background-color var(--od-duration-fast) var(--od-easing-standard),
+      box-shadow var(--od-duration-base) var(--od-easing-standard);
+
+    &:hover {
+      box-shadow: var(--od-shadow-highlight), var(--od-shadow-glow);
+    }
+  }
+
   &:focus-visible {
     @include od.focus-ring;
   }

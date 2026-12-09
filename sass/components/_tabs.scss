@@ -167,7 +167,8 @@ $color: var(--od-tabs-color, var(--od-color-primary));
   inset-block-end: 0;
   block-size: var(--od-border-width-thick);
   border-radius: var(--od-radius-full);
-  background: $color;
+  background: var(--od-tabs-color, var(--od-gradient-accent));
+  box-shadow: od.neon(var(--od-color-gradient-to), 45%);
   pointer-events: none;
   transition:
     left var(--od-duration-base) var(--od-easing-standard),

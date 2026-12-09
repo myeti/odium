@@ -20,17 +20,23 @@
   padding: var(--od-pricing-card-padding, var(--od-space-l));
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-pricing-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-pricing-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-pricing-card-shadow, var(--od-shadow-m));
 
+  // A border painted with the accent gradient, a faint wash and a halo.
   &.featured {
-    border-color: var(--od-color-primary);
+    border-color: transparent;
     background:
-      linear-gradient(var(--od-color-primary-soft), transparent 8rem),
-      var(--od-pricing-card-bg, var(--od-color-surface));
-    box-shadow:
-      0 0 0 var(--od-border-width-thin) var(--od-color-primary),
-      var(--od-pricing-card-shadow, var(--od-shadow-l));
+      linear-gradient(var(--od-gradient-soft), transparent 10rem) padding-box,
+      linear-gradient(
+          var(--od-pricing-card-bg, var(--od-color-surface)),
+          var(--od-pricing-card-bg, var(--od-color-surface))
+        )
+        padding-box,
+      var(--od-gradient-accent) border-box;
+    box-shadow: var(--od-pricing-card-shadow, var(--od-shadow-glow), var(--od-shadow-l));
   }
 }
 

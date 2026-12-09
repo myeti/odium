@@ -138,7 +138,8 @@ $edge: input.edge($tag-height);
   overflow-y: auto;
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-m);
-  background: var(--od-color-surface-raised);
+
+  @include od.glass(raised);
   // Not the box's (a `.plain` box has its own text color).
   color: var(--od-color-text);
   box-shadow: var(--od-shadow-l);

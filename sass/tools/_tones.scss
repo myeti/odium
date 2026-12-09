@@ -14,9 +14,12 @@
   // Reads dark on the light colors of the dark theme and light on the dark
   // colors of the light theme, with AA contrast either way.
   --od-tone-on: var(--od-color-surface);
+  // What `.plain` paints: the tone, or the accent gradient for `.main`.
+  --od-tone-fill: linear-gradient(var(--od-tone), var(--od-tone));
 
   &.main {
     --od-tone: var(--od-color-primary);
+    --od-tone-fill: var(--od-gradient-accent);
   }
 
   &.danger {
@@ -76,19 +79,27 @@
   }
 }
 
-// `.plain`: solid tone, contrasting text, no border.
+// `.plain`: solid tone (the accent gradient for `.main`), contrasting text,
+// no border. Hover and active veil it with the text color.
 @mixin tone-plain($interactive: false) {
   border-color: transparent;
-  background: var(--od-tone);
+  background: var(--od-tone-fill);
   color: var(--od-tone-on);
 
   @if $interactive {
     &:hover {
-      background: color-mix(in srgb, var(--od-tone) 88%, var(--od-tone-on));
+      background: -veil(12%), var(--od-tone-fill);
     }
 
     &:active {
-      background: color-mix(in srgb, var(--od-tone) 78%, var(--od-tone-on));
+      background: -veil(22%), var(--od-tone-fill);
     }
   }
+}
+
+@function -veil($share) {
+  @return linear-gradient(
+    color-mix(in srgb, var(--od-tone-on) $share, transparent),
+    color-mix(in srgb, var(--od-tone-on) $share, transparent)
+  );
 }

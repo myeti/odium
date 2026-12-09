@@ -33,6 +33,22 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
   .table.sticky > & {
     max-block-size: var(--od-table-max-height, 30rem);
   }
+
+  // Filled: the table takes the height it's given and scrolls inside it.
+  .table.fill > & {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    max-block-size: none;
+  }
+}
+
+// `.fill`: takes the remaining height of a column (a filled Panel, a
+// `.screen` page) and scrolls inside it, its header sticky.
+.table.fill {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
 }
 
 .table_table {
@@ -88,13 +104,13 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 
 .table_header {
   background: var(--od-table-header-bg, var(--od-color-surface));
+
+  @include od.micro-label;
+
   border-block-end-color: var(--od-color-border-strong);
-  color: var(--od-color-text-muted);
-  font-size: var(--od-font-size-s);
-  font-weight: var(--od-font-weight-medium);
   white-space: nowrap;
 
-  .table.sticky & {
+  .table:is(.sticky, .fill) & {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
@@ -118,7 +134,10 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
   background: none;
   color: inherit;
   font: inherit;
+  // Buttons reset these: the header's label style carries over.
+  letter-spacing: inherit;
   text-align: inherit;
+  text-transform: inherit;
   cursor: pointer;
 
   &:hover {

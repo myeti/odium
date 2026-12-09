@@ -19,10 +19,15 @@
   @include -vars(color, map.get($theme, colors));
   @include -vars(shadow, map.get($theme, shadows));
   @include -vars(tint, map.get($theme, tints));
+  @include -vars(gradient, map.get($theme, gradients));
+  @include -vars(chart, map.get($theme, chart));
+  @include -vars(neon, map.get($theme, neon));
 }
 
 :root {
   --od-color-brand: #{config.$brand};
+  --od-gradient-from: #{map.get(config.$gradient, from)};
+  --od-gradient-to: #{map.get(config.$gradient, to)};
 
   @include -vars(space, tokens.$spacing);
   @include -vars(radius, tokens.$radius);
@@ -31,6 +36,7 @@
   @include -vars(font-size, tokens.$font-size);
   @include -vars(font-weight, tokens.$font-weight);
   @include -vars(line-height, tokens.$line-height);
+  @include -vars(letter-spacing, tokens.$letter-spacing);
   @include -vars(duration, tokens.$duration);
   @include -vars(easing, tokens.$easing);
 

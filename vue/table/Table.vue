@@ -36,6 +36,9 @@ const props = withDefaults(
     selectable?: boolean
     striped?: boolean
     compact?: boolean
+    // Takes the remaining height of a column (a filled Panel, a screen page)
+    // and scrolls inside it, its header sticky.
+    fill?: boolean
     // Header stays visible while the table scrolls (see --od-table-max-height).
     sticky?: boolean
     loading?: boolean
@@ -118,7 +121,7 @@ const regionAttrs = computed(() =>
 </script>
 
 <template>
-  <div class="table" :class="{ striped, compact, sticky, loading }">
+  <div class="table" :class="{ striped, compact, sticky, fill, loading }">
     <div ref="scroll" class="table_scroll" v-bind="regionAttrs">
       <table class="table_table" :aria-busy="loading || undefined">
         <caption v-if="caption" :id="captionId" class="table_caption" :class="{ hidden: hideCaption }">

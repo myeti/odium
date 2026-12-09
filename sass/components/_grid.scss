@@ -23,3 +23,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+// `.fill`: takes the remaining height of a column (a `.screen` page's body,
+// a filled Panel or Stack); its rows share it.
+.grid.fill {
+  flex: 1 1 auto;
+  grid-auto-rows: minmax(0, 1fr);
+  min-block-size: 0;
+
+  > .grid-item {
+    min-block-size: 0;
+  }
+}

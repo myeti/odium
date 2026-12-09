@@ -6,7 +6,7 @@
 //
 // Custom properties:
 //   --od-avatar-size   default: 2rem (1.5rem small, 3rem large, 4rem xlarge)
-//   --od-avatar-bg     default: var(--od-color-primary-soft)
+//   --od-avatar-bg     default: var(--od-gradient-soft)
 //   --od-avatar-color  initials; default: var(--od-color-primary)
 //   --od-avatar-ring   space around it, e.g. in an AvatarGroup; default: var(--od-color-surface)
 
@@ -20,7 +20,7 @@ $size: var(--od-avatar-size, 2rem);
   inline-size: $size;
   block-size: $size;
   border-radius: var(--od-radius-full);
-  background: var(--od-avatar-bg, var(--od-color-primary-soft));
+  background: var(--od-avatar-bg, var(--od-gradient-soft));
   color: var(--od-avatar-color, var(--od-color-primary));
   // Initials scale with the avatar.
   font-size: calc(#{$size} * 0.4);

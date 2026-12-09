@@ -33,12 +33,19 @@
   white-space: nowrap;
   vertical-align: middle;
 
+  // Lit: a neon outline, or a glowing fill.
   &.outline {
     @include od.tone-outline;
+
+    box-shadow:
+      od.neon(var(--od-tone), 45%),
+      inset 0 0 calc(var(--od-neon-radius) / 2) color-mix(in srgb, var(--od-tone) 25%, transparent);
   }
 
   &.plain {
     @include od.tone-plain;
+
+    box-shadow: od.neon(var(--od-tone), 55%);
   }
 
   &.dot {
@@ -50,6 +57,8 @@
       block-size: 0.375rem;
       border-radius: var(--od-radius-full);
       background: currentcolor;
+      // A soft halo: a status light.
+      box-shadow: 0 0 0.375rem color-mix(in srgb, currentcolor 60%, transparent);
     }
   }
 

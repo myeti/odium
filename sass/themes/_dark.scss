@@ -1,39 +1,86 @@
-// Dark greys. All text / background pairs meet WCAG AA (>= 4.5:1), including
-// colored text on the tinted backgrounds of buttons (12–24% tints).
-// TODO: palette to be tuned from reference screenshots.
+// Deep space: blue-black surfaces, cool greys, one luminous gradient. All
+// text / background pairs meet WCAG AA (>= 4.5:1), including colored text on
+// the tinted backgrounds of buttons (12–24% tints) and dark text on the
+// gradient.
 $theme: (
   scheme: dark,
   colors: (
-    bg: #16171a,
-    surface: #1d1e22,
-    surface-raised: #232428,
-    surface-hover: #28292e,
+    bg: #0a0c11,
+    surface: #10131a,
+    surface-raised: #151922,
+    surface-hover: #1b202b,
+    // Glass: the surface, translucent, over a blurred backdrop (menus, the
+    // page header, popups). Opaque under reduced transparency.
+    glass: rgb(16 19 26 / 0.72),
+    glass-raised: rgb(21 25 34 / 0.82),
     // Form controls' background: a light veil, so a control stands out from
     // whatever it sits on (page or panel).
-    field: rgb(255 255 255 / 0.04),
-    border: #313238,
-    border-strong: #70727b,
-    text: #ececee,
-    text-muted: #aaabb1,
+    field: rgb(255 255 255 / 0.035),
+    border: #222836,
+    border-strong: #5f6a80,
+    text: #e8ecf4,
+    text-muted: #9aa4b8,
     // From the brand color (config `$brand`, or `--od-color-brand`), at a
     // lightness that keeps every pairing AA; chroma capped to stay in gamut.
-    primary: oklch(from var(--od-color-brand) 0.76 min(c, 0.13) h),
+    primary: oklch(from var(--od-color-brand) 0.76 min(c, 0.14) h),
     primary-soft: oklch(from var(--od-color-primary) l c h / 0.16),
     focus: var(--od-color-primary),
+    // The gradient's stops (config `$gradient`, or `--od-gradient-from` /
+    // `--od-gradient-to`), at a lightness where dark text stays AA on them.
+    gradient-from: oklch(from var(--od-gradient-from) 0.8 min(c, 0.15) h),
+    gradient-to: oklch(from var(--od-gradient-to) 0.74 min(c, 0.17) h),
     success: #3ccf8e,
     warning: #f5b544,
     danger: #ff8585,
     danger-soft: oklch(from var(--od-color-danger) l c h / 0.16),
-    // Categorical palette for charts (blue, orange, aqua, yellow, magenta,
-    // green), validated with the dataviz checks on this surface: lightness band,
-    // chroma, colour-blind separation (adjacent ΔE >= 8.4), normal vision
-    // (>= 19.3), >= 3:1 contrast. Assign in order, never cycle past 6.
-    chart-1: #3987e5,
-    chart-2: #d95926,
-    chart-3: #199e70,
-    chart-4: #c98500,
-    chart-5: #d55181,
-    chart-6: #008300,
+    // Categorical palette for charts, neon on deep space: cyan, violet (the
+    // Nebula gradient's hues first), lime, magenta, amber, azure. Validated
+    // with the dataviz checks on the surface #10131a: lightness band (OKLCH
+    // 0.48–0.67), chroma >= 0.1, colour-blind separation (adjacent ΔE >= 15.2),
+    // normal vision (>= 23.3), >= 3:1 contrast. Assign in order, never cycle
+    // past 6.
+    chart-1: #01a4b9,
+    chart-2: #8658e1,
+    chart-3: #59aa03,
+    chart-4: #de1994,
+    chart-5: #cc8305,
+    chart-6: #1a73d5,
+  ),
+  gradients: (
+    // The accent: buttons, active items, markers, fills. Interpolated in
+    // OKLCH: the hues between the stops stay vivid (no muddy middle).
+    accent: linear-gradient(in oklch 120deg, var(--od-color-gradient-from), var(--od-color-gradient-to)),
+    // Tinted backgrounds of active items.
+    soft: linear-gradient(
+        120deg,
+        oklch(from var(--od-color-gradient-from) l c h / 0.14),
+        oklch(from var(--od-color-gradient-to) l c h / 0.14)
+      ),
+    // Behind the app: two faint auroras of the gradient's colors.
+    backdrop: (
+      radial-gradient(60rem 36rem at 10% -10%, oklch(from var(--od-color-gradient-from) l c h / 0.1), transparent 70%),
+      radial-gradient(56rem 36rem at 100% 0%, oklch(from var(--od-color-gradient-to) l c h / 0.1), transparent 70%),
+    ),
+    // Over every surface: a faint light from the top, and the gradient's
+    // glow in the start corner.
+    surface: (
+      radial-gradient(120% 90% at 0% 0%, oklch(from var(--od-color-gradient-from) l c h / 0.035), transparent 60%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.012), transparent 45%),
+    ),
+    // An engineering grid, very faint.
+    grid: (
+      linear-gradient(to right, rgb(255 255 255 / 0.025) 0.0625rem, transparent 0.0625rem),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0.0625rem, transparent 0.0625rem),
+    ),
+  ),
+  neon: (
+    // The halo of lit elements (toned surfaces, fills, markers, key figures).
+    radius: 0.75rem,
+  ),
+  chart: (
+    // A glow around lines and points, in their own color: traces on a screen
+    // in the dark theme, none in the light one.
+    glow: 0.5rem,
   ),
   // Share of a color in tinted backgrounds (buttons…), at rest / hover / active.
   tints: (
@@ -43,17 +90,29 @@ $theme: (
   ),
   shadows: (
     s: (
-      0 0.0625rem 0.125rem rgb(0 0 0 / 0.4),
+      0 0.0625rem 0.125rem rgb(0 0 0 / 0.45),
     ),
     // Same as `s`, without offset: evenly around the element.
     s-center: (
-      0 0 0.125rem rgb(0 0 0 / 0.4),
+      0 0 0.125rem rgb(0 0 0 / 0.45),
     ),
     m: (
-      0 0.25rem 0.75rem rgb(0 0 0 / 0.45),
+      0 0.25rem 0.75rem rgb(0 0 0 / 0.5),
     ),
     l: (
-      0 0.75rem 2rem rgb(0 0 0 / 0.55),
+      0 0.75rem 2rem rgb(0 0 0 / 0.6),
+    ),
+    // A lit top edge, drawn inside surfaces: they read as machined panels.
+    edge: (
+      inset 0 0.0625rem 0 rgb(255 255 255 / 0.05),
+    ),
+    // A lit inner top edge, on solid fills (the main button).
+    highlight: (
+      inset 0 0.0625rem 0 rgb(255 255 255 / 0.22),
+    ),
+    // A soft halo of the gradient: the main action, hovered.
+    glow: (
+      0 0.25rem 1.25rem -0.25rem oklch(from var(--od-color-gradient-to) l c h / 0.55),
     ),
   ),
 );

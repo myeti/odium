@@ -38,7 +38,7 @@ const status = ref('all')
 const sort = ref<TableSort | null>({ key: 'mrr', direction: 'desc' })
 const selected = ref<number[]>([])
 const page = ref(1)
-const perPage = 8
+const perPage = 12
 
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -127,7 +127,8 @@ function add() {
     <Button main plain :icon-left="UserPlus" @click="adding = true">Add customer</Button>
   </Teleport>
 
-  <Panel>
+  <!-- A screen page: the panel fills it, the table scrolls inside. -->
+  <Panel fill>
     <Toolbar label="Filters">
       <StringInput
         v-model="search"
@@ -160,6 +161,7 @@ function add() {
       hide-caption
       selectable
       manual-sort
+      fill
     >
       <template #empty>
         <EmptyState

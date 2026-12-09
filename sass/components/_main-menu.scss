@@ -34,13 +34,16 @@ $item-icon-center: 1.125rem;
   display: flex;
   flex-direction: column;
   inline-size: $width;
-  background: var(--od-main-menu-bg, var(--od-color-surface));
+
+  @include od.glass;
+
+  background: var(--od-main-menu-bg, var(--od-color-glass));
   // Drawn inside without taking space (unlike a border), so the rail's
   // content — logo, icons, separators, avatar — centers exactly.
   outline: var(--od-border-width-thin) solid var(--od-color-border);
   outline-offset: calc(-1 * var(--od-border-width-thin));
   border-radius: var(--od-radius-l);
-  box-shadow: var(--od-main-menu-shadow, var(--od-shadow-m));
+  box-shadow: var(--od-main-menu-shadow, var(--od-shadow-edge), var(--od-shadow-m));
   transition: inline-size var(--od-duration-base) var(--od-easing-standard);
 
   &.retracted {
@@ -68,6 +71,9 @@ $item-icon-center: 1.125rem;
 
   // Small screens: an off-canvas drawer, expanded, over a dimmed page.
   @include od.down(tablet) {
+    // Opaque: over the page, glass would show its content as smudges.
+    background: var(--od-main-menu-bg, var(--od-color-surface));
+    backdrop-filter: none;
     inline-size: min(#{$width}, 100vw - 2 * #{$gap});
     visibility: hidden;
     translate: calc(-100% - 2 * #{$gap}) 0;

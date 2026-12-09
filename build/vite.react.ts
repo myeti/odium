@@ -5,7 +5,9 @@ import { entries, root } from './entries.ts'
 
 export default defineConfig({
   root,
-  plugins: [react(), dts({ entryRoot: 'react', include: ['react'], outDir: 'dist/react' })],
+  // Declarations mirror the sources (dist/react, dist/utils), so the
+  // components' relative imports of the shared utils resolve in the package too.
+  plugins: [react(), dts({ entryRoot: '.', include: ['react', 'utils'], outDirs: 'dist' })],
   build: {
     outDir: 'dist/react',
     emptyOutDir: true,

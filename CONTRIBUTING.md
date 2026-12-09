@@ -102,6 +102,25 @@ properties, raw colors in components and class names outside the pattern.
 
 Then run `npm run lint`, `npm run typecheck` and `npm test`.
 
+## Trying the package locally
+
+Before a release, install the package in a real app, as users will: a
+local registry ([Verdaccio](https://verdaccio.org/)) catches what the repo's
+own tests can't — missing files, broken type paths, exports.
+
+```bash
+docker run -d --name odium-verdaccio -p 4873:4873 verdaccio/verdaccio:6
+npm adduser --registry http://localhost:4873       # any test user
+npm publish --registry http://localhost:4873       # runs every check first
+```
+
+Then, in a fresh Vite app (Vue or React):
+`npm install odium --registry http://localhost:4873`, use the styles (SCSS
+with options, or `odium/css`) and a few components, and run its type check
+and build. To publish the same version again: `npm unpublish odium@<version>
+--force --registry http://localhost:4873`. Remove the container with
+`docker rm -f odium-verdaccio`.
+
 ## Releasing
 
 Odium follows [Semantic Versioning](https://semver.org/) (before 1.0.0, a

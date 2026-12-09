@@ -15,7 +15,21 @@ $default-theme: dark !default;
 // lightness, so text and controls keep their contrast whatever the hue (and
 // its soft tint and the focus ring from the primary). Also settable at
 // runtime: `--od-color-brand` on :root.
-$brand: #3d51d7 !default;
+$brand: #7c5cff !default;
+
+// The accent gradient: primary buttons, active items, markers, progress
+// fills. Like the brand, each theme takes its stops at a fixed lightness, so
+// text on it stays AA. Presets:
+//   nebula (default)  (from: #06b6d4, to: #8b5cf6)  cyan to violet
+//   ember             (from: #ea580c, to: #15803d)  dark orange to forest green
+// Also settable at runtime: `--od-gradient-from` / `--od-gradient-to` on :root.
+$gradient: (
+  from: #06b6d4,
+  to: #8b5cf6,
+) !default;
+
+// The aurora and the grid behind the app (body). False: a plain background.
+$backdrop: true !default;
 
 // Densities selectable at runtime with [data-density='<name>'] on <html>, as
 // a factor of the browser default font size. Everything is in rem, so the

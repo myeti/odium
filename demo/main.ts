@@ -17,7 +17,7 @@ const router = createRouter({
     ...dashboard.map((page) => ({
       path: `/${page.name}`,
       component: page.component,
-      meta: { title: page.title, description: page.description, quickMenu: page.quickMenu },
+      meta: { title: page.title, description: page.description, quickMenu: page.quickMenu, layout: page.layout },
     })),
     // The styleguide: a page per category (its components), a page per
     // component (its examples).
@@ -32,7 +32,12 @@ const router = createRouter({
       component: ComponentPage,
       props: { page },
       // The examples, labelled by ComponentPage.
-      meta: { title: page.title, description: page.description, quickMenu: '[data-quick-menu-label]' },
+      meta: {
+        title: page.title,
+        description: page.description,
+        quickMenu: '[data-quick-menu-label]',
+        layout: page.layout,
+      },
     })),
     // Former styleguide URLs.
     ...categories.map((category) => ({ path: `/${category.name}`, redirect: `/styleguide/${category.name}` })),

@@ -28,6 +28,10 @@
 }
 
 .column-chart_column {
+  // A faint glow in the series' color (dark theme only, see --od-chart-glow).
+  filter: drop-shadow(
+    0 0 calc(var(--od-chart-glow, 0) * 0.75) color-mix(in srgb, var(--od-column-chart-color) 45%, transparent)
+  );
   transition:
     opacity var(--od-duration-fast) var(--od-easing-standard),
     d var(--od-duration-base) var(--od-easing-standard);

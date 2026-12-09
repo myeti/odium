@@ -16,7 +16,13 @@ import {
   Type,
 } from '@lucide/vue'
 
-export type StyleguideEntry = { name: string; title: string; description: string }
+export type StyleguideEntry = {
+  name: string
+  title: string
+  description: string
+  // The Page layout of the component's page (default: a scrolling page).
+  layout?: 'paper' | 'screen'
+}
 
 export type Category = {
   name: string
@@ -26,7 +32,17 @@ export type Category = {
   components: StyleguideEntry[]
 }
 
-const entry = (name: string, title: string, description: string): StyleguideEntry => ({ name, title, description })
+const entry = (
+  name: string,
+  title: string,
+  description: string,
+  layout?: StyleguideEntry['layout'],
+): StyleguideEntry => ({
+  name,
+  title,
+  description,
+  layout,
+})
 
 export const categories: Category[] = [
   {
@@ -35,7 +51,7 @@ export const categories: Category[] = [
     icon: Palette,
     description: 'Principles and design values: color, spacing, shape, type, motion.',
     components: [
-      entry('principles', 'Principles', 'What Odium is for, and the rules every component follows.'),
+      entry('principles', 'Principles', 'What Odium is for, and the rules every component follows.', 'paper'),
       entry('color', 'Color', 'Surfaces, lines, text, the accent from one brand color, status and data colors.'),
       entry(
         'spacing',
@@ -54,6 +70,7 @@ export const categories: Category[] = [
     description: 'The application shell, page structure, grids, panels and cards.',
     components: [
       entry('main-menu', 'MainMenu', 'The side menu: brand, navigation and user, retractable, a drawer on phones.'),
+      entry('page', 'Page', 'The page: header, body, aside, footer — scrolling, as a reading column, or as a screen.'),
       entry('page-header', 'PageHeader', "The page's title row, with its actions and the app's tools."),
       entry('heading', 'Heading', 'A title with a subtitle and slots, dividing a page or titling a group.'),
       entry('grid', 'Grid', 'A 12-column grid that collapses to one column in narrow containers.'),

@@ -95,11 +95,11 @@ const cases = [
   ],
   [
     'Panel',
-    () => react(R.Panel, { title: 'T', subtitle: 'S', header: 'H', footer: 'F', main: true }, 'Body'),
+    () => react(R.Panel, { title: 'T', subtitle: 'S', header: 'H', footer: 'F', main: true, framed: true }, 'Body'),
     () =>
       vue(
         V.Panel,
-        { title: 'T', subtitle: 'S', main: true },
+        { title: 'T', subtitle: 'S', main: true, framed: true },
         { header: () => 'H', footer: () => 'F', default: () => 'Body' },
       ),
   ],
@@ -209,6 +209,36 @@ const cases = [
     'QuickMenu (collecting)',
     () => react(R.QuickMenu, { title: 'Contents' }),
     () => vue(V.QuickMenu, { title: 'Contents' }),
+  ],
+  [
+    'Page (screen)',
+    () =>
+      react(
+        R.Page,
+        { layout: 'screen' },
+        r(
+          R.Grid,
+          { fill: true },
+          r(
+            R.Panel,
+            { fill: true, scroll: true },
+            r(R.Table, { fill: true, columns: [{ key: 'a', label: 'A' }], rows: [{ id: 1, a: 'x' }] }),
+          ),
+        ),
+      ),
+    () =>
+      vue(V.Page, { layout: 'screen' }, () =>
+        v(V.Grid, { fill: true }, () =>
+          v(V.Panel, { fill: true, scroll: true }, () =>
+            v(V.Table, { fill: true, columns: [{ key: 'a', label: 'A' }], rows: [{ id: 1, a: 'x' }] }),
+          ),
+        ),
+      ),
+  ],
+  [
+    'Page (paper)',
+    () => react(R.Page, { layout: 'paper' }, 'Body'),
+    () => vue(V.Page, { layout: 'paper' }, () => 'Body'),
   ],
   [
     'Page (aside)',

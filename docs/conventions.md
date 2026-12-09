@@ -26,9 +26,11 @@ Every component must be:
   - Horizontal keyboard navigation (←/→) follows the reading direction.
 - **Responsive** — from mobile to 4K, mobile-first.
 - **Themed** — works in both dark and light themes.
-- **Modern and compact** — dark greys (dark theme by default), soft shadows
-  for elevation, clean and consistent spacing, small radii, a 14px root
-  (`1rem` = 14px). Always use the [tokens](./tokens.md), never raw values.
+- **Modern and compact** — deep blue-black surfaces (dark theme by default),
+  one accent gradient used sparingly, glass for floating layers, soft
+  shadows, small radii, a 14px root (`1rem` = 14px). Always use the
+  [tokens](./tokens.md) and the style mixins (`od.micro-label`, `od.display`,
+  `od.glass`, `od.gradient-border`), never raw values.
 
 The rules a linter can check are enforced by `npm run lint`: Stylelint
 rejects `px`, physical properties (`left`, `margin-right`, `width`…), raw

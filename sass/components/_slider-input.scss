@@ -93,7 +93,8 @@ $track: 0.5rem;
   position: absolute;
   inset-block: 0;
   border-radius: inherit;
-  background: var(--od-slider-input-color, var(--od-color-primary));
+  background: var(--od-slider-input-color, var(--od-gradient-accent));
+  box-shadow: od.neon(var(--od-color-gradient-to), 50%);
 }
 
 @mixin value {

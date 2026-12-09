@@ -1,9 +1,15 @@
 <script setup lang="ts">
 defineOptions({ name: 'OdPage' })
+
+defineProps<{
+  // `paper`: a centered reading column. `screen`: the page is the viewport,
+  // its content fills it and scrolls inside (from tablet up).
+  layout?: 'default' | 'paper' | 'screen'
+}>()
 </script>
 
 <template>
-  <div class="page">
+  <div class="page" :class="layout !== 'default' && layout">
     <div v-if="$slots.header" class="page_header">
       <slot name="header" />
     </div>

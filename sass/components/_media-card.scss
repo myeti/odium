@@ -24,7 +24,9 @@ $padding: var(--od-media-card-padding, var(--od-space-m));
   overflow: hidden;
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-media-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-media-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-media-card-shadow, var(--od-shadow-m));
   transition:
     box-shadow var(--od-duration-base) var(--od-easing-standard),

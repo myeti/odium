@@ -24,6 +24,10 @@ data-heavy apps — an SCSS core with matching Vue and React components.
   support, screen readers, forced colors, reduced motion.
 - **Ready for every reader.** Right-to-left layouts with no extra code, from
   phones (the menu becomes a drawer) to wide screens.
+- **Mission-control looks.** Space Grotesk titles, Geist text, Geist Mono
+  instrument labels, glass layers, a faint aurora and grid behind the app —
+  polished, never flashy, with plain fallbacks for reduced transparency and
+  forced colors.
 - **Built on the platform.** Native `<dialog>`, popover, form validation, CSS
   anchor positioning, container queries, cascade layers. No polyfills.
 
@@ -34,7 +38,8 @@ npm install odium
 ```
 
 Load the styles once, at your app's entry point — either the SCSS (configurable)
-or the precompiled CSS:
+or the precompiled CSS — and the fonts (Geist, Space Grotesk, Geist Mono: see
+[Getting started](./docs/getting-started.md#fonts)):
 
 ```scss
 @use 'odium/sass';
@@ -95,21 +100,28 @@ from `odium/vue/<name>` / `odium/react/<name>`. React components are marked
 ## Make it yours
 
 ```scss
+// Ember: dark orange to forest green (Nebula, cyan to violet, by default)
 @use 'odium/sass' with (
-  $brand: #0f9d6e,
-  // one color sets the accent of both themes, contrast kept AA
-  $default-theme: auto // dark, light, or follow the system
+  $gradient: (
+    from: #ea580c,
+    to: #15803d,
+  ),
+  $brand: #ea580c,
+  $default-theme: auto
 );
 ```
 
-- **Dark and light** themes, switched with `data-theme` on any element.
-- **One brand color**: each theme derives its primary from it at a fixed
-  lightness, so any hue stays readable. Also settable at runtime with
-  `--od-color-brand`.
-- **Density**: compact (14px) or comfortable (16px), with `data-density`. Everything
-  is in `rem`, so the whole UI scales as one.
-- **Tokens** for everything — spacing, radius, colors, shadows, type, motion —
-  as `--od-*` custom properties.
+- **One accent gradient** on what matters — the main action, the current
+  item, progress. Nebula, Ember or yours: each theme takes its stops at a
+  fixed lightness, so text on it stays AA. Also settable at runtime with
+  `--od-gradient-from` / `--od-gradient-to`.
+- **One brand color** for the primary (links, focus), derived the same way
+  (`--od-color-brand`).
+- **Dark, light or auto**, switched with `data-theme` on any element.
+- **Density**: compact (14px) or comfortable (16px), with `data-density`.
+  Everything is in `rem`, so the whole UI scales as one.
+- **Tokens** for everything — spacing, radius, colors, gradients, shadows,
+  type, motion — as `--od-*` custom properties.
 - **Your CSS always wins**: Odium lives in the `odium` cascade layer, so any of
   your rules overrides it, whatever its specificity.
 

@@ -31,7 +31,9 @@
   padding: var(--od-stat-card-padding, var(--od-space-m));
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-stat-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-stat-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-stat-card-shadow, var(--od-shadow-m));
 }
 
@@ -44,12 +46,10 @@
 
 .stat-card_label {
   @include od.truncate;
+  @include od.micro-label;
 
   flex: 1;
   margin: 0;
-  color: var(--od-color-text-muted);
-  font-size: var(--od-font-size-s);
-  font-weight: var(--od-font-weight-medium);
 }
 
 .stat-card_icon {
@@ -92,12 +92,26 @@
 
 .stat-card_value {
   @include od.truncate;
+  @include od.display;
 
   margin: 0;
   font-size: var(--od-font-size-xxl);
   font-variant-numeric: tabular-nums;
   font-weight: var(--od-font-weight-semibold);
   line-height: var(--od-line-height-tight);
+}
+
+// The main figure: the value in the accent gradient.
+.stat-card.main .stat-card_value {
+  background: var(--od-gradient-accent);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 calc(var(--od-neon-radius) / 1.5) oklch(from var(--od-color-gradient-to) l c h / 0.45));
+
+  @media (forced-colors: active) {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 .stat-card_footer {
@@ -159,4 +173,10 @@
 .stat-card_area {
   fill: currentcolor;
   opacity: 0.12;
+}
+
+// Toned: lit from below, a neon border and halo (not `.invert`: the text
+// color isn't a light).
+.stat-card:is(.main, .danger, .warn, .success) {
+  @include od.neon-surface(var(--od-stat-card-bg, var(--od-color-surface)));
 }

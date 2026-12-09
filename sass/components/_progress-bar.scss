@@ -70,6 +70,13 @@
   border-radius: inherit;
   background: currentcolor;
   transition: inline-size var(--od-duration-base) var(--od-easing-standard);
+  box-shadow: od.neon(currentcolor, 60%);
+
+  // The default (and main) bar: the accent gradient.
+  .progress-bar:not(.danger, .warn, .success, .invert) & {
+    background: var(--od-gradient-accent);
+    box-shadow: od.neon(var(--od-color-gradient-to), 55%);
+  }
 
   .progress-bar.indeterminate & {
     position: absolute;

@@ -13,6 +13,8 @@ export type DashboardPage = {
   component: Component
   // Headings listed in the page's QuickMenu, if any.
   quickMenu?: string
+  // The Page layout (default: a scrolling page).
+  layout?: 'paper' | 'screen'
 }
 
 export const dashboard: DashboardPage[] = [
@@ -30,6 +32,8 @@ export const dashboard: DashboardPage[] = [
     description: 'Search, sort and manage your customers.',
     icon: Users,
     component: Customers,
+    // A data screen: the table scrolls inside, the filters and the pagination stay.
+    layout: 'screen',
   },
   {
     name: 'profile',

@@ -17,7 +17,7 @@ import {
   UserCard,
   type CommandItem,
 } from 'odium/vue'
-import { Languages, Moon, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
+import { Languages, Moon, Palette, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
 import Logo from './Logo.vue'
 import NotificationsMenu from './NotificationsMenu.vue'
 import SettingsModal from './SettingsModal.vue'
@@ -30,6 +30,7 @@ const route = useRoute()
 const title = computed(() => route.meta.title as string | undefined)
 const description = computed(() => route.meta.description as string | undefined)
 const quickMenu = computed(() => route.meta.quickMenu as string | undefined)
+const layout = computed(() => route.meta.layout as 'paper' | 'screen' | undefined)
 
 const retracted = ref(false)
 const settingsOpen = ref(false)
@@ -60,6 +61,14 @@ const commands = computed<CommandItem[]>(() => [
     icon: settings.theme === 'dark' ? Sun : Moon,
     keywords: ['theme', 'dark', 'light'],
     action: () => (settings.theme = settings.theme === 'dark' ? 'light' : 'dark'),
+  },
+  {
+    id: 'accent',
+    label: settings.accent === 'nebula' ? 'Ember accent (orange to green)' : 'Nebula accent (cyan to violet)',
+    group: 'Display',
+    icon: Palette,
+    keywords: ['gradient', 'color', 'brand', 'accent'],
+    action: () => (settings.accent = settings.accent === 'nebula' ? 'ember' : 'nebula'),
   },
   {
     id: 'direction',
@@ -119,7 +128,7 @@ const commands = computed<CommandItem[]>(() => [
     </template>
   </MainMenu>
 
-  <Page>
+  <Page :layout="layout">
     <template #header>
       <PageHeader :title="title" :subtitle="description">
         <!-- Pages teleport their own actions here. -->

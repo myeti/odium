@@ -10,6 +10,8 @@
 //   --od-popover-max-height  default: 32rem (then the body scrolls)
 //   --od-popover-padding     default: var(--od-space-m)
 
+@use '../tools' as od;
+
 $padding: var(--od-popover-padding, var(--od-space-m));
 
 .popover_trigger {
@@ -29,7 +31,9 @@ $padding: var(--od-popover-padding, var(--od-space-m));
   overflow: hidden;
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-color-surface-raised);
+
+  @include od.glass(raised);
+
   color: var(--od-color-text);
   box-shadow: var(--od-shadow-l);
   opacity: 0;

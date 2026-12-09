@@ -42,6 +42,9 @@ export type TableProps<T extends Record<string, any> = Record<string, any>, K = 
   defaultSelected?: K[]
   onSelectedChange?: (selected: K[]) => void
   striped?: boolean
+  // Takes the remaining height of a column (a filled Panel, a screen page)
+  // and scrolls inside it, its header sticky.
+  fill?: boolean
   compact?: boolean
   // Header stays visible while the table scrolls (see --od-table-max-height).
   sticky?: boolean
@@ -77,6 +80,7 @@ export function Table<T extends Record<string, any>, K = unknown>({
   striped,
   compact,
   sticky,
+  fill,
   loading,
   manualSort,
   renderCell,
@@ -132,6 +136,7 @@ export function Table<T extends Record<string, any>, K = unknown>({
         striped && 'striped',
         compact && 'compact',
         sticky && 'sticky',
+        fill && 'fill',
         loading && 'loading',
         className,
       )}

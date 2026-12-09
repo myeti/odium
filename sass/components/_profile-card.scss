@@ -23,7 +23,9 @@ $wide: 26rem;
   padding: var(--od-profile-card-padding, var(--od-space-l));
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-profile-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-profile-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-profile-card-shadow, var(--od-shadow-m));
 }
 

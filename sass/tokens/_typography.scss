@@ -1,6 +1,9 @@
-// TODO: values to be tuned from reference screenshots.
+// Odium doesn't load font files: load Geist, Space Grotesk and Geist Mono
+// (Google Fonts, Fontsource, self-hosted…) or the fallbacks apply.
 $font-family: (
+  // Text: Geist, a neutral, precise grotesque.
   base: (
+    'Geist',
     inter,
     system-ui,
     -apple-system,
@@ -8,7 +11,18 @@ $font-family: (
     roboto,
     sans-serif,
   ),
+  // Titles and key figures: Space Grotesk, engineered, a touch of sci-fi.
+  display: (
+    'Space Grotesk',
+    'Geist',
+    inter,
+    system-ui,
+    sans-serif,
+  ),
+  // Code, and the small uppercase labels of instruments (group labels, table
+  // headers, KPI labels).
   mono: (
+    'Geist Mono',
     ui-monospace,
     'SF Mono',
     menlo,
@@ -36,4 +50,10 @@ $font-weight: (
 $line-height: (
   tight: 1.25,
   base: 1.5,
+);
+$letter-spacing: (
+  // Display titles: slightly tightened.
+  tight: -0.02em,
+  // Small uppercase labels: opened up.
+  label: 0.08em,
 );

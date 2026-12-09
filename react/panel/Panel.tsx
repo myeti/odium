@@ -9,6 +9,13 @@ export type PanelProps = Omit<ComponentPropsWithRef<'section'>, 'title'> &
     // Header content on the inline-end (actions, toggles…).
     header?: ReactNode
     footer?: ReactNode
+    // Corner brackets, like a display's frame (in the tone, or muted).
+    framed?: boolean
+    // Takes the remaining height of a column (a screen page, a filled Grid
+    // cell); its body becomes a column too.
+    fill?: boolean
+    // The body scrolls; the header and the footer stay.
+    scroll?: boolean
   }
 
 export function Panel({
@@ -16,6 +23,9 @@ export function Panel({
   subtitle,
   header,
   footer,
+  framed,
+  fill,
+  scroll,
   main,
   danger,
   warn,
@@ -29,7 +39,14 @@ export function Panel({
 }: PanelProps) {
   return (
     <section
-      className={cx('panel', ...toneClasses({ main, danger, warn, success, invert, soft, plain }), className)}
+      className={cx(
+        'panel',
+        ...toneClasses({ main, danger, warn, success, invert, soft, plain }),
+        framed && 'framed',
+        fill && 'fill',
+        scroll && 'scroll',
+        className,
+      )}
       {...props}
     >
       {(title || subtitle || header) && (

@@ -2,7 +2,7 @@
 export const meta = {
   title: 'Tones',
   description:
-    'The styles and appearances of Button: a style colors the border and tints the background, soft tints without a border, plain fills with the tone. For a panel that must stand out: a warning, a success, a call to action.',
+    'The styles and appearances of Button: a style lights the panel from below with a neon border and halo, soft does without the border, plain fills with the tone. For a panel that must stand out: a warning, a success, a call to action.',
   bare: true,
 }
 </script>
@@ -15,12 +15,12 @@ import { Grid, GridItem, Panel } from 'odium/vue'
   <Grid :cols="3">
     <GridItem>
       <Panel main title="Main" subtitle="Default appearance">
-        <p class="text muted">Colored border, tinted background.</p>
+        <p class="text muted">Lit from below, neon border and halo.</p>
       </Panel>
     </GridItem>
     <GridItem>
       <Panel main soft title="Main" subtitle="Soft">
-        <p class="text muted">Tinted, no border.</p>
+        <p class="text muted">Lit from below, no border.</p>
       </Panel>
     </GridItem>
     <GridItem>

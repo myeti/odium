@@ -24,9 +24,10 @@ below `tablet`.
 
 ## Props
 
-| Prop   | Type     | Default | Description       |
-| ------ | -------- | ------- | ----------------- |
-| `cols` | `number` | `12`    | Number of columns |
+| Prop   | Type      | Default | Description                                                                                      |
+| ------ | --------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `cols` | `number`  | `12`    | Number of columns                                                                                |
+| `fill` | `boolean` | `false` | Takes the remaining height of a column (a `screen` [Page](./page.md#layouts)); its rows share it |
 
 ## Custom properties
 

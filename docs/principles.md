@@ -37,10 +37,17 @@ components.
 
 ### Character
 
-Calm and compact: **dark greys** by default (a light theme too), content on
-slightly raised surfaces, **one accent color**, status colors only for
-status. Elevation comes from soft shadows rather than heavy borders; corners
-are small; spacing is tight but regular.
+**Mission control**: professional first, with a touch of sci-fi. Deep
+blue-black space by default (cool whites in the light theme), content on
+machined surfaces — a lit top edge, soft shadows — and glass where layers
+float: the menu, the page header, popups. **One luminous gradient** marks what
+matters (the main action, the current item, progress), status colors only for
+status. Behind the app, two faint auroras of the gradient and an engineering
+grid. Corners are small; spacing is tight but regular.
+
+Restraint keeps it professional: the gradient never fills large areas, glass
+never hides text, and every effect has a plain fallback (reduced
+transparency, forced colors, reduced motion).
 
 ### Density
 
@@ -67,28 +74,38 @@ without offset, for selected items.
 
 ### Color
 
-| Role     | Tokens                                                      | Use                                                                   |
-| -------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
-| Surfaces | `bg`, `surface`, `surface-raised`, `surface-hover`, `field` | The page, panels, popups, hovered rows, control backgrounds           |
-| Lines    | `border`, `border-strong`                                   | Separators and outlines; control borders                              |
-| Text     | `text`, `text-muted`                                        | Content; secondary text (still AA)                                    |
-| Accent   | `primary`, `primary-soft`, `focus`                          | Links, current items, main buttons; derived from **one brand color**  |
-| Status   | `success`, `warning`, `danger`, `danger-soft`               | States only, always with an icon or a label                           |
-| Data     | `chart-1` … `chart-6`                                       | Categorical series, validated for color-vision deficiencies, in order |
+| Role     | Tokens                                                      | Use                                                                                                                |
+| -------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Surfaces | `bg`, `surface`, `surface-raised`, `surface-hover`, `field` | The page, panels, popups, hovered rows, control backgrounds                                                        |
+| Lines    | `border`, `border-strong`                                   | Separators and outlines; control borders                                                                           |
+| Text     | `text`, `text-muted`                                        | Content; secondary text (still AA)                                                                                 |
+| Accent   | `primary`, `primary-soft`, `focus`                          | Links, current items, main buttons; derived from **one brand color**                                               |
+| Status   | `success`, `warning`, `danger`, `danger-soft`               | States only, always with an icon or a label                                                                        |
+| Data     | `chart-1` … `chart-6`                                       | Categorical series — cyan, violet, lime, magenta, amber, azure — validated for color-vision deficiencies, in order |
 
 The **brand color** (`$brand`, or `--od-color-brand` at runtime) sets the
-primary of both themes at a fixed lightness, so any hue keeps every pairing
-AA — see [Theming](./theming.md).
+primary of both themes, and the **accent gradient** (`$gradient`: Nebula,
+cyan to violet, or Ember, dark orange to forest green) its two stops — each
+at a fixed lightness, so any hue keeps every pairing AA. See
+[Theming](./theming.md).
 
 Tones reuse these colors everywhere the same way: a style (`main`, `danger`,
 `warn`, `success`, `invert`) and an appearance (default, `soft`, `plain`).
 
 ### Typography
 
-One sans family (Inter, then the system's) and one mono. Sizes `xxs` 0.7 ·
-`xs` 0.8 · `s` 0.9 · `m` 1 · `l` 1.15 · `xl` 1.4 · `xxl` 1.75 (rem); weights
-regular, medium (buttons, labels), semibold (titles); line heights 1.5 for
-text, 1.25 for UI.
+Three faces, each with a job:
+
+- **Geist** for text: neutral and precise.
+- **Space Grotesk** for titles and key figures: engineered, a little
+  futuristic, tightened (`-0.02em`).
+- **Geist Mono** for code and for instrument labels — menu groups, table
+  headers, KPI labels: small, uppercase, opened up (`0.08em`).
+
+Sizes `xxs` 0.7 · `xs` 0.8 · `s` 0.9 · `m` 1 · `l` 1.15 · `xl` 1.4 · `xxl`
+1.75 (rem); weights regular, medium (buttons, labels), semibold (titles); line
+heights 1.5 for text, 1.25 for UI; figures tabular. Odium doesn't load font
+files: the app loads the three faces, or system fallbacks apply.
 
 ### Motion
 

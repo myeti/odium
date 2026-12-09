@@ -6,11 +6,14 @@ export type PageProps = ComponentPropsWithRef<'div'> & {
   // Side column on the inline-end side (e.g. a QuickMenu), from desktop up.
   aside?: ReactNode
   footer?: ReactNode
+  // `paper`: a centered reading column. `screen`: the page is the viewport,
+  // its content fills it and scrolls inside (from tablet up).
+  layout?: 'default' | 'paper' | 'screen'
 }
 
-export function Page({ header, aside, footer, children, className, ...props }: PageProps) {
+export function Page({ header, aside, footer, layout = 'default', children, className, ...props }: PageProps) {
   return (
-    <div className={cx('page', className)} {...props}>
+    <div className={cx('page', layout !== 'default' && layout, className)} {...props}>
       {header && <div className="page_header">{header}</div>}
       {/* With an aside, the body and the aside share a row. */}
       {aside ? (

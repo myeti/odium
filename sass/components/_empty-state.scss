@@ -33,8 +33,9 @@
   block-size: calc(var(--od-empty-state-icon-size, 2.5rem) * 1.8);
   margin-block-end: var(--od-space-xs);
   border-radius: var(--od-radius-full);
-  background: var(--od-color-surface-hover);
-  color: var(--od-color-text-muted);
+  background: var(--od-gradient-soft);
+  box-shadow: var(--od-shadow-edge);
+  color: var(--od-color-primary);
 
   > img,
   > svg {

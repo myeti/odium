@@ -8,13 +8,13 @@
 // Custom properties:
 //   --od-quick-menu-width   default: 14rem
 //   --od-quick-menu-indent  per heading level; default: var(--od-space-m)
-//   --od-quick-menu-color   the marker; default: var(--od-color-primary)
+//   --od-quick-menu-color   the marker; default: var(--od-gradient-accent)
 //   --od-quick-menu-gap     block padding of each link; default: var(--od-space-xs)
 
 @use '../tools' as od;
 
 $rail: 0.125rem;
-$color: var(--od-quick-menu-color, var(--od-color-primary));
+$color: var(--od-quick-menu-color, var(--od-gradient-accent));
 
 .quick-menu {
   inline-size: var(--od-quick-menu-width, 14rem);
@@ -110,6 +110,7 @@ $color: var(--od-quick-menu-color, var(--od-color-primary));
     inline-size: $rail;
     border-radius: var(--od-radius-full);
     background: $color;
+    box-shadow: od.neon(var(--od-color-gradient-from), 70%);
     transition:
       inset-block-start var(--od-duration-base) var(--od-easing-standard),
       inset-block-end var(--od-duration-base) var(--od-easing-standard);

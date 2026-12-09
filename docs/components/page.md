@@ -41,11 +41,52 @@ is shown from the `desktop` breakpoint up.
 </div>
 ```
 
+## Layouts
+
+| Vue / React `layout` | Class     | For                                                                                                                            |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `default`            | —         | A scrolling page: dashboards, settings                                                                                         |
+| `paper`              | `.paper`  | Reading: a centered column (`--od-page-paper-width`, 46rem), the header and footer lined up on it; an aside sits in the margin |
+| `screen`             | `.screen` | Apps: the page is the viewport (100dvh) and never scrolls — editors, canvases, inboxes, consoles                               |
+
+In a `screen` page, the body is a column its content **fills**, and what's
+too long **scrolls inside**:
+
+| Helper                              | Does                                                                |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `fill` on a [Grid](./grid.md)       | Takes the remaining height; its rows share it                       |
+| `fill` on a [Panel](./panel.md)     | Takes the remaining height; its body becomes a column too           |
+| `scroll` on a Panel                 | The body scrolls; the header and the footer stay                    |
+| `fill` on a [Table](./table.md)     | Takes the remaining height and scrolls inside it, its header sticky |
+| `.stack.fill` ([Stack](./stack.md)) | Takes the remaining height                                          |
+
+```vue
+<!-- A list beside its content: each pane scrolls on its own -->
+<Page layout="screen">
+  <Grid :cols="12" fill>
+    <GridItem :span-cols="4"><Panel title="Items" scroll><List>…</List></Panel></GridItem>
+    <GridItem :span-cols="8"><Panel title="Item" scroll>…</Panel></GridItem>
+  </Grid>
+</Page>
+
+<!-- A data screen: filters on top, the table scrolls, the pagination stays -->
+<Page layout="screen">
+  <Panel fill>
+    <Toolbar>…</Toolbar>
+    <Table fill … />
+    <template #footer><Pagination … /></template>
+  </Panel>
+</Page>
+```
+
+Below `tablet`, where panes side by side don't fit, a `screen` page is a
+scrolling page again: panes stack and grow with their content.
+
 ## Elements
 
 | Class           | Description                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.page`         | Block                                                                                                                                               |
+| `.page`         | Block; `.paper` or `.screen` for the layouts                                                                                                        |
 | `.page_header`  | Header slot, sticky from `tablet` up (on phones it scrolls away), with the page padding below it (scrolled content disappears away from the header) |
 | `.page_content` | With an aside: the row holding the body and the aside                                                                                               |
 | `.page_body`    | Body slot — `<main>`                                                                                                                                |
@@ -63,3 +104,4 @@ is a `complementary` landmark.
 | ------------------------- | ------------------------------------------------------------------------------------------------- |
 | `--od-page-padding`       | `var(--od-space-l)`                                                                               |
 | `--od-page-sticky-offset` | where the aside and sticky GridItems stick, under the header; default: the height of a PageHeader |
+| `--od-page-paper-width`   | `.paper`: the column's width; default: `46rem`                                                    |

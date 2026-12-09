@@ -20,8 +20,10 @@ $padding: var(--od-panel-padding, var(--od-space-m));
   min-inline-size: 0;
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-panel-bg, var(--od-color-surface));
-  box-shadow: var(--od-panel-shadow, var(--od-shadow-m));
+
+  @include od.surface(var(--od-panel-bg, var(--od-color-surface)));
+
+  box-shadow: var(--od-panel-shadow, var(--od-shadow-edge), var(--od-shadow-m));
 }
 
 // A Heading (level 3): title, subtitle, and the header slot on the right.
@@ -52,24 +54,38 @@ $padding: var(--od-panel-padding, var(--od-space-m));
   border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
 }
 
-// Tones (as on Button): a style colors the border and tints the background;
-// `.soft` tints without a border, `.plain` fills with the tone.
+// Tones (as on Button): a style lights the panel from below with a neon
+// border and halo; `.soft` does without the border, `.plain` fills with the
+// tone.
 .panel {
   @include od.tones(var(--od-color-border));
 
-  &:is(.main, .danger, .warn, .success, .invert) {
+  // Lit from below by the tone, a neon border and halo. `.invert` (the text
+  // color) isn't a light: a border and a flat tint.
+  &:is(.main, .danger, .warn, .success) {
+    @include od.neon-surface(var(--od-panel-bg, var(--od-color-surface)));
+  }
+
+  &.invert {
     border-color: var(--od-tone);
     background: color-mix(in srgb, var(--od-tone) var(--od-tint-base), var(--od-panel-bg, var(--od-color-surface)));
   }
 
   &.soft {
+    @include od.neon-surface(var(--od-panel-bg, var(--od-color-surface)));
+
     border-color: transparent;
+  }
+
+  &.soft.invert {
     background: color-mix(in srgb, var(--od-tone) var(--od-tint-base), var(--od-panel-bg, var(--od-color-surface)));
+    box-shadow: var(--od-panel-shadow, var(--od-shadow-edge), var(--od-shadow-m));
   }
 
   &.plain {
     border-color: transparent;
     background: var(--od-tone);
+    box-shadow: var(--od-shadow-highlight), od.neon(var(--od-tone), 35%), var(--od-shadow-m);
     color: var(--od-tone-on);
 
     .heading_subtitle {
@@ -79,5 +95,75 @@ $padding: var(--od-panel-padding, var(--od-space-m));
     .panel_footer {
       border-color: color-mix(in srgb, var(--od-tone-on) 25%, transparent);
     }
+  }
+}
+
+// `.framed`: corner brackets, like a display's frame — for the panel that
+// matters (a headline figure, an alert). In the tone, or muted.
+$frame-length: 0.75rem;
+$frame-width: var(--od-border-width-thin);
+$frame-color: var(--od-panel-frame);
+
+.panel.framed {
+  --od-panel-frame: var(--od-color-text-muted);
+
+  position: relative;
+
+  &:is(.main, .danger, .warn, .success, .invert) {
+    --od-panel-frame: var(--od-tone);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: var(--od-space-xs);
+
+    $line: linear-gradient($frame-color, $frame-color);
+
+    background-image: $line, $line, $line, $line, $line, $line, $line, $line;
+    background-position:
+      0 0,
+      0 0,
+      100% 0,
+      100% 0,
+      0 100%,
+      0 100%,
+      100% 100%,
+      100% 100%;
+    background-size:
+      $frame-length $frame-width,
+      $frame-width $frame-length,
+      $frame-length $frame-width,
+      $frame-width $frame-length,
+      $frame-length $frame-width,
+      $frame-width $frame-length,
+      $frame-length $frame-width,
+      $frame-width $frame-length;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+}
+
+// `.fill`: takes the remaining height of a column, and its body becomes one,
+// so a filled Table or Stack inside takes what's left.
+.panel.fill {
+  flex: 1 1 auto;
+  min-block-size: 0;
+
+  > .panel_body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--od-space-m);
+  }
+}
+
+// `.scroll`: the body scrolls; the header and the footer stay.
+.panel.scroll {
+  min-block-size: 0;
+
+  > .panel_body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }

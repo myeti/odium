@@ -32,6 +32,24 @@ overrides it regardless of specificity.
 The Vue and React components bring the markup and the dynamic behavior; they
 never import styles themselves, so load them once at your app's entry point.
 
+## Fonts
+
+Odium is designed with three faces — Geist (text), Space Grotesk (titles,
+key figures) and Geist Mono (code, labels) — but doesn't load font files:
+load them as you prefer, or system fallbacks apply.
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Space+Grotesk:wght@500..700&display=swap"
+/>
+```
+
+Or self-host them (e.g. `@fontsource-variable/geist`,
+`@fontsource-variable/geist-mono`, `@fontsource-variable/space-grotesk`).
+
 ## Vue
 
 ```ts

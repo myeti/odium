@@ -29,6 +29,7 @@
 .line-chart_line {
   fill: none;
   stroke: var(--od-line-chart-color);
+  filter: drop-shadow(0 0 var(--od-chart-glow, 0) color-mix(in srgb, var(--od-line-chart-color) 60%, transparent));
   stroke-width: var(--od-border-width-thick);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -81,6 +82,7 @@
 .line-chart_point,
 .line-chart_dot {
   fill: var(--od-line-chart-color);
+  filter: drop-shadow(0 0 var(--od-chart-glow, 0) color-mix(in srgb, var(--od-line-chart-color) 70%, transparent));
   stroke: var(--od-line-chart-ring, var(--od-color-surface));
   stroke-width: calc(var(--od-border-width-thick) * 2);
   paint-order: stroke;

@@ -1,8 +1,8 @@
 // NavItem — see docs/components/nav-item.md
 //
 // Custom properties:
-//   --od-nav-item-active-bg      default: var(--od-color-primary-soft)
-//   --od-nav-item-active-shadow  default: var(--od-shadow-s-center)
+//   --od-nav-item-active-bg      default: var(--od-gradient-soft)
+//   --od-nav-item-active-shadow  default: the lit edge and var(--od-shadow-s-center)
 
 @use '../tools' as od;
 
@@ -44,9 +44,21 @@ $padding-inline: ($min-height - $icon-size) * 0.5;
   }
 
   &.active {
-    background: var(--od-nav-item-active-bg, var(--od-color-primary-soft));
-    box-shadow: var(--od-nav-item-active-shadow, var(--od-shadow-s-center));
+    background: var(--od-nav-item-active-bg, var(--od-gradient-soft));
+    box-shadow: var(--od-nav-item-active-shadow, var(--od-shadow-edge), var(--od-shadow-s-center));
     color: var(--od-color-text);
+
+    // An accent rail on the start edge.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0.5rem;
+      inset-inline-start: 0;
+      inline-size: 0.1875rem;
+      border-radius: var(--od-radius-full);
+      background: var(--od-gradient-accent);
+      box-shadow: od.neon(var(--od-color-gradient-from), 70%);
+    }
   }
 }
 
@@ -118,7 +130,7 @@ $padding-inline: ($min-height - $icon-size) * 0.5;
     block-size: 0.5rem;
     padding: 0;
     overflow: hidden;
-    background: var(--od-color-primary);
+    background: var(--od-gradient-accent);
     font-size: 0;
     outline: 0.125rem solid var(--od-color-surface);
   }

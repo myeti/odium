@@ -3,7 +3,7 @@
 // wrapping visually hidden radios (or checkboxes with `multiple`).
 //
 // Custom properties:
-//   --od-toggle-input-selected-bg     default: var(--od-color-primary)
+//   --od-toggle-input-selected-bg     default: var(--od-gradient-accent)
 //   --od-toggle-input-selected-color  default: var(--od-color-surface)
 
 @use '../tools' as od;
@@ -62,7 +62,7 @@ $padding: 0.1875rem;
   }
 
   &:has(:checked) {
-    background: var(--od-toggle-input-selected-bg, var(--od-color-primary));
+    background: var(--od-toggle-input-selected-bg, var(--od-gradient-accent));
     color: var(--od-toggle-input-selected-color, var(--od-color-surface));
   }
 

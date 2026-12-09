@@ -2,7 +2,7 @@
 export const meta = {
   title: 'Families',
   description:
-    'One sans family, Inter when it is available, then the system font: Odium loads no font file. One mono family, for code and figures that must align.',
+    'Three faces with a job each: Geist for text, Space Grotesk for titles and key figures, Geist Mono for code and instrument labels. Odium loads no font file: the app loads them, or system fallbacks apply.',
 }
 </script>
 
@@ -10,7 +10,7 @@ export const meta = {
 import { DescriptionItem, DescriptionList } from 'odium/vue'
 import { useTokens } from '../../tokens'
 
-const values = useTokens(['font-base', 'font-mono'])
+const values = useTokens(['font-base', 'font-display', 'font-mono'])
 </script>
 
 <template>
@@ -26,13 +26,40 @@ const values = useTokens(['font-base', 'font-mono'])
     </DescriptionItem>
     <DescriptionItem>
       <template #label>
-        <code>font-mono</code>
+        <code>font-display</code>
       </template>
       <div class="stack small">
         <!-- A token sample. -->
-        <p class="text" :style="{ fontFamily: 'var(--od-font-mono)' }">
-          The quick brown fox jumps over the lazy dog — 0123456789
+        <p
+          class="text strong"
+          :style="{
+            fontFamily: 'var(--od-font-display)',
+            fontSize: 'var(--od-font-size-xl)',
+            letterSpacing: 'var(--od-letter-spacing-tight)',
+          }"
+        >
+          Revenue €184,210 — 0123456789
         </p>
+        <p class="text muted small">{{ values['font-display'] }}</p>
+      </div>
+    </DescriptionItem>
+    <DescriptionItem>
+      <template #label>
+        <code>font-mono</code>
+      </template>
+      <div class="stack small">
+        <!-- A token sample: an instrument label, then code. -->
+        <p
+          class="text muted xsmall"
+          :style="{
+            fontFamily: 'var(--od-font-mono)',
+            letterSpacing: 'var(--od-letter-spacing-label)',
+            textTransform: 'uppercase',
+          }"
+        >
+          Active customers
+        </p>
+        <p class="text" :style="{ fontFamily: 'var(--od-font-mono)' }">const total = orders.reduce(sum, 0)</p>
         <p class="text muted small">{{ values['font-mono'] }}</p>
       </div>
     </DescriptionItem>

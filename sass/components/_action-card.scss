@@ -29,7 +29,9 @@
   padding: var(--od-space-m);
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
-  background: var(--od-action-card-bg, var(--od-color-surface));
+
+  @include od.surface(var(--od-action-card-bg, var(--od-color-surface)));
+
   box-shadow: var(--od-action-card-shadow, var(--od-shadow-m));
   color: var(--od-color-text);
   font: inherit;
@@ -42,7 +44,10 @@
     translate var(--od-duration-base) var(--od-easing-standard);
 
   &:hover {
-    border-color: var(--od-color-border-strong);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--od-color-surface), var(--od-color-surface)) padding-box,
+      var(--od-gradient-accent) border-box;
     box-shadow: var(--od-shadow-l);
     translate: 0 -0.125rem;
   }

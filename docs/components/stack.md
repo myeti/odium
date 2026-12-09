@@ -11,14 +11,15 @@ default; `.row` lays the items in a wrapping, centered row.
 
 ## Modifiers
 
-| Class      | Description                                                      |
-| ---------- | ---------------------------------------------------------------- |
-| `.row`     | Horizontal, wrapping, centered (default gap `s`)                 |
-| `.end`     | Items pushed to the inline end                                   |
-| `.nowrap`  | A row that stays on one line                                     |
-| `.divided` | A rule between the items of a column, the gap above and below it |
-| `.small`   | Gap one step down: `s` (row: `xs`)                               |
-| `.large`   | Gap one step up: `l` (row: `m`)                                  |
+| Class      | Description                                                              |
+| ---------- | ------------------------------------------------------------------------ |
+| `.row`     | Horizontal, wrapping, centered (default gap `s`)                         |
+| `.end`     | Items pushed to the inline end                                           |
+| `.nowrap`  | A row that stays on one line                                             |
+| `.fill`    | Takes the remaining height of a column (a `screen` page, a filled Panel) |
+| `.divided` | A rule between the items of a column, the gap above and below it         |
+| `.small`   | Gap one step down: `s` (row: `xs`)                                       |
+| `.large`   | Gap one step up: `l` (row: `m`)                                          |
 
 ## Custom properties
 

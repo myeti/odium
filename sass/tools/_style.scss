@@ -1,0 +1,71 @@
+// Odium's visual vocabulary, for components and apps alike.
+
+// A small uppercase label, like an instrument's: group labels, table
+// headers, KPI labels.
+@mixin micro-label {
+  color: var(--od-color-text-muted);
+  font-family: var(--od-font-mono);
+  font-size: var(--od-font-size-xxs);
+  font-weight: var(--od-font-weight-medium);
+  letter-spacing: var(--od-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+// A title or a key figure: the display face, tightened.
+@mixin display {
+  font-family: var(--od-font-display);
+  letter-spacing: var(--od-letter-spacing-tight);
+}
+
+// Glass: a translucent surface over the blurred content behind it. Opaque
+// under reduced transparency.
+@mixin glass($level: base) {
+  $glass: var(--od-color-glass);
+  $opaque: var(--od-color-surface);
+
+  @if $level == raised {
+    $glass: var(--od-color-glass-raised);
+    $opaque: var(--od-color-surface-raised);
+  }
+
+  background: $glass;
+  backdrop-filter: blur(1rem) saturate(1.4);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: $opaque;
+    backdrop-filter: none;
+  }
+}
+
+// A border painted with the accent gradient (needs a solid `$fill` behind
+// the content).
+@mixin gradient-border($fill: var(--od-color-surface), $width: var(--od-border-width-thin)) {
+  border: $width solid transparent;
+  background:
+    linear-gradient($fill, $fill) padding-box,
+    var(--od-gradient-accent) border-box;
+}
+
+// A halo of `$color` (none in the light theme: `--od-neon-radius` is 0).
+@function neon($color, $share: 50%) {
+  @return 0 0 var(--od-neon-radius) color-mix(in srgb, #{$color} #{$share}, transparent);
+}
+
+// A card or panel surface: the theme's surface light over `$fill`.
+@mixin surface($fill: var(--od-color-surface)) {
+  background: var(--od-gradient-surface), $fill;
+}
+
+// A toned surface, lit from below by its tone, with a neon border and halo
+// (`--od-tone` set by `od.tones`).
+@mixin neon-surface($fill: var(--od-color-surface), $shadow: var(--od-shadow-m)) {
+  border-color: color-mix(in srgb, var(--od-tone) 55%, transparent);
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--od-tone) var(--od-tint-hover), transparent),
+      color-mix(in srgb, var(--od-tone) 3%, transparent) 75%
+    ),
+    $fill;
+  box-shadow: var(--od-shadow-edge), neon(var(--od-tone), 30%), $shadow;
+}
