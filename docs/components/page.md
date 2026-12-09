@@ -48,6 +48,7 @@ is shown from the `desktop` breakpoint up.
 | `default`            | —         | A scrolling page: dashboards, settings                                                                                         |
 | `paper`              | `.paper`  | Reading: a centered column (`--od-page-paper-width`, 46rem), the header and footer lined up on it; an aside sits in the margin |
 | `screen`             | `.screen` | Apps: the page is the viewport (100dvh) and never scrolls — editors, canvases, inboxes, consoles                               |
+| `auth`               | `.auth`   | Before the app: the content centered in the viewport, without a MainMenu — a [LoginBox](./login-box.md), an error page         |
 
 In a `screen` page, the body is a column its content **fills**, and what's
 too long **scrolls inside**:
@@ -82,11 +83,23 @@ too long **scrolls inside**:
 Below `tablet`, where panes side by side don't fit, a `screen` page is a
 scrolling page again: panes stack and grow with their content.
 
+An `auth` page centers its content in the viewport, under a faint glow of the
+accent; the footer (legal links, a version) stays at the bottom, and a taller
+content scrolls with the page. Render it instead of the app's shell — no
+MainMenu, no PageHeader:
+
+```vue
+<Page layout="auth">
+  <LoginBox :loading="loading" :error="error" @submit="signIn" />
+  <template #footer>© 2026 Acme · Privacy · Terms</template>
+</Page>
+```
+
 ## Elements
 
 | Class           | Description                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.page`         | Block; `.paper` or `.screen` for the layouts                                                                                                        |
+| `.page`         | Block; `.paper`, `.screen` or `.auth` for the layouts                                                                                               |
 | `.page_header`  | Header slot, sticky from `tablet` up (on phones it scrolls away), with the page padding below it (scrolled content disappears away from the header) |
 | `.page_content` | With an aside: the row holding the body and the aside                                                                                               |
 | `.page_body`    | Body slot — `<main>`                                                                                                                                |

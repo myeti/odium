@@ -7,8 +7,9 @@ export type PageProps = ComponentPropsWithRef<'div'> & {
   aside?: ReactNode
   footer?: ReactNode
   // `paper`: a centered reading column. `screen`: the page is the viewport,
-  // its content fills it and scrolls inside (from tablet up).
-  layout?: 'default' | 'paper' | 'screen'
+  // its content fills it and scrolls inside (from tablet up). `auth`: the
+  // content centered in the viewport (a LoginBox, before the app).
+  layout?: 'default' | 'paper' | 'screen' | 'auth'
 }
 
 export function Page({ header, aside, footer, layout = 'default', children, className, ...props }: PageProps) {

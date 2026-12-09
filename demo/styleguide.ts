@@ -7,6 +7,7 @@ import {
   AppWindow,
   BellRing,
   ChartColumn,
+  KeyRound,
   Compass,
   Palette,
   PanelsTopLeft,
@@ -70,7 +71,11 @@ export const categories: Category[] = [
     description: 'The application shell, page structure, grids, panels and cards.',
     components: [
       entry('main-menu', 'MainMenu', 'The side menu: brand, navigation and user, retractable, a drawer on phones.'),
-      entry('page', 'Page', 'The page: header, body, aside, footer — scrolling, as a reading column, or as a screen.'),
+      entry(
+        'page',
+        'Page',
+        'The page: header, body, aside, footer — scrolling, as a reading column, as a screen, or before the app.',
+      ),
       entry('page-header', 'PageHeader', "The page's title row, with its actions and the app's tools."),
       entry('heading', 'Heading', 'A title with a subtitle and slots, dividing a page or titling a group.'),
       entry('grid', 'Grid', 'A 12-column grid that collapses to one column in narrow containers.'),
@@ -186,6 +191,18 @@ export const categories: Category[] = [
       entry('confirm', 'Confirm', 'A yes / no question before an action.'),
       entry('alert-dialog', 'AlertDialog', 'A message that must be acknowledged.'),
       entry('popover', 'Popover', 'A panel anchored to its trigger: filters, notifications, a small form.'),
+    ],
+  },
+  {
+    name: 'authentication',
+    title: 'Authentication',
+    icon: KeyRound,
+    description: 'Signing in and signing up, before the app: every step and every answer.',
+    components: [
+      entry('login-box', 'LoginBox', 'Sign in with an email and a password.'),
+      entry('register-box', 'RegisterBox', 'Create an account with an email, then confirm it.'),
+      entry('magic-link-box', 'MagicLinkBox', 'Sign in with a link sent by email, or the code it carries.'),
+      entry('auth-box', 'AuthBox', 'The frame of the boxes, for your other steps.'),
     ],
   },
   {

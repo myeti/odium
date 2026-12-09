@@ -11,7 +11,7 @@ data-heavy apps — an SCSS core with matching Vue and React components.
 ## Why Odium
 
 - **80+ components, one look.** App shell, navigation, forms with validation,
-  tables, charts, dialogs, toasts, a ⌘K command palette — designed together,
+  tables, charts, dialogs, toasts, a ⌘K command palette, sign-in and sign-up — designed together,
   so they fit together.
 - **Vue or React, same result.** Both render the exact same markup (a test
   checks it), so the styles, the docs and your CSS work everywhere.

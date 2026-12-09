@@ -94,6 +94,14 @@ See [Forms](../forms.md) for the concepts (validation, common props, slots).
 - [ProgressBar](./progress-bar.md)
 - [ProgressCircle](./progress-circle.md)
 
+## Authentication
+
+- [LoginBox](./login-box.md) — email and password
+- [RegisterBox](./register-box.md) — sign-up by email, then the confirmation
+- [MagicLinkBox](./magic-link-box.md) — a sign-in link, with an optional one-time code
+- [AuthBox](./auth-box.md) — their frame, for your own steps
+- The `auth` layout of a [Page](./page.md#layouts)
+
 ## Data
 
 - [Table](./table.md)

@@ -2,7 +2,7 @@
 export const meta = {
   title: 'Layouts',
   description:
-    'Three layouts, set with the layout prop. Default: a scrolling page. Paper: a centered reading column. Screen: the page is the viewport and never scrolls, its content fills it and scrolls inside.',
+    'Four layouts, set with the layout prop. Default: a scrolling page. Paper: a centered reading column. Screen: the page is the viewport and never scrolls, its content fills it and scrolls inside. Auth: the content centered in the viewport, before the app.',
 }
 </script>
 
@@ -39,6 +39,16 @@ import { Button, DescriptionItem, DescriptionList } from '@odium-ui/vue'
         </p>
         <div class="stack row">
           <Button small soft to="/customers" :icon-right="ArrowRight">Customers</Button>
+        </div>
+      </div>
+    </DescriptionItem>
+    <DescriptionItem label="auth">
+      <div class="stack small">
+        <p class="text">
+          Before the app: a sign-in or a sign-up box, alone in the middle of the screen, without the menu.
+        </p>
+        <div class="stack row">
+          <Button small soft to="/sign-in" :icon-right="ArrowRight">Sign in</Button>
         </div>
       </div>
     </DescriptionItem>

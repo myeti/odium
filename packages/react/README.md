@@ -2,7 +2,7 @@
 
 The React components of [Odium](https://github.com/myeti/odium), a dark-first UI library for data-heavy
 apps: app shell, navigation, forms with validation, tables, charts, dialogs,
-toasts, a ⌘K command palette. For React 19+, typed, with no other runtime
+toasts, a ⌘K command palette, sign-in and sign-up. For React 19+, typed, with no other runtime
 dependency.
 
 ```bash

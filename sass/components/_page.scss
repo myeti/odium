@@ -6,7 +6,8 @@
 //
 // Layouts: default (the page scrolls), `.paper` (a centered reading column),
 // `.screen` (the page is the viewport, its content fills it and scrolls
-// inside: editors, inboxes, consoles — from `tablet` up).
+// inside: editors, inboxes, consoles — from `tablet` up), `.auth` (the
+// content centered in the viewport: a LoginBox before the app, an error page).
 //
 // Custom properties:
 //   --od-page-padding       default: var(--od-space-l)
@@ -234,6 +235,41 @@ $paper-width: var(--od-page-paper-width, 46rem);
     .page_aside {
       position: static;
       max-block-size: none;
+    }
+  }
+}
+
+// `.auth`: what comes before the app — a sign-in, a sign-up — centered in
+// the viewport, alone (no MainMenu). The footer (legal links…) stays at the
+// bottom; a taller content scrolls with the page.
+.page.auth {
+  .page_body {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--od-space-l);
+    padding-block: var(--od-space-xxl);
+
+    @include od.down(tablet) {
+      padding-block: var(--od-space-l);
+    }
+  }
+
+  .page_footer {
+    border-block-start: 0;
+  }
+
+  // A glow of the accent behind the content, under the backdrop's grid.
+  @if od.$backdrop {
+    .page_body {
+      background: radial-gradient(
+        closest-side,
+        oklch(from var(--od-color-gradient-from) l c h / 0.12),
+        oklch(from var(--od-color-gradient-to) l c h / 0.06) 55%,
+        transparent
+      );
     }
   }
 }

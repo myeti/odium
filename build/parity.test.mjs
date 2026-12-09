@@ -439,6 +439,88 @@ const cases = [
         ],
       }),
   ],
+  [
+    'AuthBox',
+    () =>
+      react(
+        R.AuthBox,
+        { title: 'T', subtitle: 'S', level: 2, error: 'E', brand: 'B', footer: 'F', icon: 'i.svg' },
+        'Body',
+      ),
+    () =>
+      vue(
+        V.AuthBox,
+        { title: 'T', subtitle: 'S', level: 2, error: 'E', icon: 'i.svg' },
+        { brand: () => 'B', footer: () => 'F', default: () => 'Body' },
+      ),
+  ],
+  [
+    'AuthBox (notice)',
+    () => react(R.AuthBox, { title: 'T', notice: 'N' }, 'Body'),
+    () => vue(V.AuthBox, { title: 'T', notice: 'N' }, () => 'Body'),
+  ],
+  [
+    'LoginBox',
+    () => react(R.LoginBox, { defaultEmail: 'a@b.c', footer: 'F', providers: 'P' }),
+    () => vue(V.LoginBox, { email: 'a@b.c' }, { footer: () => 'F', providers: () => 'P' }),
+  ],
+  [
+    'LoginBox (wrong credentials, options)',
+    () =>
+      react(R.LoginBox, {
+        error: 'Wrong',
+        errors: { email: 'Unknown' },
+        remember: true,
+        forgotTo: '/reset',
+        labels: { submit: 'Go' },
+      }),
+    () =>
+      vue(V.LoginBox, {
+        error: 'Wrong',
+        errors: { email: 'Unknown' },
+        remember: true,
+        forgotTo: '/reset',
+        labels: { submit: 'Go' },
+      }),
+  ],
+  ['LoginBox (loading)', () => react(R.LoginBox, { loading: true }), () => vue(V.LoginBox, { loading: true })],
+  [
+    'RegisterBox',
+    () => react(R.RegisterBox, { name: true, password: true, terms: 'I agree', errors: { email: 'Taken' } }),
+    () => vue(V.RegisterBox, { name: true, password: true, errors: { email: 'Taken' } }, { terms: () => 'I agree' }),
+  ],
+  [
+    'RegisterBox (sent)',
+    () => react(R.RegisterBox, { defaultSent: true, defaultEmail: 'a@b.c', notice: 'Sent again' }),
+    () => vue(V.RegisterBox, { sent: true, email: 'a@b.c', notice: 'Sent again' }),
+  ],
+  [
+    'MagicLinkBox (loading)',
+    () => react(R.MagicLinkBox, { loading: true, defaultEmail: 'a@b.c' }),
+    () => vue(V.MagicLinkBox, { loading: true, email: 'a@b.c' }),
+  ],
+  [
+    'MagicLinkBox (sent, code)',
+    () =>
+      react(R.MagicLinkBox, {
+        defaultSent: true,
+        defaultEmail: 'a@b.c',
+        otp: 4,
+        errors: { code: 'Expired' },
+        resendDelay: 0,
+      }),
+    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', otp: 4, errors: { code: 'Expired' }, resendDelay: 0 }),
+  ],
+  [
+    'MagicLinkBox (sent, link only, loading)',
+    () => react(R.MagicLinkBox, { defaultSent: true, defaultEmail: 'a@b.c', loading: true }),
+    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', loading: true }),
+  ],
+  [
+    'Page (auth)',
+    () => react(R.Page, { layout: 'auth', footer: 'F' }, 'Box'),
+    () => vue(V.Page, { layout: 'auth' }, { default: () => 'Box', footer: () => 'F' }),
+  ],
 ]
 
 for (const [name, renderReact, renderVue] of cases) {
