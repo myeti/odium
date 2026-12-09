@@ -21,7 +21,9 @@
   min-inline-size: 1.25rem;
   min-block-size: 1.25rem;
   padding-inline: var(--od-space-xs);
-  border: var(--od-border-width-thin) solid;
+  // Transparent unless `.outline`: the shorthand would reset the soft tone's
+  // border color to the text color.
+  border: var(--od-border-width-thin) solid transparent;
   border-radius: var(--od-radius-full);
   font-size: var(--od-font-size-xs);
   font-weight: var(--od-font-weight-medium);

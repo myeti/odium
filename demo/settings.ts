@@ -13,12 +13,32 @@ export type Settings = {
 const key = 'odium-demo-settings'
 const defaults: Settings = { theme: 'dark', dir: 'ltr', density: 'compact', attached: false, toastPlacement: 'top-end' }
 
-function load(): Settings {
+function stored(): Partial<Settings> {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(key) ?? '{}') }
+    return JSON.parse(localStorage.getItem(key) ?? '{}')
   } catch {
-    return { ...defaults }
+    return {}
   }
+}
+
+// Display settings from the URL win, so a link (or a screenshot tool) can
+// show a given look: ?theme=light&dir=rtl&density=comfortable&attached=true
+function fromUrl(): Partial<Settings> {
+  const params = new URLSearchParams(location.search)
+  const pick = <T extends string>(name: string, values: readonly T[]) => {
+    const value = params.get(name) as T | null
+    return value && values.includes(value) ? { [name]: value } : {}
+  }
+  return {
+    ...pick('theme', ['dark', 'light']),
+    ...pick('dir', ['ltr', 'rtl']),
+    ...pick('density', ['compact', 'comfortable']),
+    ...(params.has('attached') && { attached: params.get('attached') !== 'false' }),
+  }
+}
+
+function load(): Settings {
+  return { ...defaults, ...stored(), ...fromUrl() }
 }
 
 export const settings = reactive<Settings>(load())

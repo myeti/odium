@@ -7,6 +7,18 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+### Fixed
+
+- Badge: the default and `plain` appearances drew a border in the text
+  color; only `outline` has one.
+
+### Added
+
+- README screenshots (dashboard in both themes, a table, a styleguide page,
+  the phone layout and drawer).
+- Demo: display settings from the URL (`?theme=`, `?dir=`, `?density=`,
+  `?attached=`).
+
 ## [0.1.0] — 2026-12-09
 
 First version: an SCSS core with Vue 3 and React 19 implementations rendering

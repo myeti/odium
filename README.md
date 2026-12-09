@@ -2,6 +2,11 @@
 
 UI dashboard library — an SCSS core with Vue and React implementations.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/overview-dark.png" />
+  <img src=".github/screenshots/overview-light.png" alt="The demo dashboard's overview: a side menu, key figures with sparklines, system metrics and charts." />
+</picture>
+
 - **80+ components**: layout shell (with a mobile drawer), forms with
   validation, combobox, tables, charts, dialogs, popovers, a ⌘K command
   palette, toasts, navigation…
@@ -18,6 +23,25 @@ UI dashboard library — an SCSS core with Vue and React implementations.
   sizes (`small`, also set by a container).
 - **Platform-first**: native `<dialog>`, popover API, `@starting-style`,
   registered custom properties, cascade layers — no polyfills, latest browsers.
+
+## Screenshots
+
+| Customers, in the light theme                                                                                                          | A styleguide page, in the dark theme                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ![A table of customers with avatars, status badges, a search and filters toolbar and a pagination.](.github/screenshots/customers.png) | ![The Combobox page of the styleguide: one panel per example, each with its explanation and its code.](.github/screenshots/styleguide.png) |
+
+On phones, the menu becomes a drawer opened from the page header:
+
+<p>
+  <img src=".github/screenshots/mobile.png" width="260" alt="The overview on a phone: the menu button, the title and the tools on one row, the page's actions below." />
+  &nbsp;
+  <img src=".github/screenshots/mobile-menu.png" width="260" alt="The menu open as a drawer over the dimmed page." />
+</p>
+
+The demo (`npm run dev`) takes display settings from the URL:
+`?theme=light`, `?dir=rtl`, `?density=comfortable`, `?attached=true`.
+
+## Usage
 
 ```scss
 @use 'odium/sass';
