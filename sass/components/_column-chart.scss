@@ -1,14 +1,16 @@
 // ColumnChart — see docs/components/column-chart.md
 //
 // Vertical columns, grouped or `.stacked`, with a nice-ticked value axis.
-// Columns are rounded at their value end, filled with a soft vertical
-// gradient of their series color, and grow from the baseline on mount, label
-// after label (instant under reduced motion: the durations are 0).
+// Columns are capsules — both ends fully round; a stack is one capsule, its
+// segments touching — filled with a soft vertical gradient of their series
+// color, and grow from the baseline on mount, label after label (instant
+// under reduced motion: the durations are 0). No line along the plot's
+// bottom edge.
 //
 // Custom properties:
 //   --od-column-chart-height  default: 16rem — plot + category axis
-//   --od-column-chart-color   set inline per series (from `color`, `tone` or
-//                             --od-color-chart-1…6)
+//   --od-column-chart-color   set inline per column and legend item (from
+//                             `color`, `tone` or --od-color-chart-1…6)
 
 @use '../tools' as od;
 @use 'chart';

@@ -79,6 +79,7 @@ const showLegend = computed(() => props.legend ?? props.series.length > 1)
 const axisFormat = (v: number) => (props.format ?? formatCompact)(v)
 const valueFormat = (v: number | null) => (v == null ? '—' : (props.format ?? formatFull)(v))
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
+const atBottom = (y: number) => !!size.value && Math.abs(y - size.value.height) < 0.5
 
 const mark = computed(
   () =>
@@ -204,8 +205,9 @@ const onKeydown = (event: KeyboardEvent) => {
             :rx="size.rem * 0.375"
           />
           <template v-for="tick in model.ticks" :key="tick.value">
+            <!-- No line along the plot's bottom edge: the columns stand on it. -->
             <line
-              v-if="grid || tick.y === model.baseline"
+              v-if="(grid || tick.y === model.baseline) && !atBottom(tick.y)"
               class="column-chart_gridline"
               :class="{ zero: tick.y === model.baseline }"
               x1="0"
@@ -227,6 +229,7 @@ const onKeydown = (event: KeyboardEvent) => {
                 :class="{ dimmed: dimmed(column.label, column.series) }"
                 :d="column.d"
                 :fill="`url(#${uid}-${column.series})`"
+                :style="{ '--od-column-chart-color': colors[column.series] }"
               />
             </template>
           </g>

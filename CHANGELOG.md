@@ -7,6 +7,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+### Changed
+
+- **ColumnChart**: columns are capsules, both ends fully round; a stack is one
+  capsule, its segments touching (no more gaps). No line along the plot's
+  bottom edge. The dark theme's glow now takes each column's series color.
+
 ## [0.5.0] — 2026-12-10
 
 Calmer backgrounds.

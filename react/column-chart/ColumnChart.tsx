@@ -207,9 +207,11 @@ export function ColumnChart({
                 height={size.height}
                 rx={size.rem * 0.375}
               />
+              {/* No line along the plot's bottom edge: the columns stand on it. */}
               {model.ticks.map(
                 (tick) =>
-                  (grid || tick.y === model.baseline) && (
+                  (grid || tick.y === model.baseline) &&
+                  Math.abs(tick.y - size.height) >= 0.5 && (
                     <line
                       key={tick.value}
                       className={cx('column-chart_gridline', tick.y === model.baseline && 'zero')}
@@ -235,6 +237,7 @@ export function ColumnChart({
                           className={cx('column-chart_column', dimmed(column.label, column.series) && 'dimmed')}
                           d={column.d}
                           fill={`url(#${uid}-${column.series})`}
+                          style={{ '--od-column-chart-color': colors[column.series] } as CSSProperties}
                         />
                       ) : null,
                     )}

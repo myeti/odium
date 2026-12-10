@@ -153,19 +153,35 @@ export function stepIndex(
 
 // --- Columns ----------------------------------------------------------------
 
-// A column from baseline `y0` to its value end `y1`, rounded at the value end.
-export function columnPath(x: number, y0: number, y1: number, width: number, radius: number): string {
-  const h = Math.abs(y0 - y1)
-  if (h < 0.01 || width <= 0) return ''
-  const r = Math.max(0, Math.min(radius, width / 2, h))
-  const dir = y1 < y0 ? 1 : -1
-  const sweep = dir > 0 ? 1 : 0
-  // Same commands whatever the radius (0: square), so a column can morph
-  // between rounded and square (CSS `d` transition).
+// A column: the part between `a` and `b` of a capsule — a rounded rectangle
+// from `top` to `bottom`, its ends fully round (radius: half its width, or
+// half its height when shorter). A lone column is the whole capsule; a
+// stack's segments are its slices, so the stack reads as one capsule. Every
+// path has the same commands (zero-length where unused), so a column can
+// morph when the data changes (CSS `d` transition).
+export function columnPath(x: number, width: number, top: number, bottom: number, a: number, b: number): string {
+  const y0 = Math.max(Math.min(a, b), top)
+  const y1 = Math.min(Math.max(a, b), bottom)
+  if (y1 - y0 < 0.01 || width <= 0) return ''
+  const r = Math.max(0, Math.min(width / 2, (bottom - top) / 2))
+  const capTop = top + r
+  const capBottom = bottom - r
+  // Inset from the sides at height `y`: inside a cap, the circle's.
+  const inset = (y: number) => {
+    const d = y < capTop ? capTop - y : y > capBottom ? y - capBottom : 0
+    return r - Math.sqrt(Math.max(0, r * r - d * d))
+  }
+  const left = (y: number) => x + inset(y)
+  const right = (y: number) => x + width - inset(y)
+  // Where the straight sides start and end, within the slice.
+  const p1 = Math.min(Math.max(capTop, y0), y1)
+  const p2 = Math.min(Math.max(capBottom, p1), y1)
+  const arc = (px: number, py: number) => `A${r} ${r} 0 0 1 ${px} ${py}`
   return (
-    `M${x} ${y0}V${y1 + dir * r}` +
-    `A${r} ${r} 0 0 ${sweep} ${x + r} ${y1}H${x + width - r}` +
-    `A${r} ${r} 0 0 ${sweep} ${x + width} ${y1 + dir * r}V${y0}Z`
+    `M${left(y0)} ${y0}H${right(y0)}` +
+    `${arc(right(p1), p1)}V${p2}${arc(right(y1), y1)}` +
+    `H${left(y1)}` +
+    `${arc(left(p2), p2)}V${p1}${arc(left(y0), y0)}Z`
   )
 }
 
@@ -222,7 +238,6 @@ export function columnModel(input: {
   const y = linear([scale.min, scale.max], [height, 0])
   const baseline = y(Math.min(Math.max(0, scale.min), scale.max))
   const band = width / n
-  const radius = 0.375 * rem
   const gap = 0.15 * rem
   const maxWidth = 1.75 * rem
   const groups = stacked ? 1 : Math.max(series.length, 1)
@@ -233,33 +248,32 @@ export function columnModel(input: {
   labels.forEach((_, i) => {
     const start = i * band + (band - groupWidth) / 2
     if (stacked) {
-      // The last non-zero segment on each side is the rounded one.
-      let lastPos = -1
-      let lastNeg = -1
-      series.forEach((s, j) => {
+      // Positive and negative values pile up on each side of the baseline;
+      // each pile is one capsule, its segments touching.
+      let posTotal = 0
+      let negTotal = 0
+      series.forEach((s) => {
         const v = s.values[i] ?? 0
-        if (v > 0) lastPos = j
-        if (v < 0) lastNeg = j
+        if (v > 0) posTotal += v
+        else negTotal += v
       })
       let pos = 0
       let neg = 0
       series.forEach((s, j) => {
         const v = s.values[i] ?? null
-        const from = v != null && v < 0 ? neg : pos
+        const negative = v != null && v < 0
+        const from = negative ? neg : pos
         const to = from + (v ?? 0)
-        if (v != null && v < 0) neg = to
+        if (negative) neg = to
         else pos = to
-        // A surface gap separates a segment from the one under it.
-        const inner = from === 0 ? 0 : v != null && v < 0 ? -gap : gap
-        let y0 = y(from) - inner
+        const y0 = y(from)
         const y1 = y(to)
-        if ((v ?? 0) >= 0 ? y0 < y1 : y0 > y1) y0 = y1
-        const rounded = j === lastPos || j === lastNeg
+        const end = y(negative ? negTotal : posTotal)
         columns.push({
           label: i,
           series: j,
           value: v,
-          d: columnPath(start, y0, y1, colWidth, rounded ? radius : 0),
+          d: columnPath(start, colWidth, Math.min(baseline, end), Math.max(baseline, end), y0, y1),
           x: start,
           width: colWidth,
           top: Math.min(y0, y1),
@@ -275,7 +289,7 @@ export function columnModel(input: {
           label: i,
           series: j,
           value: v,
-          d: columnPath(x, baseline, y1, colWidth, radius),
+          d: columnPath(x, colWidth, Math.min(baseline, y1), Math.max(baseline, y1), baseline, y1),
           x,
           width: colWidth,
           top: Math.min(baseline, y1),

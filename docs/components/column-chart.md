@@ -1,9 +1,10 @@
 # ColumnChart
 
 Vertical columns over categories: one series, several **grouped** side by side,
-or **stacked**. Columns are rounded at their value end, filled with a soft
-gradient of their series color, and grow from the baseline on mount. Negative
-values hang from the 0 baseline. See [Charts](./charts.md) for the shared data
+or **stacked**. Columns are capsules — both ends fully round — filled with a
+soft gradient of their series color, and grow from the baseline on mount; a
+stack is one capsule, its segments touching. Negative values hang from the 0
+baseline. No line runs along the plot's bottom edge. See [Charts](./charts.md) for the shared data
 model, colors and accessibility.
 
 ## Usage
@@ -36,7 +37,6 @@ model, colors and accessibility.
         <defs><linearGradient id="…">…</linearGradient></defs>
         <rect class="column-chart_band" … />
         <line class="column-chart_gridline" … />
-        <line class="column-chart_gridline zero" … />
         <g class="column-chart_group" style="--od-column-chart-index: 0; transform-origin: 0 224px">
           <path class="column-chart_column" d="…" fill="url(#…)" />
           …
@@ -68,48 +68,48 @@ the plot's measured size; the plain HTML is for reference.
 
 ## Elements
 
-| Class                       | Description                                                      |
-| --------------------------- | ---------------------------------------------------------------- |
-| `.column-chart`             | Block                                                            |
-| `.column-chart_chart`       | Grid: value axis, plot, category axis; `height` high             |
-| `.column-chart_ticks`       | Value axis, on the inline-start (as wide as its widest label)    |
-| `.column-chart_tick`        | A value label, level with its gridline                           |
-| `.column-chart_plot`        | The focusable plot (`role="img"`)                                |
-| `.column-chart_svg`         | Marks; mirrored in RTL                                           |
-| `.column-chart_band`        | Highlight behind the hovered / focused label (`.active`)         |
-| `.column-chart_gridline`    | Horizontal hairline; `.zero` for the baseline                    |
-| `.column-chart_group`       | A label's columns (grow-in, staggered)                           |
-| `.column-chart_column`      | A column or stack segment (`.dimmed` when another one is active) |
-| `.column-chart_anchor`      | Invisible box the Tooltip is attached to                         |
-| `.column-chart_labels`      | Category axis                                                    |
-| `.column-chart_label`       | A category label, centered on its column(s)                      |
-| `.column-chart_legend`      | Series legend (`<ul>`), wraps                                    |
-| `.column-chart_legend-item` | A series (`.dimmed` when another one is highlighted)             |
-| `.column-chart_swatch`      | Series color                                                     |
-| `.column-chart_table`       | Visually hidden data table                                       |
-| `.column-chart_description` | Visually hidden description                                      |
-| `.column-chart_status`      | Visually hidden live region (keyboard navigation)                |
+| Class                       | Description                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `.column-chart`             | Block                                                                                        |
+| `.column-chart_chart`       | Grid: value axis, plot, category axis; `height` high                                         |
+| `.column-chart_ticks`       | Value axis, on the inline-start (as wide as its widest label)                                |
+| `.column-chart_tick`        | A value label, level with its gridline                                                       |
+| `.column-chart_plot`        | The focusable plot (`role="img"`)                                                            |
+| `.column-chart_svg`         | Marks; mirrored in RTL                                                                       |
+| `.column-chart_band`        | Highlight behind the hovered / focused label (`.active`)                                     |
+| `.column-chart_gridline`    | Horizontal hairline (none at the plot's bottom edge); `.zero` for a baseline inside the plot |
+| `.column-chart_group`       | A label's columns (grow-in, staggered)                                                       |
+| `.column-chart_column`      | A column or stack segment (`.dimmed` when another one is active)                             |
+| `.column-chart_anchor`      | Invisible box the Tooltip is attached to                                                     |
+| `.column-chart_labels`      | Category axis                                                                                |
+| `.column-chart_label`       | A category label, centered on its column(s)                                                  |
+| `.column-chart_legend`      | Series legend (`<ul>`), wraps                                                                |
+| `.column-chart_legend-item` | A series (`.dimmed` when another one is highlighted)                                         |
+| `.column-chart_swatch`      | Series color                                                                                 |
+| `.column-chart_table`       | Visually hidden data table                                                                   |
+| `.column-chart_description` | Visually hidden description                                                                  |
+| `.column-chart_status`      | Visually hidden live region (keyboard navigation)                                            |
 
 ## Modifiers
 
-| Class      | Description                                                                               |
-| ---------- | ----------------------------------------------------------------------------------------- |
-| `.stacked` | Series stacked per label, rounded only at the end of each stack, separated by a small gap |
+| Class      | Description                                                            |
+| ---------- | ---------------------------------------------------------------------- |
+| `.stacked` | Series stacked per label: one capsule per stack, its segments touching |
 
 ## Props
 
-| Prop          | Type                        | Default                              | Description                                           |
-| ------------- | --------------------------- | ------------------------------------ | ----------------------------------------------------- |
-| `labels`      | `string[]`                  | required                             | Categories, in order                                  |
-| `series`      | `ColumnChartSeries[]`       | required                             | `{ name, values: (number \| null)[], color?, tone? }` |
-| `stacked`     | `boolean`                   | `false`                              | Stack the series instead of grouping them             |
-| `format`      | `(value: number) => string` | compact on the axis, exact elsewhere | Value formatting                                      |
-| `height`      | `string` (CSS length)       | `16rem`                              | Plot + category axis                                  |
-| `legend`      | `boolean`                   | more than one series                 |                                                       |
-| `grid`        | `boolean`                   | `true`                               | Gridlines (the baseline always shows)                 |
-| `min`, `max`  | `number`                    | nice, including 0                    | Value axis bounds                                     |
-| `title`       | `string`                    | `'Column chart'`                     | Accessible name, table caption                        |
-| `description` | `string`                    | —                                    | Summary, referenced by `aria-describedby`             |
+| Prop          | Type                        | Default                              | Description                                                              |
+| ------------- | --------------------------- | ------------------------------------ | ------------------------------------------------------------------------ |
+| `labels`      | `string[]`                  | required                             | Categories, in order                                                     |
+| `series`      | `ColumnChartSeries[]`       | required                             | `{ name, values: (number \| null)[], color?, tone? }`                    |
+| `stacked`     | `boolean`                   | `false`                              | Stack the series instead of grouping them                                |
+| `format`      | `(value: number) => string` | compact on the axis, exact elsewhere | Value formatting                                                         |
+| `height`      | `string` (CSS length)       | `16rem`                              | Plot + category axis                                                     |
+| `legend`      | `boolean`                   | more than one series                 |                                                                          |
+| `grid`        | `boolean`                   | `true`                               | Gridlines (a 0 line inside the plot, with negative values, always shows) |
+| `min`, `max`  | `number`                    | nice, including 0                    | Value axis bounds                                                        |
+| `title`       | `string`                    | `'Column chart'`                     | Accessible name, table caption                                           |
+| `description` | `string`                    | —                                    | Summary, referenced by `aria-describedby`                                |
 
 React: other props (`className`, `id`, `data-*`…) go to the root `<div>`.
 Types: `ColumnChartSeries` (Vue and React), `ColumnChartProps` (React).
