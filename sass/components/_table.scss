@@ -5,7 +5,8 @@
 // Digits are tabular everywhere, so numbers line up in every column.
 //
 // Custom properties:
-//   --od-table-header-bg    default: var(--od-color-surface) (covers rows under a sticky header)
+//   --od-table-header-bg    default: transparent (the panel shows through); a sticky header
+//                           covers the rows scrolled under it with var(--od-color-surface)
 //   --od-table-max-height   default: 30rem (`.sticky` only: height of the scroll area)
 //   --od-table-cell-padding default: var(--od-space-s) var(--od-space-m); var(--od-space-xs) var(--od-space-s) with `.compact`
 
@@ -103,17 +104,27 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 }
 
 .table_header {
-  background: var(--od-table-header-bg, var(--od-color-surface));
+  // Transparent: the header sits on the panel's own surface (its gradient).
+  background: var(--od-table-header-bg, transparent);
 
   @include od.micro-label;
 
   border-block-end-color: var(--od-color-border-strong);
   white-space: nowrap;
 
+  // Sticky: rows scroll under it, so it needs a background — only once the
+  // table is scrolled, where scroll-driven animations exist; always, elsewhere.
   .table:is(.sticky, .fill) & {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
+    background: var(--od-table-header-bg, var(--od-color-surface));
+
+    @supports (animation-timeline: scroll()) {
+      animation: table-header-cover linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 0 var(--od-space-m);
+    }
   }
 
   &[aria-sort] {
@@ -239,6 +250,13 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 // Polite live region announcing the loading state.
 .table_status {
   @include od.visually-hidden;
+}
+
+// The sticky header's background, faded in over the first scrolled pixels.
+@keyframes table-header-cover {
+  from {
+    background-color: transparent;
+  }
 }
 
 @keyframes table-spin {

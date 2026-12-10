@@ -178,8 +178,8 @@ other attribute.
 
 ## Custom properties
 
-| Variable                  | Default                                                                                       |
-| ------------------------- | --------------------------------------------------------------------------------------------- |
-| `--od-table-header-bg`    | `var(--od-color-surface)` — covers the rows under a sticky header                             |
-| `--od-table-max-height`   | `30rem` (`.sticky` only)                                                                      |
-| `--od-table-cell-padding` | `var(--od-space-s) var(--od-space-m)`; `var(--od-space-xs) var(--od-space-s)` with `.compact` |
+| Variable                  | Default                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| `--od-table-header-bg`    | `transparent`; a sticky header covers the rows scrolled under it with `var(--od-color-surface)` |
+| `--od-table-max-height`   | `30rem` (`.sticky` only)                                                                        |
+| `--od-table-cell-padding` | `var(--od-space-s) var(--od-space-m)`; `var(--od-space-xs) var(--od-space-s)` with `.compact`   |

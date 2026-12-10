@@ -28,7 +28,7 @@ $gradient: (
   to: #8b5cf6,
 ) !default;
 
-// The aurora and the grid behind the app (body). False: a plain background.
+// The auroras behind the app (body). False: a plain background.
 $backdrop: true !default;
 
 // Densities selectable at runtime with [data-density='<name>'] on <html>, as

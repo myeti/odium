@@ -75,32 +75,49 @@ $padding: var(--od-page-padding, var(--od-space-l));
   z-index: 10;
   // Room under the header, so scrolled content disappears away from its edge.
   padding-block-end: var(--od-page-padding, var(--od-space-l));
-  // Glass of the page's own color: invisible at rest, scrolled content passes
-  // blurred under it. Opaque under reduced transparency.
-  background-color: color-mix(in srgb, var(--od-color-bg) 80%, transparent);
-  backdrop-filter: blur(1rem) saturate(1.4);
 
-  // The body's backdrop, fixed to the viewport as it is: no seam where the
-  // header ends.
-  @if od.$backdrop {
-    background-image: var(--od-gradient-backdrop), var(--od-gradient-grid);
-    background-attachment: fixed;
-    background-size:
-      auto,
-      auto,
-      3rem 3rem,
-      3rem 3rem;
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
+  // Transparent at rest: the page itself shows. Once the page scrolls, a
+  // cover fades in — the page's own background, opaque (nothing shows
+  // through), and a shadow along its bottom edge the content disappears
+  // into. Without scroll-driven animations, the cover is always there.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-color: var(--od-color-bg);
-    backdrop-filter: none;
+    pointer-events: none;
+
+    // The body's backdrop, fixed to the viewport as it is: no seam where the
+    // header ends.
+    @if od.$backdrop {
+      background-image: var(--od-gradient-backdrop);
+      background-attachment: fixed;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      box-shadow: var(--od-shadow-bar);
+      opacity: 0;
+      animation: page-header-cover linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--od-space-m);
+    }
   }
 
   // Phones: the header (title and wrapped actions) scrolls away, leaving the
   // screen to the content.
   @include od.down(tablet) {
     position: static;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@keyframes page-header-cover {
+  to {
+    opacity: 1;
   }
 }
 
@@ -261,7 +278,7 @@ $paper-width: var(--od-page-paper-width, 46rem);
     border-block-start: 0;
   }
 
-  // A glow of the accent behind the content, under the backdrop's grid.
+  // A glow of the accent behind the content.
   @if od.$backdrop {
     .page_body {
       background: radial-gradient(

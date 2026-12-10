@@ -67,11 +67,6 @@ $theme: (
       radial-gradient(120% 90% at 0% 0%, oklch(from var(--od-color-gradient-from) l c h / 0.035), transparent 60%),
       linear-gradient(to bottom, rgb(255 255 255 / 0.012), transparent 45%),
     ),
-    // An engineering grid, very faint.
-    grid: (
-      linear-gradient(to right, rgb(255 255 255 / 0.025) 0.0625rem, transparent 0.0625rem),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0.0625rem, transparent 0.0625rem),
-    ),
   ),
   neon: (
     // The halo of lit elements (toned surfaces, fills, markers, key figures).
@@ -101,6 +96,11 @@ $theme: (
     ),
     l: (
       0 0.75rem 2rem rgb(0 0 0 / 0.6),
+    ),
+    // Under a bar the content scrolls beneath (the sticky page header): only
+    // below it, the content fading into it.
+    bar: (
+      0 1rem 1.5rem -0.75rem rgb(0 0 0 / 0.7),
     ),
     // A lit top edge, drawn inside surfaces: they read as machined panels.
     edge: (

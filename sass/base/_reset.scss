@@ -43,20 +43,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-// Behind the app: the gradient's auroras and a faint grid, fading downward,
-// fixed while the page scrolls. Purely decorative.
+// Behind the app: the gradient's auroras, fading downward, fixed while the
+// page scrolls. Purely decorative.
 @if config.$backdrop {
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--od-gradient-backdrop), var(--od-gradient-grid);
-    background-size:
-      auto,
-      auto,
-      3rem 3rem,
-      3rem 3rem;
+    background: var(--od-gradient-backdrop);
     mask-image: linear-gradient(to bottom, #000, transparent 75%);
     pointer-events: none;
 

@@ -88,13 +88,14 @@ in OKLCH, so the colors between stay vivid. The resulting tokens:
 
 ## Backdrop and glass
 
-Behind the app, two faint auroras of the gradient's colors and an
-engineering grid fade down the page (`body::before`, fixed). Turn them off
-with `$backdrop: false`.
+Behind the app, two faint auroras of the gradient's colors fade down the
+page (`body::before`, fixed). Turn them off with `$backdrop: false`.
 
 Floating layers are glass — translucent surfaces over a blur: the main menu,
-the page header, dropdowns, popovers, suggestions, tooltips, the command
-palette. Under `prefers-reduced-transparency`, they become opaque. In your
+dropdowns, popovers, suggestions, tooltips, the command palette. The page
+header isn't: transparent at rest, it's covered by the page's own background
+and a shadow (`--od-shadow-bar`) once the page scrolls, so nothing shows
+through it. Under `prefers-reduced-transparency`, they become opaque. In your
 own SCSS: `@include od.glass;` or `@include od.glass(raised);`.
 
 ## Customizing colors

@@ -25,7 +25,7 @@ data-heavy apps — an SCSS core with matching Vue and React components.
 - **Ready for every reader.** Right-to-left layouts with no extra code, from
   phones (the menu becomes a drawer) to wide screens.
 - **Mission-control looks.** Space Grotesk titles, Geist text, Geist Mono
-  instrument labels, glass layers, a faint aurora and grid behind the app —
+  instrument labels, glass layers, a faint aurora behind the app —
   polished, never flashy, with plain fallbacks for reduced transparency and
   forced colors.
 - **Built on the platform.** Native `<dialog>`, popover, form validation, CSS

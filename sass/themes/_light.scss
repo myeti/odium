@@ -65,11 +65,6 @@ $theme: (
       radial-gradient(120% 90% at 0% 0%, oklch(from var(--od-color-gradient-from) l c h / 0.03), transparent 60%),
       linear-gradient(to top, rgb(16 24 40 / 0.02), transparent 50%),
     ),
-    // An engineering grid, very faint.
-    grid: (
-      linear-gradient(to right, rgb(16 24 40 / 0.035) 0.0625rem, transparent 0.0625rem),
-      linear-gradient(to bottom, rgb(16 24 40 / 0.035) 0.0625rem, transparent 0.0625rem),
-    ),
   ),
   neon: (
     // No halos on light surfaces: neon only glows in the dark.
@@ -100,6 +95,11 @@ $theme: (
     ),
     l: (
       0 0.75rem 2rem rgb(16 24 40 / 0.12),
+    ),
+    // Under a bar the content scrolls beneath (the sticky page header): only
+    // below it, the content fading into it.
+    bar: (
+      0 1rem 1.5rem -0.75rem rgb(16 24 40 / 0.16),
     ),
     // A lit top edge, drawn inside surfaces.
     edge: (

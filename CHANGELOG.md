@@ -7,6 +7,21 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+### Changed
+
+- **Page**: the sticky header is no longer glass. Transparent at rest, it gets
+  an opaque cover — the page's own background — and a shadow below once the
+  page scrolls: the content disappears into it, nothing shows through. A new
+  `--od-shadow-bar` token draws that shadow.
+- **Table**: the header has no background of its own — it sits on the
+  panel's. A sticky header covers the rows scrolled under it only once the
+  table is scrolled (where scroll-driven animations exist).
+
+### Removed
+
+- The grid behind the app (and its `--od-gradient-grid` token): only the
+  auroras remain.
+
 ## [0.4.0] — 2026-12-10
 
 Signing in, before the app.

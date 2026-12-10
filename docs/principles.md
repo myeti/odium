@@ -40,10 +40,9 @@ components.
 **Mission control**: professional first, with a touch of sci-fi. Deep
 blue-black space by default (cool whites in the light theme), content on
 machined surfaces — a lit top edge, soft shadows — and glass where layers
-float: the menu, the page header, popups. **One luminous gradient** marks what
+float: the menu, popups. **One luminous gradient** marks what
 matters (the main action, the current item, progress), status colors only for
-status. Behind the app, two faint auroras of the gradient and an engineering
-grid. Corners are small; spacing is tight but regular.
+status. Behind the app, two faint auroras of the gradient. Corners are small; spacing is tight but regular.
 
 Restraint keeps it professional: the gradient never fills large areas, glass
 never hides text, and every effect has a plain fallback (reduced
