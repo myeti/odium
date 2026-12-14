@@ -18,6 +18,13 @@
   gap: var(--od-space-s) var(--od-space-m);
   padding-block: var(--od-heading-space-before, var(--od-space-xxl)) var(--od-heading-space-after, var(--od-space-xl));
 
+  // `.flush`: no room of its own around it — in a Stack, or anything that
+  // already spaces its children.
+  &.flush {
+    --od-heading-space-before: 0;
+    --od-heading-space-after: 0;
+  }
+
   // Levels 4 to 6 title a group inside a block (a panel's sections): no room
   // of their own around them, the layout spaces them.
   &:has(> .heading_left .heading_title:is(h4, h5, h6)) {

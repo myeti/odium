@@ -44,7 +44,9 @@ const total = computed(() =>
     selectable
   />
   <div class="stack row">
+    <!-- demo -->
     <p class="text muted small">{{ selected.length }} selected · {{ total }}</p>
+    <!-- /demo -->
     <Button small main plain :disabled="!selected.length">Pay</Button>
   </div>
 </template>

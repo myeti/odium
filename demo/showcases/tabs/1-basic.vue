@@ -19,5 +19,7 @@ const active = ref('overview')
     <Tab name="activity" title="Activity"><p>What happened this week.</p></Tab>
     <Tab name="members" title="Members"><p>Who works on it.</p></Tab>
   </Tabs>
+  <!-- demo -->
   <p class="text muted small">Active: {{ active }}</p>
+  <!-- /demo -->
 </template>

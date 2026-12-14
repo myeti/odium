@@ -1,7 +1,7 @@
 <script lang="ts">
 export const meta = {
   title: 'Goals',
-  description: 'What Odium is for: dense dashboards used all day, built without CSS of their own.',
+  description: 'What Odium UI is for: dense dashboards used all day, built without CSS of their own.',
 }
 </script>
 
@@ -16,7 +16,7 @@ const goals = [
   {
     label: 'Self-sufficient',
     value:
-      'An app built with Odium needs no CSS of its own for layout, spacing or typography. This demo is the proof: it has no stylesheet besides the library.',
+      'An app built with Odium UI needs no CSS of its own for layout, spacing or typography. This demo is the proof: it has no stylesheet besides the library.',
   },
   {
     label: 'One look, three ways to use it',

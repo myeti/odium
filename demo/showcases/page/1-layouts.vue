@@ -24,7 +24,8 @@ import { Button, DescriptionItem, DescriptionList } from '@odium-ui/vue'
     <DescriptionItem label="paper">
       <div class="stack small">
         <p class="text">
-          Reading: a centered column (46rem), the header and the footer lined up on it, an aside in the margin.
+          Reading: a centered column (52rem), the footer lined up on it, an aside in the margin; the header stays full
+          width.
         </p>
         <div class="stack row">
           <Button small soft to="/styleguide/foundations/principles" :icon-right="ArrowRight">Principles</Button>

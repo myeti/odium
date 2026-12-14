@@ -18,5 +18,7 @@ const keywords = ref(['dashboard', 'charts'])
   <Field label="Keywords" :hint="`${keywords.length} tags`">
     <TagsInput v-model="keywords" name="keywords" :icon="Hash" placeholder="Add a keyword…" />
   </Field>
+  <!-- demo -->
   <p class="text muted small">For values picked from a fixed list, use a Combobox with <code>multiple</code>.</p>
+  <!-- /demo -->
 </template>

@@ -40,8 +40,10 @@ import { Grid, GridItem, Nav, NavGroup, NavItem } from '@odium-ui/vue'
       </Nav>
     </GridItem>
   </Grid>
+  <!-- demo -->
   <p class="text muted small">
     With <code>to</code>, an item is a link (a <code>RouterLink</code> with vue-router, which sets <code>active</code>);
     without it, a button. Give each <code>Nav</code> of a page its own <code>label</code>.
   </p>
+  <!-- /demo -->
 </template>

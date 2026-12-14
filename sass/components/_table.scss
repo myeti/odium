@@ -113,7 +113,8 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
   white-space: nowrap;
 
   // Sticky: rows scroll under it, so it needs a background — only once the
-  // table is scrolled, where scroll-driven animations exist; always, elsewhere.
+  // table is scrolled (none while nothing scrolls), where scroll-driven
+  // animations exist; always, elsewhere.
   .table:is(.sticky, .fill) & {
     position: sticky;
     inset-block-start: 0;
@@ -121,6 +122,7 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
     background: var(--od-table-header-bg, var(--od-color-surface));
 
     @supports (animation-timeline: scroll()) {
+      background: var(--od-table-header-bg, transparent);
       animation: table-header-cover linear both;
       animation-timeline: scroll(nearest block);
       animation-range: 0 var(--od-space-m);
@@ -254,8 +256,8 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 
 // The sticky header's background, faded in over the first scrolled pixels.
 @keyframes table-header-cover {
-  from {
-    background-color: transparent;
+  to {
+    background-color: var(--od-table-header-bg, var(--od-color-surface));
   }
 }
 

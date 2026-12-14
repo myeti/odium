@@ -15,12 +15,15 @@ const props = defineProps<
     fill?: boolean
     // The body scrolls; the header and the footer stay.
     scroll?: boolean
+    // The body has no padding: its content (a List, a Table) reaches the
+    // panel's edges.
+    fit?: boolean
   }
 >()
 </script>
 
 <template>
-  <section class="panel" :class="[...toneClasses(props), { framed, fill, scroll }]">
+  <section class="panel" :class="[...toneClasses(props), { framed, fill, scroll, fit }]">
     <Heading
       v-if="title || subtitle || $slots.header"
       class="panel_header"

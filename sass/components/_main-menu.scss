@@ -127,6 +127,12 @@ $item-icon-center: 1.125rem;
   flex-direction: column;
   gap: var(--od-space-xs);
   padding: var(--od-space-s);
+
+  // Its nav items line up with the body's: their icons centered in the
+  // retracted rail (the footer's own padding is the UserCard's).
+  .nav {
+    padding-inline: calc(#{$width-retracted} / 2 - #{$item-icon-center} - var(--od-space-s));
+  }
 }
 
 // Retract / expand button, straddling the inline-end edge next to the header.

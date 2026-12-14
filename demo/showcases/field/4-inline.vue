@@ -32,5 +32,7 @@ const mentions = ref(true)
   <Field label="Notifications" inline>
     <SwitchInput v-model="mentions" name="mentions" label="Email me about mentions" />
   </Field>
+  <!-- demo -->
   <p class="text muted small">The label column is <code>--od-field-label-width</code> wide (12rem).</p>
+  <!-- /demo -->
 </template>

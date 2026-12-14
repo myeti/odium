@@ -42,7 +42,10 @@ export const icons = {
   sort: ['m8 9 4-4 4 4', 'm8 15 4 4 4-4'],
   externalLink: ['M14 4h6v6', 'M10 14 20 4', 'M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5'],
   spinner: ['M12 3a9 9 0 1 0 9 9'],
-  mail: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z', 'm3 7 9 6 9-6'],
+  send: [
+    'M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z',
+    'm21.9 2.1-11 11',
+  ],
 } as const
 
 export type IconName = keyof typeof icons

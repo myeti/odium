@@ -25,8 +25,10 @@ import { Field } from '@odium-ui/vue'
       </div>
     </div>
   </Field>
+  <!-- demo -->
   <p class="text muted small">
     The <code>.input</code> box also reacts to the native <code>:user-invalid</code> state: type a wrong reference and
     leave the field.
   </p>
+  <!-- /demo -->
 </template>

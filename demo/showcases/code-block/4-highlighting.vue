@@ -2,7 +2,7 @@
 export const meta = {
   title: 'Highlighting',
   description:
-    'Odium ships no highlighter. Your own tool renders into the default slot, with the code-block_token classes for AA colors in both themes; code stays what is copied.',
+    'Odium UI ships no highlighter. Your own tool renders into the default slot, with the code-block_token classes for AA colors in both themes; code stays what is copied.',
 }
 </script>
 
@@ -28,8 +28,10 @@ const html = highlight(code)
     <!-- eslint-disable-next-line vue/no-v-html -- escaped by highlight() -->
     <span v-html="html" />
   </CodeBlock>
+  <!-- demo -->
   <p class="text muted small">
     Token kinds: <code>comment</code>, <code>string</code>, <code>keyword</code>, <code>element</code>,
     <code>attr</code>, <code>number</code>.
   </p>
+  <!-- /demo -->
 </template>

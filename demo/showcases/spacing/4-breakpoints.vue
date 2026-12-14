@@ -24,8 +24,10 @@ const breakpoints = [
       </template>
     </DescriptionItem>
   </DescriptionList>
+  <!-- demo -->
   <p class="text muted small">
     In media queries, rem follows the browser's font size, not the density. In SCSS:
     <code>@include od.up(tablet)</code>, <code>od.down(…)</code>, <code>od.between(…)</code>.
   </p>
+  <!-- /demo -->
 </template>

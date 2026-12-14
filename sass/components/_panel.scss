@@ -38,9 +38,9 @@ $padding: var(--od-panel-padding, var(--od-space-m));
   min-block-size: 0;
   padding: $padding;
 
-  // The header's padding already separates them.
+  // The header's padding separates them, plus a little room.
   .panel_header + & {
-    padding-block-start: 0;
+    padding-block-start: var(--od-space-s);
   }
 }
 
@@ -166,4 +166,10 @@ $frame-color: var(--od-panel-frame);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+}
+
+// `.fit`: the body has no padding — its content (a List, a Table, a Chat)
+// reaches the panel's edges, rows highlighting from side to side.
+.panel.fit > .panel_body {
+  padding: 0;
 }

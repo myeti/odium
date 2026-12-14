@@ -8,6 +8,6 @@ import { version } from '../../packages/vue/package.json'
 <template>
   <Page layout="auth">
     <slot />
-    <template #footer>Odium v{{ version }} · Made by Magalon</template>
+    <template #footer>Odium UI v{{ version }} · Made by Magalon</template>
   </Page>
 </template>

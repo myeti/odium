@@ -9,6 +9,8 @@ export type HeadingProps = Omit<ComponentPropsWithRef<'div'>, 'title' | 'childre
     level?: 1 | 2 | 3 | 4 | 5 | 6
     // Id of the title element, e.g. for an `aria-labelledby` elsewhere.
     titleId?: string
+    // No room of its own around it (in a Stack…).
+    flush?: boolean
     left?: ReactNode
     center?: ReactNode
     right?: ReactNode
@@ -19,6 +21,7 @@ export function Heading({
   subtitle,
   level = 2,
   titleId,
+  flush,
   left,
   center,
   right,
@@ -36,7 +39,12 @@ export function Heading({
 
   return (
     <div
-      className={cx('heading', ...toneClasses({ main, danger, warn, success, invert, soft, plain }), className)}
+      className={cx(
+        'heading',
+        ...toneClasses({ main, danger, warn, success, invert, soft, plain }),
+        flush && 'flush',
+        className,
+      )}
       {...props}
     >
       <div className="heading_left">

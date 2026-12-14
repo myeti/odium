@@ -25,11 +25,16 @@
 }
 
 // `.fill`: takes the remaining height of a column (a `.screen` page's body,
-// a filled Panel or Stack); its rows share it.
+// a filled Panel or Stack); its rows share it — from `tablet` up: on phones,
+// where a screen page scrolls again, the stacked panes take their content's
+// height.
 .grid.fill {
   flex: 1 1 auto;
-  grid-auto-rows: minmax(0, 1fr);
   min-block-size: 0;
+
+  @include od.up(tablet) {
+    grid-auto-rows: minmax(0, 1fr);
+  }
 
   > .grid-item {
     min-block-size: 0;

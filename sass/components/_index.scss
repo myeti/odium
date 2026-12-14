@@ -74,6 +74,7 @@
 @use 'quote';
 @use 'quick-menu';
 @use 'text';
+@use 'divider';
 @use 'stack';
 @use 'badge';
 @use 'empty-state';
@@ -82,3 +83,4 @@
 @use 'description-list';
 @use 'command-palette';
 @use 'auth-box';
+@use 'chat';

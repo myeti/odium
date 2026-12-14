@@ -441,80 +441,76 @@ const cases = [
   ],
   [
     'AuthBox',
-    () =>
-      react(
-        R.AuthBox,
-        { title: 'T', subtitle: 'S', level: 2, error: 'E', brand: 'B', footer: 'F', icon: 'i.svg' },
-        'Body',
-      ),
+    () => react(R.AuthBox, { title: 'T', subtitle: 'S', level: 2, brand: 'B' }, 'Body'),
+    () => vue(V.AuthBox, { title: 'T', subtitle: 'S', level: 2 }, { brand: () => 'B', default: () => 'Body' }),
+  ],
+  ['AuthBox (title only)', () => react(R.AuthBox, { title: 'T' }), () => vue(V.AuthBox, { title: 'T' })],
+  [
+    'Heading (flush)',
+    () => react(R.Heading, { title: 'T', flush: true, main: true }),
+    () => vue(V.Heading, { title: 'T', flush: true, main: true }),
+  ],
+  [
+    'Panel (fit)',
+    () => react(R.Panel, { title: 'T', fit: true, scroll: true }, 'Body'),
+    () => vue(V.Panel, { title: 'T', fit: true, scroll: true }, () => 'Body'),
+  ],
+  [
+    'Chat (feed, own message named)',
+    () => react(R.Chat, { title: 'T', feed: true }, r(R.ChatMessage, { own: true, author: 'Me', time: '9:00' }, 'Hi')),
     () =>
       vue(
-        V.AuthBox,
-        { title: 'T', subtitle: 'S', level: 2, error: 'E', icon: 'i.svg' },
-        { brand: () => 'B', footer: () => 'F', default: () => 'Body' },
+        V.Chat,
+        { title: 'T', feed: true },
+        { default: () => v(V.ChatMessage, { own: true, author: 'Me', time: '9:00' }, () => 'Hi') },
       ),
   ],
   [
-    'AuthBox (notice)',
-    () => react(R.AuthBox, { title: 'T', notice: 'N' }, 'Body'),
-    () => vue(V.AuthBox, { title: 'T', notice: 'N' }, () => 'Body'),
+    'GridItem (spans by width)',
+    () => react(R.GridItem, { spanCols: 0, spanColsMedium: 4, spanColsLarge: 3 }, 'x'),
+    () => vue(V.GridItem, { spanCols: 0, spanColsMedium: 4, spanColsLarge: 3 }, () => 'x'),
   ],
   [
-    'LoginBox',
-    () => react(R.LoginBox, { defaultEmail: 'a@b.c', footer: 'F', providers: 'P' }),
-    () => vue(V.LoginBox, { email: 'a@b.c' }, { footer: () => 'F', providers: () => 'P' }),
-  ],
-  [
-    'LoginBox (wrong credentials, options)',
+    'Chat',
+    () => react(R.Chat, { title: 'T', subtitle: 'S', left: 'L', actions: 'A', composer: 'C' }, 'Messages'),
     () =>
-      react(R.LoginBox, {
-        error: 'Wrong',
-        errors: { email: 'Unknown' },
-        remember: true,
-        forgotTo: '/reset',
-        labels: { submit: 'Go' },
-      }),
+      vue(
+        V.Chat,
+        { title: 'T', subtitle: 'S' },
+        { left: () => 'L', actions: () => 'A', composer: () => 'C', default: () => 'Messages' },
+      ),
+  ],
+  [
+    'Chat (pip)',
+    () => react(R.Chat, { title: 'T', pip: true, label: 'Log' }),
+    () => vue(V.Chat, { title: 'T', pip: true, label: 'Log' }),
+  ],
+  [
+    'ChatMessage',
+    () => react(R.ChatMessage, { author: 'Ada Lovelace', time: '10:42', datetime: '2026-12-14T10:42' }, 'Hi'),
+    () => vue(V.ChatMessage, { author: 'Ada Lovelace', time: '10:42', datetime: '2026-12-14T10:42' }, () => 'Hi'),
+  ],
+  [
+    'ChatMessage (own, status)',
+    () => react(R.ChatMessage, { own: true, time: '10:43', status: 'Read' }, 'Hello'),
+    () => vue(V.ChatMessage, { own: true, time: '10:43', status: 'Read' }, () => 'Hello'),
+  ],
+  [
+    'ChatMessage (continued, error, no avatar)',
+    () => react(R.ChatMessage, { author: 'Ada', continued: true, error: true, avatar: false, status: 'Not sent' }, 'x'),
     () =>
-      vue(V.LoginBox, {
-        error: 'Wrong',
-        errors: { email: 'Unknown' },
-        remember: true,
-        forgotTo: '/reset',
-        labels: { submit: 'Go' },
-      }),
-  ],
-  ['LoginBox (loading)', () => react(R.LoginBox, { loading: true }), () => vue(V.LoginBox, { loading: true })],
-  [
-    'RegisterBox',
-    () => react(R.RegisterBox, { name: true, password: true, terms: 'I agree', errors: { email: 'Taken' } }),
-    () => vue(V.RegisterBox, { name: true, password: true, errors: { email: 'Taken' } }, { terms: () => 'I agree' }),
+      vue(V.ChatMessage, { author: 'Ada', continued: true, error: true, avatar: false, status: 'Not sent' }, () => 'x'),
   ],
   [
-    'RegisterBox (sent)',
-    () => react(R.RegisterBox, { defaultSent: true, defaultEmail: 'a@b.c', notice: 'Sent again' }),
-    () => vue(V.RegisterBox, { sent: true, email: 'a@b.c', notice: 'Sent again' }),
+    'ChatMessage (typing)',
+    () => react(R.ChatMessage, { author: 'Ada', typing: true }),
+    () => vue(V.ChatMessage, { author: 'Ada', typing: true }),
   ],
+  ['ChatComposer', () => react(R.ChatComposer, { tools: 'T' }), () => vue(V.ChatComposer, {}, { tools: () => 'T' })],
   [
-    'MagicLinkBox (loading)',
-    () => react(R.MagicLinkBox, { loading: true, defaultEmail: 'a@b.c' }),
-    () => vue(V.MagicLinkBox, { loading: true, email: 'a@b.c' }),
-  ],
-  [
-    'MagicLinkBox (sent, code)',
-    () =>
-      react(R.MagicLinkBox, {
-        defaultSent: true,
-        defaultEmail: 'a@b.c',
-        otp: 4,
-        errors: { code: 'Expired' },
-        resendDelay: 0,
-      }),
-    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', otp: 4, errors: { code: 'Expired' }, resendDelay: 0 }),
-  ],
-  [
-    'MagicLinkBox (sent, link only, loading)',
-    () => react(R.MagicLinkBox, { defaultSent: true, defaultEmail: 'a@b.c', loading: true }),
-    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', loading: true }),
+    'ChatComposer (value, disabled)',
+    () => react(R.ChatComposer, { defaultValue: 'Hi', disabled: true, placeholder: 'P', label: 'L', sendLabel: 'S' }),
+    () => vue(V.ChatComposer, { modelValue: 'Hi', disabled: true, placeholder: 'P', label: 'L', sendLabel: 'S' }),
   ],
   [
     'Page (auth)',

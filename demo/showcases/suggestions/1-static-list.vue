@@ -21,8 +21,10 @@ const cities = ['Paris', 'Lyon', 'Marseille', 'Toulouse', 'Nice', 'Nantes', 'Bor
     <StringInput v-model="city" name="city" :icon="MapPin" />
     <Suggestions :items="cities" :limit="5" />
   </Field>
+  <!-- demo -->
   <p class="text muted small">
     Unlike a Combobox, the value is free text: Suggestions only help typing it. ↓ / ↑ move in the list, Enter picks,
     Escape closes it.
   </p>
+  <!-- /demo -->
 </template>

@@ -21,9 +21,13 @@ const last = ref('none')
 
 <template>
   <QuickMenu :items="items" title="Examples" @navigate="last = $event" />
+  <!-- demo -->
   <p class="text muted small">Last clicked: {{ last }}</p>
+  <!-- /demo -->
+  <!-- demo -->
   <p class="text muted small">
     From <code>desktop</code> up, every page of this styleguide has one in the Page's aside, collecting its examples
     (<code>selector="[data-quick-menu-label]"</code>).
   </p>
+  <!-- /demo -->
 </template>

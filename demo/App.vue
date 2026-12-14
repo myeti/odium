@@ -17,8 +17,7 @@ import {
   UserCard,
   type CommandItem,
 } from '@odium-ui/vue'
-import { Languages, LogOut, Moon, Palette, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
-import Logo from './Logo.vue'
+import { Languages, LogOut, Moon, Palette, PanelLeft, Rocket, Search, Settings, Sun } from '@lucide/vue'
 import NotificationsMenu from './NotificationsMenu.vue'
 import SettingsModal from './SettingsModal.vue'
 import { dashboard } from './dashboard'
@@ -40,6 +39,14 @@ const paletteOpen = ref(false)
 
 // ⌘K / Ctrl+K: every page, and the display settings.
 const commands = computed<CommandItem[]>(() => [
+  {
+    id: 'setup',
+    label: 'Setup',
+    group: 'Get started',
+    description: 'Install Odium UI, load its styles and build a first page.',
+    icon: Rocket,
+    to: '/setup',
+  },
   ...dashboard.map((page) => ({
     id: page.name,
     label: page.title,
@@ -96,12 +103,13 @@ const commands = computed<CommandItem[]>(() => [
   <template v-else>
     <MainMenu v-model:retracted="retracted" :attached="settings.attached">
       <template #header>
-        <Brand title="Odium" subtitle="Dashboard UI library">
-          <template #logo><Logo /></template>
-        </Brand>
+        <Brand title="Odium UI" subtitle="Dashboard UI library" logo="/favicon.svg" />
       </template>
 
       <Nav>
+        <NavGroup label="Get started">
+          <NavItem title="Setup" to="/setup" :icon="Rocket" />
+        </NavGroup>
         <NavGroup label="Dashboard">
           <NavItem
             v-for="page in dashboard"
@@ -156,7 +164,7 @@ const commands = computed<CommandItem[]>(() => [
 
       <RouterView />
 
-      <template #footer>Odium v{{ version }} · Made by Magalon</template>
+      <template #footer>Odium UI v{{ version }} · Made by Magalon</template>
 
       <template v-if="quickMenu" #aside>
         <QuickMenu :key="route.path" :selector="quickMenu" />

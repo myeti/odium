@@ -12,9 +12,11 @@ import { Button } from '@odium-ui/vue'
 </script>
 
 <template>
+  <!-- demo -->
   <p class="text muted small">
     <code>to</code> makes it a link: a <code>RouterLink</code> when vue-router is installed.
   </p>
+  <!-- /demo -->
   <div class="stack row">
     <Button to="/styleguide/actions/toolbar" invert soft :icon-right="ArrowRight">Go to Toolbar</Button>
     <Button main plain disabled>Disabled</Button>

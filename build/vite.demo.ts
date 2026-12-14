@@ -7,7 +7,9 @@ import { root } from './entries.ts'
 // library exactly like a consumer would, with HMR and no build step.
 export default defineConfig({
   root: resolve(root, 'demo'),
-  plugins: [vue()],
+  // Template comments kept, even in production: the styleguide's HTML code
+  // skips what `<!-- demo -->` marks.
+  plugins: [vue({ template: { compilerOptions: { comments: true } } })],
   resolve: {
     alias: [
       { find: /^@odium-ui\/sass$/, replacement: resolve(root, 'sass/index.scss') },

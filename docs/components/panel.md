@@ -53,14 +53,17 @@ a [Grid](./grid.md) row share their height.
 
 ## Props
 
-| Vue slot / prop | React prop | Type        | Description                                                    |
-| --------------- | ---------- | ----------- | -------------------------------------------------------------- |
-| `title`         | `title`    | `string`    | `<h3>`                                                         |
-| `subtitle`      | `subtitle` | `string`    |                                                                |
-| `header` slot   | `header`   | `ReactNode` | Header content on the inline-end (actions…)                    |
-| default slot    | `children` |             | Body                                                           |
-| `footer` slot   | `footer`   | `ReactNode` | Footer                                                         |
-| `framed`        | `framed`   | `boolean`   | Corner brackets, like a display's frame: in the tone, or muted |
+| Vue slot / prop | React prop | Type        | Description                                                                         |
+| --------------- | ---------- | ----------- | ----------------------------------------------------------------------------------- |
+| `title`         | `title`    | `string`    | `<h3>`                                                                              |
+| `subtitle`      | `subtitle` | `string`    |                                                                                     |
+| `header` slot   | `header`   | `ReactNode` | Header content on the inline-end (actions…)                                         |
+| default slot    | `children` |             | Body                                                                                |
+| `footer` slot   | `footer`   | `ReactNode` | Footer                                                                              |
+| `framed`        | `framed`   | `boolean`   | Corner brackets, like a display's frame: in the tone, or muted                      |
+| `fill`          | `fill`     | `boolean`   | Takes the remaining height of a column (a `screen` Page); its body becomes a column |
+| `scroll`        | `scroll`   | `boolean`   | The body scrolls; the header and the footer stay                                    |
+| `fit`           | `fit`      | `boolean`   | The body has no padding: a List, a Table or a Chat reaches the panel's edges        |
 
 ## Tones
 

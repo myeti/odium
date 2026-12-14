@@ -57,15 +57,16 @@ of their own: the layout spaces them (e.g. a `.stack`).
 
 ## Props
 
-| Vue           | React      | Type                         | Default |
-| ------------- | ---------- | ---------------------------- | ------- |
-| `title`       | `title`    | `string`                     |         |
-| `subtitle`    | `subtitle` | `string`                     |         |
-| `level`       | `level`    | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2`     |
-| `title-id`    | `titleId`  | `string`                     |         |
-| `left` slot   | `left`     | `ReactNode`                  |         |
-| `center` slot | `center`   | `ReactNode`                  |         |
-| `right` slot  | `right`    | `ReactNode`                  |         |
+| Vue           | React      | Type                                                  | Default |
+| ------------- | ---------- | ----------------------------------------------------- | ------- |
+| `title`       | `title`    | `string`                                              |         |
+| `subtitle`    | `subtitle` | `string`                                              |         |
+| `level`       | `level`    | `1 \| 2 \| 3 \| 4 \| 5 \| 6`                          | `2`     |
+| `title-id`    | `titleId`  | `string`                                              |         |
+| `flush`       | `flush`    | `boolean` — no room of its own around it (in a Stack) |         |
+| `left` slot   | `left`     | `ReactNode`                                           |         |
+| `center` slot | `center`   | `ReactNode`                                           |         |
+| `right` slot  | `right`    | `ReactNode`                                           |         |
 
 ## Tones
 

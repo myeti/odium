@@ -29,7 +29,9 @@ const loading = ref(true)
       </Panel>
     </GridItem>
   </Grid>
+  <!-- demo -->
   <div class="stack row">
     <Button small soft @click="loading = !loading">{{ loading ? 'Stop loading' : 'Reload the panel' }}</Button>
   </div>
+  <!-- /demo -->
 </template>

@@ -50,6 +50,7 @@
 - [Quote](./quote.md)
 - [Text](./text.md) — CSS only
 - [Stack](./stack.md) — CSS only
+- [Divider](./divider.md) — CSS only: a rule, with an optional text
 
 ## Form
 
@@ -96,11 +97,12 @@ See [Forms](../forms.md) for the concepts (validation, common props, slots).
 
 ## Authentication
 
-- [LoginBox](./login-box.md) — email and password
-- [RegisterBox](./register-box.md) — sign-up by email, then the confirmation
-- [MagicLinkBox](./magic-link-box.md) — a sign-in link, with an optional one-time code
-- [AuthBox](./auth-box.md) — their frame, for your own steps
+- [AuthBox](./auth-box.md) — the frame of a step: sign in, magic link, sign up…
 - The `auth` layout of a [Page](./page.md#layouts)
+
+## Chat
+
+- [Chat](./chat.md) — a conversation window, embedded or floating, with ChatMessage and ChatComposer
 
 ## Data
 

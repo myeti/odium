@@ -8,14 +8,11 @@ export const meta = {
 
 <script setup lang="ts">
 import { Brand } from '@odium-ui/vue'
-import Logo from '../../Logo.vue'
 </script>
 
 <template>
   <div class="stack row large">
-    <Brand title="Acme" subtitle="Admin">
-      <template #logo><Logo /></template>
-    </Brand>
-    <Brand title="Acme" :logo="Logo" />
+    <Brand title="Acme" subtitle="Admin" logo="/favicon.svg" />
+    <Brand title="Acme" logo="/favicon.svg" />
   </div>
 </template>

@@ -3,9 +3,17 @@
 // `.sticky`: stays in view while the rest of the grid scrolls (a side card),
 // under the Page's sticky header.
 //
+// Spans can change with the width of the grid's container (not the screen:
+// the page beside a MainMenu is narrower than the window) — `-medium` from
+// 48rem, `-large` from 64rem, each inheriting the smaller one; a span of 0
+// hides the item at that width — only where items sit side by side: when the
+// grid stacks them (phones, a container under 36rem), all show.
+//
 // Custom properties (set by the `span-cols` / `span-rows` props):
-//   --od-grid-item-cols  default: 1
-//   --od-grid-item-rows  default: 1
+//   --od-grid-item-cols         default: 1
+//   --od-grid-item-cols-medium  container from 48rem; default: --od-grid-item-cols
+//   --od-grid-item-cols-large   container from 64rem; default: --od-grid-item-cols-medium
+//   --od-grid-item-rows         default: 1
 
 @use '../tools' as od;
 
@@ -31,5 +39,22 @@
 
   @container (width < 36rem) {
     grid-column: 1 / -1;
+  }
+
+  // Hidden (a span of 0), where items sit side by side.
+  @include od.up(tablet) {
+    @container (width >= 36rem) {
+      display: var(--od-grid-item-display, block);
+    }
+  }
+
+  @container (width >= 48rem) {
+    display: var(--od-grid-item-display-medium, var(--od-grid-item-display, block));
+    grid-column: span var(--od-grid-item-cols-medium, var(--od-grid-item-cols, 1));
+  }
+
+  @container (width >= 64rem) {
+    display: var(--od-grid-item-display-large, var(--od-grid-item-display-medium, var(--od-grid-item-display, block)));
+    grid-column: span var(--od-grid-item-cols-large, var(--od-grid-item-cols-medium, var(--od-grid-item-cols, 1)));
   }
 }

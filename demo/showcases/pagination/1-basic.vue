@@ -15,5 +15,7 @@ const page = ref(6)
 
 <template>
   <Pagination v-model:page="page" :pages="20" />
+  <!-- demo -->
   <p class="text muted small">Page {{ page }} of 20</p>
+  <!-- /demo -->
 </template>

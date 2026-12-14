@@ -24,7 +24,9 @@ import { Button, Tag } from '@odium-ui/vue'
     <Button soft>Cancel</Button>
     <Button main plain>Save</Button>
   </div>
+  <!-- demo -->
   <p class="text muted small">
     A gap of its own: <code>--od-stack-gap</code>, set to a token. See Stack for every modifier.
   </p>
+  <!-- /demo -->
 </template>

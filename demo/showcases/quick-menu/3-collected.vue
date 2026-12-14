@@ -30,8 +30,10 @@ import { Disclosure, Grid, GridItem, Heading, QuickMenu } from '@odium-ui/vue'
       <QuickMenu target="#quick-menu-sample" selector="h4" title="In this sample" />
     </GridItem>
   </Grid>
+  <!-- demo -->
   <p class="text muted small">
     Headings without an id get one from their label. A <code>data-quick-menu-label</code> attribute gives a shorter
     label, <code>data-quick-menu-level</code> another level.
   </p>
+  <!-- /demo -->
 </template>

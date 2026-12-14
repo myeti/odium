@@ -31,8 +31,10 @@ import { settings } from '../../settings'
       </div>
     </DescriptionItem>
   </DescriptionList>
+  <!-- demo -->
   <p class="text muted small">
     Control sizes are custom properties (<code>--od-control-height</code>…) set by <code>small</code>, or by a
     container: everything inside a small Toolbar is small.
   </p>
+  <!-- /demo -->
 </template>

@@ -55,9 +55,11 @@ onUnmounted(() => root.style.removeProperty('--od-color-brand'))
     <Tag main soft>v2.4</Tag>
   </div>
   <ProgressBar :value="64" label="Storage" show-value main />
+  <!-- demo -->
   <p class="text muted small">
     In OKLCH, the primary's lightness is 0.76 in the dark theme and 0.5 in the light one. At build time:
     <code>$brand</code> in <code>@use '@odium-ui/sass' with (…)</code>; at runtime: <code>--od-color-brand</code> on
     <code>:root</code>, as here.
   </p>
+  <!-- /demo -->
 </template>

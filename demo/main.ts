@@ -3,6 +3,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import CategoryPage from './CategoryPage.vue'
 import ComponentPage from './ComponentPage.vue'
+import Setup from './Setup.vue'
 import MagicLink from './auth/MagicLink.vue'
 import SignIn from './auth/SignIn.vue'
 import SignUp from './auth/SignUp.vue'
@@ -20,6 +21,17 @@ const router = createRouter({
     { path: '/sign-in', component: SignIn, meta: { auth: true } },
     { path: '/sign-up', component: SignUp, meta: { auth: true } },
     { path: '/magic-link', component: MagicLink, meta: { auth: true } },
+    // How to use the library.
+    {
+      path: '/setup',
+      component: Setup,
+      meta: {
+        title: 'Setup',
+        description: 'Install Odium UI, load its styles and build a first page.',
+        layout: 'paper',
+        quickMenu: 'h2',
+      },
+    },
     // The simulated dashboard.
     ...dashboard.map((page) => ({
       path: `/${page.name}`,
