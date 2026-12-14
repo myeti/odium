@@ -26,7 +26,11 @@ const groupAttrs = computed(() => {
   return rest
 })
 
-// The first radio carries the group's validity.
+// The first enabled radio carries the group's validity.
+const validityIndex = computed(() => {
+  const i = items.value.findIndex((o) => !o.disabled)
+  return i === -1 ? 0 : i
+})
 const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = node as HTMLInputElement | null)
 
 // Values that aren't strings or numbers are submitted as their index.
@@ -41,13 +45,13 @@ const domValue = (v: V, i: number) => (typeof v === 'string' || typeof v === 'nu
         class="radioboxes"
         :class="{ inline }"
         role="radiogroup"
-        :aria-labelledby="field?.labelId"
+        :aria-labelledby="field?.labelId.value"
         v-bind="groupAttrs"
         :aria-required="required || undefined"
       >
         <label v-for="(o, i) in items" :key="i" class="radioboxes_option" :class="{ disabled: o.disabled }">
           <input
-            :ref="i === 0 ? setEl : undefined"
+            :ref="i === validityIndex ? setEl : undefined"
             class="radioboxes_control"
             type="radio"
             :name="name ?? id"

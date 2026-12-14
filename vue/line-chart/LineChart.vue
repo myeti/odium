@@ -105,16 +105,27 @@ const anchorStyle = computed(() => {
   }
 })
 
-const status = ref('')
-const announce = (i: number, only: number | null) => {
+const status = computed(() => {
+  if (!keyboard.value || active.value === null) return ''
+  const i = active.value
+  const only = highlight.value
   const rows = props.series.flatMap((s, j) =>
     only === null || only === j ? [`${s.name}: ${valueFormat(s.values[i])}`] : [],
   )
-  status.value = `${props.labels[i]}, ${rows.join(', ')}`
-}
+  return `${props.labels[i]}, ${rows.join(', ')}`
+})
+
+watch(
+  () => [props.labels.length, props.series.length] as const,
+  ([labelCount, seriesCount]) => {
+    if (active.value !== null && active.value >= labelCount) active.value = null
+    if (tip.value !== null && tip.value >= labelCount) tip.value = null
+    if (highlight.value !== null && highlight.value >= seriesCount) highlight.value = null
+  },
+)
 
 const onFocus = () => {
-  if (!plot.value?.matches(':focus-visible')) return
+  if (!plot.value?.matches(':focus-visible') || !props.labels.length) return
   keyboard.value = true
   active.value ??= 0
 }
@@ -122,12 +133,12 @@ const onBlur = () => {
   keyboard.value = false
   active.value = null
   highlight.value = null
-  status.value = ''
 }
 const onPointer = (event: PointerEvent) => {
   if (!model.value || !plot.value || !props.labels.length) return
   keyboard.value = false
-  active.value = nearestIndex(model.value.xs, pointerIn(plot.value, event).x)
+  const next = nearestIndex(model.value.xs, pointerIn(plot.value, event).x)
+  active.value = next >= 0 ? next : null
 }
 const onLeave = () => {
   if (!keyboard.value) active.value = null
@@ -142,6 +153,7 @@ const onKeydown = (event: KeyboardEvent) => {
   const index = active.value ?? 0
   const count = props.series.length
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    if (!count) return
     const h = highlight.value
     highlight.value =
       event.key === 'ArrowUp'
@@ -159,7 +171,6 @@ const onKeydown = (event: KeyboardEvent) => {
   }
   event.preventDefault()
   keyboard.value = true
-  announce(active.value, highlight.value)
 }
 </script>
 

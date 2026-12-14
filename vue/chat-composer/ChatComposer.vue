@@ -2,7 +2,7 @@
 // The bar under a Chat: a text field growing with its content, your tools
 // (attach…), the send button. Enter sends, Shift+Enter is a new line; the
 // text is trimmed, sent with `send`, then cleared.
-import { nextTick, useTemplateRef, watch } from 'vue'
+import { useTemplateRef, watch } from 'vue'
 import { autosize, isSendKey } from '../../utils'
 import Icon from '../_internal/Icon.vue'
 
@@ -24,7 +24,9 @@ const emit = defineEmits<{ send: [text: string] }>()
 const text = defineModel<string>({ default: '' })
 const input = useTemplateRef<HTMLTextAreaElement>('input')
 
-watch(text, () => nextTick(() => input.value && autosize(input.value)))
+watch([text, input], () => input.value && autosize(input.value), { flush: 'post', immediate: true })
+
+defineExpose({ focus: () => input.value?.focus() })
 
 function send() {
   const value = text.value.trim()

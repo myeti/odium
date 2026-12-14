@@ -26,13 +26,20 @@ const value = defineModel<number | null>({ default: null })
 // rewrite what is being typed ("1.0" stays "1.0").
 const model = computed({
   get: () => value.value ?? '',
-  set: (v: number | string) => (value.value = v === '' ? null : Number(v)),
+  set: (v: number | string) => {
+    if (v === '') return void (value.value = null)
+    const parsed = Number(v)
+    if (!Number.isNaN(parsed)) value.value = parsed
+  },
 })
 
 const { el, box, valid, invalid, boxAttrs, controlAttrs } = useControl(props, value, {
   suggest: {
     query: computed(() => String(value.value ?? '')),
-    pick: (v) => (value.value = Number(v)),
+    pick: (v) => {
+      const parsed = Number(v)
+      if (!Number.isNaN(parsed)) value.value = parsed
+    },
   },
 })
 
@@ -42,10 +49,16 @@ const atMax = computed(() => value.value != null && props.max != null && value.v
 function stepBy(direction: 1 | -1) {
   const input = el.value as HTMLInputElement | null
   if (!input) return
-  if (direction > 0) input.stepUp()
-  else input.stepDown()
-  value.value = Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber
+  try {
+    if (direction > 0) input.stepUp()
+    else input.stepDown()
+    value.value = Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber
+  } catch {
+    // Non-positive or invalid step throws InvalidStateError on native stepUp/stepDown.
+  }
 }
+
+defineExpose({ focus: () => el.value?.focus() })
 </script>
 
 <template>

@@ -20,7 +20,8 @@ withDefaults(
 )
 
 const region = ref<HTMLElement>()
-const toasts = shallowRef<readonly ToastEntry[]>(getToasts())
+// Start empty during SSR so module state never leaks across requests.
+const toasts = shallowRef<readonly ToastEntry[]>([])
 const hovered = ref(false)
 const focused = ref(false)
 
@@ -31,7 +32,7 @@ const update = (list: readonly ToastEntry[]) => {
   // back on top of the top layer.
   const el = region.value
   if (added && el && document.querySelector(':modal')) {
-    el.hidePopover()
+    if (el.matches(':popover-open')) el.hidePopover()
     el.showPopover()
   }
   // A focused toast that was removed doesn't always fire focusout.
@@ -40,7 +41,7 @@ const update = (list: readonly ToastEntry[]) => {
 
 let off: (() => void) | undefined
 onMounted(() => {
-  region.value?.showPopover()
+  if (region.value && !region.value.matches(':popover-open')) region.value.showPopover()
   off = subscribe(update)
   update(getToasts())
 })

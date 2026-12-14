@@ -47,7 +47,9 @@ function onClick(event: MouseEvent) {
 watch(
   () => drawer.value.open,
   (open) => {
-    if (open && isSmall()) root.value?.querySelector<HTMLElement>('.main-menu_body :is(a[href], button)')?.focus()
+    if (open && isSmall()) {
+      root.value?.querySelector<HTMLElement>('.main-menu_body :is(a[href], button:not(:disabled))')?.focus()
+    }
   },
   { flush: 'post' },
 )

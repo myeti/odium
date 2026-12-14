@@ -5,7 +5,7 @@
 // and puts it next in the Tab order. Kept next to the trigger by
 // utils/anchor, flipped and shifted to stay in view. A non-modal dialog,
 // named by its title.
-import { onUnmounted, ref, useId, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { anchor } from '../../utils'
 import Button from '../button/Button.vue'
 import Heading from '../heading/Heading.vue'
@@ -34,11 +34,12 @@ const panel = ref<HTMLElement>()
 // The trigger is the slot's first element (the default Button otherwise).
 const trigger = () => (wrapper.value?.firstElementChild as HTMLElement | null) ?? null
 
-const triggerProps = {
+const triggerProps = computed(() => ({
   popovertarget: id,
   'aria-haspopup': 'dialog' as const,
   'aria-controls': id,
-}
+  'aria-expanded': open.value,
+}))
 
 let release: (() => void) | undefined
 
@@ -57,26 +58,29 @@ function onToggle(event: Event) {
   place()
 }
 
+function syncOpen(value: boolean) {
+  const node = panel.value
+  if (!node || value === node.matches(':popover-open')) return
+  if (value) node.showPopover({ source: trigger() ?? undefined })
+  else node.hidePopover()
+}
+
 // Opened or closed by the model.
-watch(
-  open,
-  (value) => {
-    const node = panel.value
-    if (!node || value === node.matches(':popover-open')) return
-    if (value) node.showPopover({ source: trigger() ?? undefined })
-    else node.hidePopover()
-  },
-  { flush: 'post' },
-)
+watch(open, syncOpen, { flush: 'post' })
 watch(() => [props.placement, props.align], place)
 
+onMounted(() => {
+  if (open.value) syncOpen(true)
+})
 onUnmounted(() => release?.())
+
+defineExpose({ open: () => (open.value = true), close: () => (open.value = false) })
 </script>
 
 <template>
   <span ref="wrapper" class="popover_trigger">
     <slot name="trigger" :props="triggerProps" :open="open">
-      <Button v-bind="triggerProps" :aria-expanded="open">{{ label }}</Button>
+      <Button v-bind="triggerProps">{{ label }}</Button>
     </slot>
   </span>
   <div

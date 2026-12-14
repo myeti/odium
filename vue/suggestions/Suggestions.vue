@@ -3,7 +3,7 @@
 // from `items` or fetched with `onInput`. Implements the ARIA combobox pattern:
 // the control's input owns the focus, options are referenced with
 // aria-activedescendant.
-import { computed, inject, onUnmounted, ref, shallowRef, useId, watch } from 'vue'
+import { computed, inject, nextTick, onUnmounted, ref, shallowRef, useId, watch } from 'vue'
 import { anchor, filterOptions, normalizeOptions, type Option, type OptionObject } from '../../utils'
 import { fieldKey } from '../field/context'
 
@@ -36,22 +36,36 @@ let request = 0
 async function update(query: string) {
   const current = ++request
   if (query.length < props.minChars) return (results.value = [])
-  const items = props.onInput ? await props.onInput(query) : (props.items ?? [])
+  let items: Option<string>[]
+  try {
+    items = props.onInput ? await props.onInput(query) : (props.items ?? [])
+  } catch {
+    if (current === request) results.value = []
+    return
+  }
   if (current !== request) return
   const options = normalizeOptions(items)
   const exclude = control.value?.exclude?.value ?? []
+  const excluded = new Set(exclude)
   results.value = props.onInput
-    ? options.filter((o) => !exclude.includes(o.value)).slice(0, props.limit)
+    ? options.filter((o) => !excluded.has(o.value)).slice(0, Math.max(0, props.limit))
     : filterOptions(options, query, { limit: props.limit, exclude })
   active.value = -1
 }
 
-// Results follow the query, whatever changed it…
+// Results follow the query, items, and excluded values…
 watch(
-  () => control.value?.query.value,
-  (query = '') => {
+  () =>
+    [
+      control.value?.query.value ?? '',
+      props.items,
+      control.value?.exclude?.value,
+      props.limit,
+      props.minChars,
+    ] as const,
+  ([query]) => {
     clearTimeout(timer)
-    timer = setTimeout(() => update(query), props.onInput ? props.debounce : 0)
+    timer = setTimeout(() => void update(query), props.onInput ? props.debounce : 0)
   },
 )
 
@@ -79,6 +93,7 @@ function onKeydown(event: KeyboardEvent) {
       if (!open.value) return show()
       if (event.key === 'ArrowDown') active.value = active.value + 1 >= count ? 0 : active.value + 1
       else active.value = active.value - 1 < 0 ? count - 1 : active.value - 1
+      nextTick(() => popup.value?.querySelector('.suggestions_item.active')?.scrollIntoView({ block: 'nearest' }))
       break
     case 'Enter':
       if (open.value && active.value >= 0) {
@@ -122,8 +137,9 @@ watch(
     const target = control.value?.anchor()
     if (!popup.value || !target) return
     release?.()
+    release = undefined
     if (isOpen) {
-      popup.value.showPopover()
+      if (!popup.value.matches(':popover-open')) popup.value.showPopover()
       release = anchor(popup.value, target)
     } else if (popup.value.matches(':popover-open')) {
       popup.value.hidePopover()
@@ -144,7 +160,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="popup" popover="manual" class="suggestions">
-    <ul :id="listId" class="suggestions_list" role="listbox" :aria-labelledby="field?.labelId">
+    <ul :id="listId" class="suggestions_list" role="listbox" :aria-labelledby="field?.labelId.value">
       <li
         v-for="(option, i) in results"
         :id="`${listId}-${i}`"

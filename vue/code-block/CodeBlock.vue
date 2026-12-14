@@ -27,7 +27,12 @@ const copied = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 
 async function onCopy() {
-  await navigator.clipboard.writeText(props.code)
+  if (!navigator.clipboard?.writeText) return
+  try {
+    await navigator.clipboard.writeText(props.code)
+  } catch {
+    return
+  }
   copied.value = true
   clearTimeout(timer)
   timer = setTimeout(() => (copied.value = false), 2000)

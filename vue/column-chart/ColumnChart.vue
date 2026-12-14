@@ -113,26 +113,47 @@ const status = computed(() => {
   return `${props.labels[c.label]}, ${props.series[c.series]?.name}: ${valueFormat(c.value)}`
 })
 
+const columnsByLabel = computed(() => {
+  const groups = props.labels.map(() => [] as NonNullable<typeof model.value>['columns'])
+  if (model.value) {
+    for (const column of model.value.columns) groups[column.label]?.push(column)
+  }
+  return groups
+})
+
+watch(
+  () => [props.labels.length, props.series.length] as const,
+  ([labelCount, seriesCount]) => {
+    if (active.value && (active.value.label >= labelCount || active.value.series >= seriesCount)) {
+      active.value = null
+    }
+    if (highlight.value !== null && highlight.value >= seriesCount) highlight.value = null
+  },
+)
+
 const onFocus = () => {
-  if (!plot.value?.matches(':focus-visible')) return
+  if (!plot.value?.matches(':focus-visible') || !props.labels.length || !props.series.length) return
   keyboard.value = true
   active.value ??= { label: 0, series: 0 }
 }
 const onBlur = () => {
   keyboard.value = false
   active.value = null
+  highlight.value = null
 }
 const onPointer = (event: PointerEvent) => {
   if (!model.value || !plot.value) return
   keyboard.value = false
   const c = columnAt(model.value, pointerIn(plot.value, event), props.stacked)
-  active.value = c ? { label: c.label, series: c.series } : null
+  const next = c ? { label: c.label, series: c.series } : null
+  if (active.value?.label === next?.label && active.value?.series === next?.series) return
+  active.value = next
 }
 const onLeave = () => {
   if (!keyboard.value) active.value = null
 }
 const onKeydown = (event: KeyboardEvent) => {
-  if (!model.value || !props.labels.length) return
+  if (!model.value || !props.labels.length || !props.series.length) return
   if (event.key === 'Escape') {
     if (active.value) event.preventDefault()
     active.value = null
@@ -222,7 +243,7 @@ const onKeydown = (event: KeyboardEvent) => {
             class="column-chart_group"
             :style="{ '--od-column-chart-index': i, transformOrigin: `0 ${model.baseline}px` }"
           >
-            <template v-for="column in model.columns.filter((c) => c.label === i)" :key="column.series">
+            <template v-for="column in columnsByLabel[i]" :key="column.series">
               <path
                 v-if="column.d"
                 class="column-chart_column"

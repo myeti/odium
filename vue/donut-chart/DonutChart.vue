@@ -52,6 +52,13 @@ const slice = computed(() => (active.value === null ? undefined : model.value.sl
 // Kept while the tooltip fades out.
 const tip = shallowRef(slice.value)
 watch(slice, (s) => s && (tip.value = s))
+watch(
+  () => props.items.length,
+  (count) => {
+    if (active.value !== null && active.value >= count) active.value = null
+    if (tip.value && tip.value.index >= count) tip.value = undefined
+  },
+)
 
 // Beside the figure, on the slice's side and at its height: the tooltip never
 // covers the pie.

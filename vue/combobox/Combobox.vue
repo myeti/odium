@@ -47,11 +47,13 @@ const editing = ref(false)
 const active = ref(-1)
 
 const items = computed(() => normalizeOptions<V>(props.options))
+const labelMap = computed(() => new Map(items.value.map((o) => [o.value, o.label])))
 const values = computed<V[]>(() =>
   props.multiple ? (Array.isArray(value.value) ? value.value : []) : value.value == null ? [] : [value.value as V],
 )
-const labelOf = (v: V) => items.value.find((o) => o.value === v)?.label ?? String(v)
-const isSelected = (option: OptionObject<V>) => values.value.includes(option.value)
+const selectedSet = computed(() => new Set(values.value))
+const labelOf = (v: V) => labelMap.value.get(v) ?? String(v)
+const isSelected = (option: OptionObject<V>) => selectedSet.value.has(option.value)
 
 const searching = computed(() => props.multiple || editing.value)
 const text = computed(() => (searching.value ? query.value : values.value.length ? labelOf(values.value[0]) : ''))
@@ -148,7 +150,7 @@ function onKeydown(event: KeyboardEvent) {
       // Never submits the form while the list is open.
       if (!open.value) return
       event.preventDefault()
-      if (active.value >= 0) pick(active.value)
+      if (active.value >= 0 && visible.value.includes(active.value)) pick(active.value)
       break
     case 'Escape':
       if (open.value) {
@@ -197,6 +199,12 @@ function onOutside(event: PointerEvent) {
 function hover(i: number) {
   if (!items.value[i].disabled) active.value = i
 }
+
+watch(visible, (next) => {
+  if (active.value >= 0 && !next.includes(active.value)) active.value = -1
+})
+
+defineExpose({ focus: () => el.value?.focus() })
 
 // Bound on the input (or the `main` slot's control).
 const inputAttrs = computed(() =>
@@ -293,7 +301,7 @@ onUnmounted(() => release?.())
           :id="listId"
           class="combobox_list"
           role="listbox"
-          :aria-labelledby="field?.labelId"
+          :aria-labelledby="field?.labelId.value"
           :aria-multiselectable="multiple || undefined"
         >
           <li

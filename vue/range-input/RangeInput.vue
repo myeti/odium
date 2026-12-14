@@ -59,12 +59,13 @@ function onInput(event: Event, index: 0 | 1) {
       <div
         class="range-input"
         role="group"
-        :aria-labelledby="field?.labelId"
+        :aria-labelledby="field?.labelId.value"
         :style="{ '--od-range-input-from': `${from}%`, '--od-range-input-to': `${to}%` }"
         v-bind="groupAttrs"
       >
         <div class="range-input_track"><div class="range-input_fill" /></div>
         <input
+          :id="`${id}-from`"
           ref="el"
           class="range-input_control"
           :class="{ front: from > 50 }"
@@ -79,6 +80,7 @@ function onInput(event: Event, index: 0 | 1) {
           @input="onInput($event, 0)"
         />
         <input
+          :id="`${id}-to`"
           class="range-input_control"
           type="range"
           :name="name"
@@ -93,7 +95,7 @@ function onInput(event: Event, index: 0 | 1) {
       </div>
     </slot>
     <template v-if="showValue" #extra>
-      <output class="range-input_value" :for="id">{{ current[0] }} – {{ current[1] }}</output>
+      <output class="range-input_value" :for="`${id}-from ${id}-to`">{{ current[0] }} – {{ current[1] }}</output>
     </template>
     <template v-if="$slots.right" #right><slot name="right" /></template>
   </InputBox>

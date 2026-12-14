@@ -4,6 +4,7 @@
 import {
   computed,
   inject,
+  mergeProps,
   onUnmounted,
   ref,
   shallowRef,
@@ -57,8 +58,14 @@ export function useControl(props: ControlProps, value: Ref<unknown>, options: Op
   watch(
     [value, el, () => props.schema, () => props.required],
     async () => {
+      if (!el.value) return
       const current = ++run
-      const schemaMessage = await validate(props.schema, toRaw(value.value))
+      let schemaMessage: string | undefined
+      try {
+        schemaMessage = await validate(props.schema, toRaw(value.value))
+      } catch {
+        schemaMessage = undefined
+      }
       const target = el.value
       if (current !== run || !target) return
       const requiredMessage =
@@ -103,7 +110,10 @@ export function useControl(props: ControlProps, value: Ref<unknown>, options: Op
   const boxAttrs = computed(() => ({
     class: [attrs.class, toneClasses(props), { small: props.small }],
     style: attrs.style,
-    onFocusout: () => (touched.value = true),
+    onFocusout: (event: FocusEvent) => {
+      if ((event.currentTarget as HTMLElement | null)?.contains(event.relatedTarget as Node | null)) return
+      touched.value = true
+    },
     onInvalidCapture: (event: Event) => {
       touched.value = true
       onInvalid(event)
@@ -114,7 +124,7 @@ export function useControl(props: ControlProps, value: Ref<unknown>, options: Op
   const controlAttrs = computed(() => {
     const suggestions = field?.suggestions.value
     const { class: _class, style: _style, ...rest } = attrs
-    return {
+    const base = {
       ...rest,
       id: id.value,
       required: options.customRequired ? undefined : props.required,
@@ -122,16 +132,16 @@ export function useControl(props: ControlProps, value: Ref<unknown>, options: Op
       'aria-describedby': describedBy.value,
       'aria-invalid': invalid.value || undefined,
       'aria-required': options.customRequired && props.required ? true : undefined,
-      ...(options.suggest &&
-        suggestions && {
-          role: 'combobox',
-          'aria-autocomplete': 'list' as const,
-          'aria-expanded': suggestions.open.value,
-          'aria-controls': suggestions.listId,
-          'aria-activedescendant': suggestions.activeId.value,
-          onKeydown: suggestions.onKeydown,
-        }),
     }
+    if (!options.suggest || !suggestions) return base
+    return mergeProps(base, {
+      role: 'combobox',
+      'aria-autocomplete': 'list' as const,
+      'aria-expanded': suggestions.open.value,
+      'aria-controls': suggestions.listId,
+      'aria-activedescendant': suggestions.activeId.value,
+      onKeydown: suggestions.onKeydown,
+    })
   })
 
   return { field, id, el, box, touched, valid, invalid, describedBy, boxAttrs, controlAttrs }

@@ -29,7 +29,7 @@ const value = defineModel<V | V[] | null>({ default: null })
 
 const items = computed(() => normalizeOptions<V>(props.options))
 const selected = computed<V[]>(() =>
-  props.multiple ? (Array.isArray(value.value) ? value.value : []) : value.value === null ? [] : [value.value as V],
+  props.multiple ? (Array.isArray(value.value) ? value.value : []) : value.value == null ? [] : [value.value as V],
 )
 
 // Checkboxes have no group `required`: handled by the control.
@@ -45,7 +45,11 @@ const groupAttrs = computed(() => {
   return rest
 })
 
-// The first input carries the group's validity.
+// The first enabled input carries the group's validity.
+const validityIndex = computed(() => {
+  const i = items.value.findIndex((o) => !o.disabled)
+  return i === -1 ? 0 : i
+})
 const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = node as HTMLInputElement | null)
 
 // Values that aren't strings or numbers are submitted as their index.
@@ -65,16 +69,16 @@ function select(v: V, checked: boolean) {
         class="toggle-input"
         :class="{ stretch }"
         :role="multiple ? 'group' : 'radiogroup'"
-        :aria-labelledby="field?.labelId"
+        :aria-labelledby="field?.labelId.value"
         v-bind="groupAttrs"
         :aria-required="required || undefined"
       >
         <label v-for="(o, i) in items" :key="i" class="toggle-input_option" :class="{ disabled: o.disabled }">
           <input
-            :ref="i === 0 ? setEl : undefined"
+            :ref="i === validityIndex ? setEl : undefined"
             class="toggle-input_control"
             :type="multiple ? 'checkbox' : 'radio'"
-            :name="name ?? id"
+            :name="multiple ? name : (name ?? id)"
             :value="domValue(o.value, i)"
             :checked="selected.includes(o.value)"
             :required="!multiple && required"

@@ -34,7 +34,12 @@ const chat = inject(chatKey, null)
 const named = computed(() => !!props.author && (!props.own || !!chat?.feed.value))
 const showAvatar = computed(() => named.value && props.avatar !== false)
 const showMeta = computed(() => !props.continued && (named.value || !!props.time))
-const typingText = computed(() => props.typingLabel.replace('{author}', props.author ?? ''))
+const typingText = computed(() =>
+  props.typingLabel
+    .replace('{author}', props.author ?? '')
+    .replace(/\s+/g, ' ')
+    .trim(),
+)
 </script>
 
 <template>

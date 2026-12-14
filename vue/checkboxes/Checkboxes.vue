@@ -28,7 +28,12 @@ const groupAttrs = computed(() => {
   return rest
 })
 
-// The first checkbox carries the group's validity.
+// The first enabled checkbox carries the group's validity (disabled inputs are
+// barred from HTML constraint validation).
+const validityIndex = computed(() => {
+  const i = items.value.findIndex((o) => !o.disabled)
+  return i === -1 ? 0 : i
+})
 const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = node as HTMLInputElement | null)
 
 // Values that aren't strings or numbers are submitted as their index.
@@ -43,10 +48,16 @@ function toggle(v: V, checked: boolean) {
   <InputBox ref="box" :icon="icon" :valid="valid" :invalid="invalid" :disabled="disabled" bare v-bind="boxAttrs">
     <template v-if="$slots.left" #left><slot name="left" /></template>
     <slot name="main" v-bind="groupAttrs">
-      <div class="checkboxes" :class="{ inline }" role="group" :aria-labelledby="field?.labelId" v-bind="groupAttrs">
+      <div
+        class="checkboxes"
+        :class="{ inline }"
+        role="group"
+        :aria-labelledby="field?.labelId.value"
+        v-bind="groupAttrs"
+      >
         <label v-for="(o, i) in items" :key="i" class="checkboxes_option" :class="{ disabled: o.disabled }">
           <input
-            :ref="i === 0 ? setEl : undefined"
+            :ref="i === validityIndex ? setEl : undefined"
             class="checkboxes_control"
             type="checkbox"
             :name="name"

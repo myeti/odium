@@ -49,7 +49,8 @@ watch(
   () => props.leaving,
   async (leaving) => {
     if (!leaving || !root.value) return
-    await Promise.allSettled(root.value.getAnimations().map((animation) => animation.finished))
+    const animations = root.value.getAnimations?.() ?? []
+    await Promise.allSettled(animations.map((animation) => animation.finished))
     emit('afterLeave')
   },
   { flush: 'post', immediate: true },
