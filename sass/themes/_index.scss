@@ -1,7 +1,9 @@
 @use 'dark';
 @use 'light';
+@use 'presets';
 
 $all: (
   dark: dark.$theme,
   light: light.$theme,
 );
+$presets: presets.$all;

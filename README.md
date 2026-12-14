@@ -105,23 +105,18 @@ from `@odium-ui/vue/<name>` / `@odium-ui/react/<name>`. React components are mar
 ## Make it yours
 
 ```scss
-// Ember: dark orange to forest green (Nebula, cyan to violet, by default)
+// Built-in presets: synth (default), ember, cobalt, aurora, flare, orchid, mono
 @use '@odium-ui/sass' with (
-  $gradient: (
-    from: #ea580c,
-    to: #15803d,
-  ),
-  $brand: #ea580c,
+  $preset: ember,
   $default-theme: auto
 );
 ```
 
-- **One accent gradient** on what matters — the main action, the current
-  item, progress. Nebula, Ember or yours: each theme takes its stops at a
-  fixed lightness, so text on it stays AA. Also settable at runtime with
-  `--od-gradient-from` / `--od-gradient-to`.
-- **One brand color** for the primary (links, focus), derived the same way
-  (`--od-color-brand`).
+- **Seven built-in presets** (`$preset` at compile time, `data-preset` at
+  runtime on `<html>` or any subtree): `synth`, `ember`, `cobalt`, `aurora`,
+  `flare`, `orchid`, and `mono` — or supply your own `$gradient` and `$brand`
+  (`--od-gradient-from` / `--od-gradient-to` / `--od-color-brand`). Each theme
+  derives its stops at a fixed OKLCH lightness, so text stays AA.
 - **Dark, light or auto**, switched with `data-theme` on any element.
 - **Density**: compact (14px) or comfortable (16px), with `data-density`.
   Everything is in `rem`, so the whole UI scales as one.

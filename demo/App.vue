@@ -23,7 +23,7 @@ import SettingsModal from './SettingsModal.vue'
 import { dashboard } from './dashboard'
 import { categories, styleguide } from './styleguide'
 import { version } from '../packages/vue/package.json'
-import { settings } from './settings'
+import { presets, settings } from './settings'
 
 const route = useRoute()
 const title = computed(() => route.meta.title as string | undefined)
@@ -71,14 +71,17 @@ const commands = computed<CommandItem[]>(() => [
     keywords: ['theme', 'dark', 'light'],
     action: () => (settings.theme = settings.theme === 'dark' ? 'light' : 'dark'),
   },
-  {
-    id: 'accent',
-    label: settings.accent === 'nebula' ? 'Ember accent (orange to green)' : 'Nebula accent (cyan to violet)',
-    group: 'Display',
-    icon: Palette,
-    keywords: ['gradient', 'color', 'brand', 'accent'],
-    action: () => (settings.accent = settings.accent === 'nebula' ? 'ember' : 'nebula'),
-  },
+  ...presets
+    .filter((p) => p.id !== settings.preset)
+    .map((p) => ({
+      id: `preset-${p.id}`,
+      label: `${p.label} preset`,
+      description: p.description,
+      group: 'Display',
+      icon: Palette,
+      keywords: ['preset', 'theme', 'gradient', 'color', 'brand', 'accent', p.id],
+      action: () => (settings.preset = p.id),
+    })),
   {
     id: 'direction',
     label: settings.dir === 'ltr' ? 'Right-to-left layout' : 'Left-to-right layout',

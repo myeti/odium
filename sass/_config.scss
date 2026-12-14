@@ -1,4 +1,6 @@
 @use 'sass:list';
+@use 'sass:map';
+@use 'themes/presets';
 
 // Compile-time configuration. Every variable is `!default`, so it can be
 // overridden with `@use '@odium-ui/sass' with (...)`.
@@ -11,22 +13,26 @@ $themes: (dark, light) !default;
 // `light`, both still available under [data-theme].
 $default-theme: dark !default;
 
-// Brand color. Each theme derives its primary color from it at a fixed
-// lightness, so text and controls keep their contrast whatever the hue (and
-// its soft tint and the focus ring from the primary). Also settable at
-// runtime: `--od-color-brand` on :root.
-$brand: #7c5cff !default;
+// Built-in accent preset applied on :root. Sets the default `$brand` and
+// `$gradient` (either can still be overridden explicitly below).
+// Available: synth (cyan → violet), ember (dark orange → forest green),
+// cobalt (royal blue → teal), aurora (emerald → sky), flare (rose → amber),
+// orchid (indigo → fuchsia), mono (monochrome neutral).
+$preset: synth !default;
 
-// The accent gradient: primary buttons, active items, markers, progress
-// fills. Like the brand, each theme takes its stops at a fixed lightness, so
-// text on it stays AA. Presets:
-//   nebula (default)  (from: #06b6d4, to: #8b5cf6)  cyan to violet
-//   ember             (from: #ea580c, to: #059669)  orange to emerald green
-// Also settable at runtime: `--od-gradient-from` / `--od-gradient-to` on :root.
-$gradient: (
-  from: #06b6d4,
-  to: #8b5cf6,
-) !default;
+// Presets emitted as `[data-preset='<name>']` rules for runtime switching on
+// `<html>` or any subtree. Set to `()` to emit none.
+$presets: (synth, ember, cobalt, aurora, flare, orchid, mono) !default;
+
+// Brand color override. When null, comes from `$preset`. Each theme derives its
+// primary color from it at a fixed lightness, so text and controls keep their
+// contrast whatever the hue. Also settable at runtime: `--od-color-brand`.
+$brand: null !default;
+
+// Accent gradient override: `(from: <color>, to: <color>)`. When null, comes
+// from `$preset`. Also settable at runtime: `--od-gradient-from` /
+// `--od-gradient-to`.
+$gradient: null !default;
 
 // The auroras behind the app (body). False: a plain background.
 $backdrop: true !default;
@@ -59,4 +65,14 @@ $font-scale: () !default;
   @error 'odium: $default-theme `auto` needs both `dark` and `light` in $themes.';
 } @else if $default-theme != auto and not list.index($themes, $default-theme) {
   @error 'odium: $default-theme `#{$default-theme}` is not in $themes `#{$themes}`.';
+}
+
+@if not map.has-key(presets.$all, $preset) {
+  @error 'odium: unknown $preset `#{$preset}`. Available: #{map.keys(presets.$all)}.';
+}
+
+@each $name in $presets {
+  @if not map.has-key(presets.$all, $name) {
+    @error 'odium: unknown preset `#{$name}` in $presets. Available: #{map.keys(presets.$all)}.';
+  }
 }

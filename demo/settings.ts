@@ -1,13 +1,26 @@
 // Demo display settings, applied to <html> and remembered per viewer.
 import { reactive, watchEffect } from 'vue'
 
+export const presets = [
+  { id: 'synth', label: 'Synth', description: 'Cyan to violet' },
+  { id: 'ember', label: 'Ember', description: 'Dark orange to forest green' },
+  { id: 'cobalt', label: 'Cobalt', description: 'Royal blue to teal' },
+  { id: 'aurora', label: 'Aurora', description: 'Emerald to sky' },
+  { id: 'flare', label: 'Flare', description: 'Rose to amber' },
+  { id: 'orchid', label: 'Orchid', description: 'Indigo to fuchsia' },
+  { id: 'mono', label: 'Mono', description: 'Monochrome neutral' },
+] as const
+
+export type PresetId = (typeof presets)[number]['id']
+const presetIds = presets.map((p) => p.id) as readonly PresetId[]
+
 export type Settings = {
   theme: 'dark' | 'light'
   dir: 'ltr' | 'rtl'
   density: 'compact' | 'comfortable'
   attached: boolean
-  // The accent gradient (and brand color) preset.
-  accent: 'nebula' | 'ember'
+  // Built-in accent preset (`data-preset` on <html>).
+  preset: PresetId
   // Where the app's Toaster shows toasts (changed on the Toast showcase).
   toastPlacement: 'top-end' | 'bottom-end' | 'top-center' | 'bottom-center'
 }
@@ -18,31 +31,40 @@ const defaults: Settings = {
   dir: 'ltr',
   density: 'compact',
   attached: false,
-  accent: 'nebula',
+  preset: 'synth',
   toastPlacement: 'top-end',
+}
+
+function normalizePreset(value: unknown): PresetId | undefined {
+  if (value === 'nebula') return 'synth'
+  return typeof value === 'string' && (presetIds as readonly string[]).includes(value) ? (value as PresetId) : undefined
 }
 
 function stored(): Partial<Settings> {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? '{}')
+    const raw = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, unknown>
+    const preset = normalizePreset(raw.preset ?? raw.accent)
+    const { accent: _legacy, ...rest } = raw
+    return { ...(rest as Partial<Settings>), ...(preset && { preset }) }
   } catch {
     return {}
   }
 }
 
 // Display settings from the URL win, so a link (or a screenshot tool) can
-// show a given look: ?theme=light&dir=rtl&density=comfortable&attached=true&accent=ember
+// show a given look: ?theme=light&dir=rtl&density=comfortable&attached=true&preset=ember
 function fromUrl(): Partial<Settings> {
   const params = new URLSearchParams(location.search)
   const pick = <T extends string>(name: string, values: readonly T[]) => {
     const value = params.get(name) as T | null
     return value && values.includes(value) ? { [name]: value } : {}
   }
+  const preset = normalizePreset(params.get('preset') ?? params.get('accent'))
   return {
     ...pick('theme', ['dark', 'light']),
     ...pick('dir', ['ltr', 'rtl']),
     ...pick('density', ['compact', 'comfortable']),
-    ...pick('accent', ['nebula', 'ember']),
+    ...(preset && { preset }),
     ...(params.has('attached') && { attached: params.get('attached') !== 'false' }),
   }
 }
@@ -53,22 +75,12 @@ function load(): Settings {
 
 export const settings = reactive<Settings>(load())
 
-// The library's presets (sass/_config.scss): the gradient's stops and the
-// brand color, set at runtime on :root.
-export const accents = {
-  nebula: { from: '#06b6d4', to: '#8b5cf6', brand: '#7c5cff' },
-  ember: { from: '#ea580c', to: '#059669', brand: '#d97706' },
-} as const
-
 watchEffect(() => {
   const root = document.documentElement
   root.dataset.theme = settings.theme
   root.dir = settings.dir
   root.dataset.density = settings.density
-  const accent = accents[settings.accent] ?? accents.nebula
-  root.style.setProperty('--od-gradient-from', accent.from)
-  root.style.setProperty('--od-gradient-to', accent.to)
-  root.style.setProperty('--od-color-brand', accent.brand)
+  root.dataset.preset = normalizePreset(settings.preset) ?? defaults.preset
   try {
     localStorage.setItem(key, JSON.stringify(settings))
   } catch {

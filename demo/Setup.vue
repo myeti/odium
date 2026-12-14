@@ -15,7 +15,7 @@ const install = {
 
 const scss = `// styles.scss — the whole library, configured
 @use '@odium-ui/sass' with (
-  $gradient: (from: #06b6d4, to: #8b5cf6),
+  $preset: synth,
   $default-theme: auto
 );`
 
@@ -161,9 +161,11 @@ const tools = `// Your own styles, with Odium UI's tools
     <section class="stack">
       <Heading flush title="Make it yours" subtitle="Options at compile time, tokens at runtime." />
       <DescriptionList inline divided>
-        <DescriptionItem label="Accent">
-          <code>$gradient</code> and <code>$brand</code>, or <code>--od-gradient-from</code> /
-          <code>--od-gradient-to</code> and <code>--od-color-brand</code> at runtime.
+        <DescriptionItem label="Presets & accent">
+          <code>$preset</code> (<code>synth</code>, <code>ember</code>, <code>cobalt</code>, <code>aurora</code>,
+          <code>flare</code>, <code>orchid</code>, <code>mono</code>) or <code>data-preset</code> on
+          <code>&lt;html&gt;</code>; customize with <code>$gradient</code> and <code>$brand</code> (or
+          <code>--od-gradient-from</code> / <code>--od-gradient-to</code> and <code>--od-color-brand</code>).
         </DescriptionItem>
         <DescriptionItem label="Themes">
           Dark by default, light, or <code>auto</code> to follow the system; <code>data-theme</code> on

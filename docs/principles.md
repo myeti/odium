@@ -82,11 +82,11 @@ without offset, for selected items.
 | Status   | `success`, `warning`, `danger`, `danger-soft`               | States only, always with an icon or a label                                                                        |
 | Data     | `chart-1` … `chart-6`                                       | Categorical series — cyan, violet, lime, magenta, amber, azure — validated for color-vision deficiencies, in order |
 
-The **brand color** (`$brand`, or `--od-color-brand` at runtime) sets the
-primary of both themes, and the **accent gradient** (`$gradient`: Nebula,
-cyan to violet, or Ember, dark orange to forest green) its two stops — each
-at a fixed lightness, so any hue keeps every pairing AA. See
-[Theming](./theming.md).
+Seven built-in **presets** (`$preset`, or `data-preset` at runtime — `synth`,
+`ember`, `cobalt`, `aurora`, `flare`, `orchid`, `mono`) pair a **brand color**
+(`$brand`, or `--od-color-brand`) and an **accent gradient** (`$gradient`, or
+`--od-gradient-from` / `--od-gradient-to`) — each derived at a fixed OKLCH
+lightness, so any hue keeps every pairing AA. See [Theming](./theming.md).
 
 Tones reuse these colors everywhere the same way: a style (`main`, `danger`,
 `warn`, `success`, `invert`) and an appearance (default, `soft`, `plain`).

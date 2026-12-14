@@ -1,5 +1,6 @@
 // Emits top-level CSS custom properties (--od-*).
 
+@use 'sass:list';
 @use 'sass:map';
 @use '../config';
 @use '../tokens';
@@ -16,6 +17,7 @@
 
   color-scheme: map.get($theme, scheme);
 
+  @include -vars(accent, map.get($theme, accent));
   @include -vars(color, map.get($theme, colors));
   @include -vars(shadow, map.get($theme, shadows));
   @include -vars(tint, map.get($theme, tints));
@@ -24,10 +26,38 @@
   @include -vars(neon, map.get($theme, neon));
 }
 
+// Re-derives the accent tokens from `--od-color-brand` and `--od-gradient-*`
+// using the current theme's OKLCH lightness/chroma parameters, so
+// `[data-preset]` works on `<html>` as well as any nested subtree.
+@mixin -derive-accent {
+  --od-color-primary: oklch(from var(--od-color-brand) var(--od-accent-primary-l) min(c, var(--od-accent-primary-c)) h);
+  --od-color-primary-soft: oklch(from var(--od-color-primary) l c h / var(--od-accent-primary-soft-a));
+  --od-color-focus: var(--od-color-primary);
+  --od-color-gradient-from: oklch(
+    from var(--od-gradient-from) var(--od-accent-gradient-from-l) min(c, var(--od-accent-gradient-from-c)) h
+  );
+  --od-color-gradient-to: oklch(
+    from var(--od-gradient-to) var(--od-accent-gradient-to-l) min(c, var(--od-accent-gradient-to-c)) h
+  );
+  --od-gradient-accent: linear-gradient(in oklch 120deg, var(--od-color-gradient-from), var(--od-color-gradient-to));
+  --od-gradient-soft: linear-gradient(
+    120deg,
+    oklch(from var(--od-color-gradient-from) l c h / var(--od-accent-gradient-soft-a)),
+    oklch(from var(--od-color-gradient-to) l c h / var(--od-accent-gradient-soft-a))
+  );
+}
+
+$active-preset: map.get(themes.$presets, config.$preset);
+$root-brand: if(sass(config.$brand != null): config.$brand; else: map.get($active-preset, brand));
+$root-gradient-from: if(
+  sass(config.$gradient != null): map.get(config.$gradient, from); else: map.get($active-preset, from)
+);
+$root-gradient-to: if(sass(config.$gradient != null): map.get(config.$gradient, to); else: map.get($active-preset, to));
+
 :root {
-  --od-color-brand: #{config.$brand};
-  --od-gradient-from: #{map.get(config.$gradient, from)};
-  --od-gradient-to: #{map.get(config.$gradient, to)};
+  --od-color-brand: #{$root-brand};
+  --od-gradient-from: #{$root-gradient-from};
+  --od-gradient-to: #{$root-gradient-to};
 
   @include -vars(space, tokens.$spacing);
   @include -vars(radius, tokens.$radius);
@@ -64,6 +94,22 @@
 @each $name in config.$themes {
   [data-theme='#{$name}'] {
     @include -theme($name);
+  }
+}
+
+@if list.length(config.$presets) > 0 {
+  [data-preset] {
+    @include -derive-accent;
+  }
+
+  @each $name in config.$presets {
+    $p: map.get(themes.$presets, $name);
+
+    [data-preset='#{$name}'] {
+      --od-color-brand: #{map.get($p, brand)};
+      --od-gradient-from: #{map.get($p, from)};
+      --od-gradient-to: #{map.get($p, to)};
+    }
   }
 }
 

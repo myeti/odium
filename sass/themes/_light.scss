@@ -66,6 +66,18 @@ $theme: (
       linear-gradient(to top, rgb(16 24 40 / 0.02), transparent 50%),
     ),
   ),
+  // OKLCH derivation parameters used by :root, [data-theme], and [data-preset]
+  // so presets stay WCAG AA on any subtree in either theme.
+  accent: (
+    primary-l: 0.5,
+    primary-c: 0.2,
+    primary-soft-a: 0.1,
+    gradient-from-l: 0.535,
+    gradient-from-c: 0.2,
+    gradient-to-l: 0.5,
+    gradient-to-c: 0.2,
+    gradient-soft-a: 0.1,
+  ),
   neon: (
     // No halos on light surfaces: neon only glows in the dark.
     radius: 0rem,

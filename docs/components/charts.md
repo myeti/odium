@@ -57,7 +57,7 @@ their range).
 Series and slices take the theme's categorical palette **in order**:
 `--od-color-chart-1` … `--od-color-chart-6` — cyan, violet, lime, magenta,
 amber, azure, saturated like instrument displays. The first two are the
-Nebula gradient's hues, so a two-series chart echoes the accent. Each theme
+Synth gradient's hues, so a two-series chart echoes the default accent. Each theme
 has its own steps, validated against its surface: all at least 3:1, neighbors
 far apart for color-blind readers (OKLab ΔE ≥ 14 under deuteranopia and
 protanopia) and for everyone (≥ 23).
