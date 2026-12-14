@@ -41,7 +41,7 @@ function signIn() {
       <Field label="Password">
         <SecretInput v-model="password" autocomplete="current-password" required :readonly="loading" />
       </Field>
-      <div class="stack row">
+      <div class="stack row between">
         <CheckboxInput v-model="remember" label="Remember me" />
         <a href="#/magic-link">Forgot password?</a>
       </div>

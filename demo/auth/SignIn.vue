@@ -56,7 +56,7 @@ async function submit() {
         <Field label="Password" :error="failure.errors?.password">
           <SecretInput v-model="password" autocomplete="current-password" required :readonly="loading" />
         </Field>
-        <div class="stack row">
+        <div class="stack row between">
           <CheckboxInput v-model="remember" label="Remember me" :disabled="loading" />
           <RouterLink to="/magic-link">Forgot password?</RouterLink>
         </div>

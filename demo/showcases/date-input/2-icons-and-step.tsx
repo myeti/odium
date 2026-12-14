@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarDays, Clock } from 'lucide-react'
+import { Flag, Sun } from 'lucide-react'
 import { DateInput, Field, Grid, GridItem } from '@odium-ui/react'
 
 export default function IconsAndStep() {
@@ -10,7 +10,7 @@ export default function IconsAndStep() {
     <Grid cols={2}>
       <GridItem>
         <Field label="Start date">
-          <DateInput value={start} onChange={setStart} name="start" icon={<CalendarDays />} />
+          <DateInput value={start} onChange={setStart} name="start" icon={<Flag />} />
         </Field>
       </GridItem>
       <GridItem>
@@ -21,7 +21,7 @@ export default function IconsAndStep() {
             name="opening"
             type="time"
             step="900"
-            left={<Clock size={16} />}
+            left={<Sun size={16} />}
           />
         </Field>
       </GridItem>

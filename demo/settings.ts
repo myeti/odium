@@ -57,7 +57,7 @@ export const settings = reactive<Settings>(load())
 // brand color, set at runtime on :root.
 export const accents = {
   nebula: { from: '#06b6d4', to: '#8b5cf6', brand: '#7c5cff' },
-  ember: { from: '#ea580c', to: '#15803d', brand: '#ea580c' },
+  ember: { from: '#ea580c', to: '#059669', brand: '#d97706' },
 } as const
 
 watchEffect(() => {

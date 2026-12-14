@@ -392,7 +392,7 @@ function send() {
     </GridItem>
 
     <!-- The messages of the view -->
-    <GridItem :span-cols="selected ? 5 : 8" :span-cols-large="4">
+    <GridItem :span-cols="selected ? 5 : 8" :span-cols-large="5">
       <Panel id="messages" :title="viewName" :subtitle="summary" fit scroll>
         <template #header>
           <Toolbar label="Search and filter" small>
@@ -460,7 +460,7 @@ function send() {
     </GridItem>
 
     <!-- The selected message -->
-    <GridItem :span-cols="selected ? 7 : 0" :span-cols-large="6">
+    <GridItem :span-cols="selected ? 7 : 0" :span-cols-large="5">
       <Panel
         v-if="selected"
         id="message"
@@ -626,7 +626,7 @@ function send() {
         </div>
       </Panel>
 
-      <Panel v-else id="message" key="none">
+      <Panel v-else id="message" key="none" fill>
         <EmptyState
           :icon="MailIcon"
           title="No message selected"

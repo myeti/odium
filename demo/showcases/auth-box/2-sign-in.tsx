@@ -43,7 +43,7 @@ export default function SignIn() {
             readOnly={loading}
           />
         </Field>
-        <div className="stack row">
+        <div className="stack row between">
           <CheckboxInput value={remember} onChange={setRemember} label="Remember me" />
           <a href="#/magic-link">Forgot password?</a>
         </div>

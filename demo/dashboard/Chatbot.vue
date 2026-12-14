@@ -8,6 +8,7 @@ import { useRoute } from 'vue-router'
 import { Hash, Maximize2, PictureInPicture2, Users } from '@lucide/vue'
 import {
   Avatar,
+  Badge,
   Button,
   Chat,
   ChatComposer,
@@ -86,10 +87,13 @@ function send(text: string) {
             :key="channel.id"
             :icon="Hash"
             :title="channel.name"
-            :meta="channel.unread ? String(channel.unread) : undefined"
             :selected="channel.id === current.id"
             :to="{ query: { c: channel.id } }"
-          />
+          >
+            <template v-if="channel.unread" #actions>
+              <Badge main :count="channel.unread" hidden-text="unread" />
+            </template>
+          </ListItem>
         </List>
         <p class="divider">Direct messages</p>
         <List interactive compact>
@@ -99,10 +103,13 @@ function send(text: string) {
             avatar
             :title="direct.name"
             :subtitle="direct.topic"
-            :meta="direct.unread ? String(direct.unread) : undefined"
             :selected="direct.id === current.id"
             :to="{ query: { c: direct.id } }"
-          />
+          >
+            <template v-if="direct.unread" #actions>
+              <Badge main :count="direct.unread" hidden-text="unread" />
+            </template>
+          </ListItem>
         </List>
       </Panel>
     </GridItem>

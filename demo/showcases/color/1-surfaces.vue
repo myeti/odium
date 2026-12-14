@@ -29,7 +29,11 @@ const values = useTokens(colors.map((color) => `color-${color.name}`))
           <!-- A swatch: an avatar painted with the token. -->
           <span
             class="avatar square"
-            :style="{ '--od-avatar-bg': `var(--od-color-${color.name})` }"
+            :style="{
+              '--od-avatar-bg': `var(--od-color-${color.name})`,
+              boxShadow:
+                'inset 0 0 0 var(--od-border-width-thin) color-mix(in srgb, var(--od-color-text) 22%, transparent)',
+            }"
             aria-hidden="true"
           />
           <code>{{ color.name }}</code>

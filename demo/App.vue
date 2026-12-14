@@ -121,7 +121,13 @@ const commands = computed<CommandItem[]>(() => [
         </NavGroup>
         <!-- A category per entry, opening on its components' pages. -->
         <NavGroup label="Styleguide">
-          <NavItem v-for="category in categories" :key="category.name" :title="category.title" :icon="category.icon">
+          <NavItem
+            v-for="category in categories"
+            :key="category.name"
+            :title="category.title"
+            :icon="category.icon"
+            :active="route.path === `/styleguide/${category.name}`"
+          >
             <NavItem
               v-for="component in category.components"
               :key="component.name"
