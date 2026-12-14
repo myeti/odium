@@ -2,18 +2,17 @@
 
 Top-level CSS custom properties, defined on `:root`.
 
-> Values are placeholders until the design reference is finalized.
-
 All sizes are in `rem`, with a 14px root — see
 [responsive.md](./responsive.md#root-font-size).
 
 | Group        | Variables                                                                                                                                                                                                                    | Source                         |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Gradient     | `--od-gradient-{from,to}` (the stops' source, `$gradient`), `--od-color-gradient-{from,to}` (per theme), `--od-gradient-{accent,soft,backdrop}`                                                                              | `sass/themes/_<theme>.scss`    |
+| Gradient     | `--od-gradient-{from,to}` (the stops' source, `$gradient`), `--od-color-gradient-{from,to}` (per theme), `--od-gradient-{accent,soft,backdrop,surface}`                                                                      | `sass/themes/_<theme>.scss`    |
 | Brand        | `--od-color-brand` — the accent's source (`$brand`); see [theming](./theming.md#brand-color)                                                                                                                                 | `sass/_config.scss`            |
 | Colors       | `--od-color-{bg,surface,surface-raised,surface-hover,glass,glass-raised,field,border,border-strong,text,text-muted,primary,primary-soft,focus,gradient-from,gradient-to,success,warning,danger,danger-soft,chart-1…chart-6}` | `sass/themes/_<theme>.scss`    |
 | Shadows      | `--od-shadow-{s,m,l}`, `--od-shadow-s-center` (no offset), `--od-shadow-bar` (below a sticky bar), `--od-shadow-edge` (lit top edge), `--od-shadow-highlight` (lit edge on solid fills), `--od-shadow-glow` (accent halo)    | `sass/themes/_<theme>.scss`    |
-| Charts       | `--od-chart-glow` — glow radius of lines and points (dark theme only)                                                                                                                                                        | `sass/themes/_<theme>.scss`    |
+| Neon         | `--od-neon-radius` — halo radius of lit elements (dark theme; `0rem` in light)                                                                                                                                               | `sass/themes/_<theme>.scss`    |
+| Charts       | `--od-chart-glow` — glow radius of lines and points (dark theme; `0rem` in light)                                                                                                                                            | `sass/themes/_<theme>.scss`    |
 | Tints        | `--od-tint-{base,hover,active}` — share of a color in tinted backgrounds                                                                                                                                                     | `sass/themes/_<theme>.scss`    |
 | Spacing      | `--od-space-{xxs,xs,s,m,l,xl,xxl}`                                                                                                                                                                                           | `sass/tokens/_spacing.scss`    |
 | Radius       | `--od-radius-{none,s,m,l,full}`                                                                                                                                                                                              | `sass/tokens/_radius.scss`     |

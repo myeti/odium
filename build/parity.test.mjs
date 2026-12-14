@@ -14,8 +14,9 @@ import { renderToString } from '@vue/server-renderer'
 import * as R from '../packages/react/dist/react/index.js'
 import * as V from '../packages/vue/dist/vue/index.js'
 
-// Attributes holding generated ids (or framework-specific bookkeeping).
-const ignored = new Set([
+// Attributes holding generated ids: normalize their values rather than dropping
+// them, so missing ARIA / linking attributes in either framework are caught.
+const idAttrs = new Set([
   'id',
   'for',
   'name',
@@ -28,8 +29,9 @@ const ignored = new Set([
   'list',
   'form',
   'headers',
-  'data-v-app',
 ])
+
+const ignored = new Set(['data-v-app'])
 
 function normalizeTag(tag) {
   const match = tag.match(/^<([a-zA-Z][\w-]*)([\s\S]*?)(\/?)>$/)
@@ -41,6 +43,10 @@ function normalizeTag(tag) {
     if (ignored.has(k)) continue
     // Vue writes an empty `style` attribute when there's no style.
     if (k === 'style' && value === '') continue
+    if (idAttrs.has(k)) {
+      if (value !== '') attrs.push(`${k}="__id__"`)
+      continue
+    }
     // React writes `inputMode`, `tabIndex`…; Vue writes `value` for `value=""`.
     attrs.push(value === '' ? k : `${k}="${value.replace(/;\s*$/, '').replace(/:\s*/g, ':').replace(/;\s*/g, ';')}"`)
   }
@@ -516,6 +522,123 @@ const cases = [
     'Page (auth)',
     () => react(R.Page, { layout: 'auth', footer: 'F' }, 'Box'),
     () => vue(V.Page, { layout: 'auth' }, { default: () => 'Box', footer: () => 'F' }),
+  ],
+  [
+    'AlertDialog',
+    () => react(R.AlertDialog, { title: 'Notice', message: 'Saved', success: true }),
+    () => vue(V.AlertDialog, { title: 'Notice', message: 'Saved', success: true }),
+  ],
+  [
+    'CheckboxInput',
+    () => react(R.CheckboxInput, { label: 'Accept', defaultValue: true }),
+    () => vue(V.CheckboxInput, { label: 'Accept', modelValue: true }),
+  ],
+  [
+    'SwitchInput',
+    () => react(R.SwitchInput, { label: 'Alerts', defaultValue: true }),
+    () => vue(V.SwitchInput, { label: 'Alerts', modelValue: true }),
+  ],
+  [
+    'DateInput',
+    () => react(R.DateInput, { type: 'date', defaultValue: '2026-12-14' }),
+    () => vue(V.DateInput, { type: 'date', modelValue: '2026-12-14' }),
+  ],
+  [
+    'SecretInput',
+    () => react(R.SecretInput, { defaultValue: 'secret' }),
+    () => vue(V.SecretInput, { modelValue: 'secret' }),
+  ],
+  [
+    'TextInput',
+    () => react(R.TextInput, { rows: 4, defaultValue: 'Hello' }),
+    () => vue(V.TextInput, { rows: 4, modelValue: 'Hello' }),
+  ],
+  [
+    'Radioboxes',
+    () => react(R.Radioboxes, { options: ['a', 'b'], defaultValue: 'a' }),
+    () => vue(V.Radioboxes, { options: ['a', 'b'], modelValue: 'a' }),
+  ],
+  [
+    'RangeInput',
+    () => react(R.RangeInput, { defaultValue: [20, 80] }),
+    () => vue(V.RangeInput, { modelValue: [20, 80] }),
+  ],
+  ['FileInput', () => react(R.FileInput, { accept: '.pdf' }), () => vue(V.FileInput, { accept: '.pdf' })],
+  [
+    'FileDropInput',
+    () => react(R.FileDropInput, { accept: 'image/*', multiple: true }),
+    () => vue(V.FileDropInput, { accept: 'image/*', multiple: true }),
+  ],
+  [
+    'Field + Suggestions',
+    () => react(R.Field, { label: 'City' }, r(R.StringInput, {}), r(R.Suggestions, { items: ['Paris', 'Lyon'] })),
+    () => vue(V.Field, { label: 'City' }, () => [v(V.StringInput, {}), v(V.Suggestions, { items: ['Paris', 'Lyon'] })]),
+  ],
+  [
+    'ColorInput (toned, small)',
+    () => react(R.ColorInput, { defaultValue: '#336699', main: true, small: true }),
+    () => vue(V.ColorInput, { modelValue: '#336699', main: true, small: true }),
+  ],
+  [
+    'DisclosureGroup',
+    () => react(R.DisclosureGroup, { exclusive: true }, r(R.Disclosure, { title: 'Q1' }, 'A1')),
+    () => vue(V.DisclosureGroup, { exclusive: true }, () => v(V.Disclosure, { title: 'Q1' }, () => 'A1')),
+  ],
+  [
+    'Dropdown (label + separator)',
+    () =>
+      react(
+        R.Dropdown,
+        { label: 'More' },
+        r(R.DropdownLabel, {}, 'Actions'),
+        r(R.DropdownItem, {}, 'Edit'),
+        r(R.DropdownSeparator, {}),
+        r(R.DropdownItem, { danger: true }, 'Delete'),
+      ),
+    () =>
+      vue(V.Dropdown, { label: 'More' }, () => [
+        v(V.DropdownLabel, {}, () => 'Actions'),
+        v(V.DropdownItem, {}, () => 'Edit'),
+        v(V.DropdownSeparator, {}),
+        v(V.DropdownItem, { danger: true }, () => 'Delete'),
+      ]),
+  ],
+  [
+    'MediaCard',
+    () => react(R.MediaCard, { src: '/cover.png', alt: 'Cover', title: 'T', description: 'D' }),
+    () => vue(V.MediaCard, { src: '/cover.png', alt: 'Cover', title: 'T', description: 'D' }),
+  ],
+  [
+    'ProfileCard',
+    () =>
+      react(R.ProfileCard, {
+        name: 'Ada Lovelace',
+        role: 'Engineer',
+        stats: [{ label: 'Projects', value: '12' }],
+      }),
+    () =>
+      vue(V.ProfileCard, {
+        name: 'Ada Lovelace',
+        role: 'Engineer',
+        stats: [{ label: 'Projects', value: '12' }],
+      }),
+  ],
+  [
+    'PieChart',
+    () =>
+      react(R.PieChart, {
+        items: [
+          { label: 'A', value: 2 },
+          { label: 'B', value: 3 },
+        ],
+      }),
+    () =>
+      vue(V.PieChart, {
+        items: [
+          { label: 'A', value: 2 },
+          { label: 'B', value: 3 },
+        ],
+      }),
   ],
 ]
 

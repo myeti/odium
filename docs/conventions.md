@@ -121,24 +121,23 @@ overriding a component never requires `!important`.
 
 Each component `<name>` (kebab-case) exists in four places:
 
-| Layer | Path                                   |
-| ----- | -------------------------------------- |
-| SCSS  | `sass/components/_<name>.scss`         |
-| Vue   | `vue/<name>/<Name>.vue` + `index.ts`   |
-| React | `react/<name>/<Name>.tsx` + `index.ts` |
-| Docs  | `docs/components/<name>.md`            |
-| Demo  | `demo/showcases/<page>/<name>.vue`     |
+| Layer | Path                                      |
+| ----- | ----------------------------------------- |
+| SCSS  | `sass/components/_<name>.scss`            |
+| Vue   | `vue/<name>/<Name>.vue` + `index.ts`      |
+| React | `react/<name>/<Name>.tsx` + `index.ts`    |
+| Docs  | `docs/components/<name>.md`               |
+| Demo  | `demo/showcases/<name>/<n>-<example>.vue` |
 
 and is registered in `sass/components/_index.scss`, `vue/index.ts`,
-`react/index.ts` and `docs/components/README.md`.
+`react/index.ts`, `docs/components/README.md`, and `demo/styleguide.ts`.
 
 `vue/<name>/index.ts` and `react/<name>/index.ts` export the component both
 as default and named, so `@odium-ui/vue/<name>` and `@odium-ui/vue` both work.
 
 Child components (e.g. `NavItem`) get their own folder like any other. A demo
-showcase can cover a component and its children together; `<page>` is the demo
-page it appears on (e.g. `form`), declared in `demo/pages.ts` with its section
-order.
+showcase can cover a component and its children together; its category and
+examples are declared in `demo/styleguide.ts`.
 
 Framework-specific internals shared by several components (e.g. the link
 renderer) live in `vue/_internal/` and `react/_internal/`. Folders starting
