@@ -7,10 +7,18 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
-Authentication, reworked into building blocks.
+## [0.6.0] — 2026-12-14
+
+Chat, built-in accent presets, authentication reworked into building blocks, and
+a library-wide quality pass.
 
 ### Added
 
+- **Presets**: seven built-in accent presets — `synth` (default), `ember`,
+  `cobalt`, `aurora`, `flare`, `orchid` and `mono` — selectable at compile time
+  (`$preset`, `$presets`) and at runtime via `data-preset="<name>"` on `<html>`
+  or any nested subtree, orthogonal to `data-theme="dark|light"`. Explicit
+  `$brand` and `$gradient` overrides still take precedence.
 - **Chat**: `Chat`, a conversation window — header, a log that follows the
   newest message, the composer — embedded (`height`, `fill`) or floating at
   the corner of the screen (`pip`, opened by a `.chat-launcher` button);
@@ -25,17 +33,22 @@ Authentication, reworked into building blocks.
 - **Panel**: `fit`, a body without padding — a List, a Table or a Chat reaches
   the panel's edges.
 - **Text**: modifiers for the whole type scale (`.xxsmall` to `.xxlarge`),
-  weights (`.medium`, `.bold`), faces (`.display`, `.mono`, `.label`) and
-  `.tight`.
+  weights (`.medium`, `.bold`), faces (`.display`, `.mono`, `.label`),
+  `.tight` and `.center`.
 - **Heading**: `flush`, no room of its own around it.
 - **Divider**: a CSS element — `<hr class="divider">`, or a text between two
   rules, `<p class="divider">or</p>`.
-- **Text**: a `.center` modifier.
+- **Types**: `@odium-ui/vue` and `@odium-ui/react` now export their component
+  prop types and shared utility types.
+- **Testing & CI**: unit tests for `utils/` and Sass presets, 85/85 Vue ↔ React
+  parity tests with ARIA checks, and a GitHub Actions CI workflow.
 - The demo, now titled **Odium UI**, has a **Setup** page: what the library is,
   then install, styles, fonts, a first page in Vue, React or HTML, theming;
-  a **Team chat** page (channels, direct messages, and an assistant that answers) and an **Emails** page (a webmail: three panes on large screens, the list with the folders or the message below). It has
-  no CSS of its own at all: no stylesheet, no inline style but the library's
-  documented custom properties.
+  a **Team chat** page (channels, direct messages, and an assistant that
+  answers), an **Emails** page (a webmail: three panes on large screens, the
+  list with the folders or the message below), and a live **Color → Presets**
+  showcase. It has no CSS of its own at all: no stylesheet, no inline style
+  but the library's documented custom properties.
 - Styleguide: every example's code in **Vue, React and HTML / CSS**, showing
   only its implementation — no metadata, no demo controls or notes.
 
@@ -56,6 +69,15 @@ Authentication, reworked into building blocks.
 - **ColumnChart**: columns are capsules, both ends fully round; a stack is one
   capsule, its segments touching (no more gaps). No line along the plot's
   bottom edge. The dark theme's glow now takes each column's series color.
+- **Visual polish**: calmer active states on `Tabs` and `ToggleInput`, refined
+  `CodeBlock`, `Table`, `Panel`, `MainMenu`, `MetricCard`, `DonutChart`,
+  `Loader`, `Field` and `Stack` spacing, and registered `@property`
+  declarations for smooth custom-property transitions.
+- **Packages**: widened peer dependency ranges (`vue` `^3.5.0`, `vue-router`
+  `^4.0.0 || ^5.0.0`, `react` `^19.0.0`) and cleaned the full `dist/` directory
+  before Vue and React builds.
+- **Demo**: settings modal and command palette now switch across all seven
+  built-in presets (migrating `?accent=nebula` to `synth`).
 
 ### Removed
 
@@ -64,6 +86,17 @@ Authentication, reworked into building blocks.
 
 ### Fixed
 
+- **Sass**: fixed `PricingCard` featured gradient border, light-theme `calc()`
+  token resolution, WCAG AA contrast and `forced-colors` rules, and layout edge
+  cases across `MainMenu`, `Tabs`, `Table`, `Panel`, `DonutChart`,
+  `AvatarGroup`, `ListItem`, `EmptyState`, `Divider` and `ColorInput`.
+- **Vue**: fixed `useControl` focus and keyboard handling, group validation
+  (`Checkboxes`, `Radioboxes`, `ToggleInput`), `NavItem` active/sub-item
+  behavior, and edge cases in `Popover`, `Tooltip`, `Tabs` and `Combobox`.
+- **React**: fixed `Popover` double-mount under StrictMode, prop overwrites,
+  ref forwarding, hook stability and Vue ↔ React markup parity.
+- **Utils**: fixed chart geometry, floating anchor viewport clamping and store
+  subscription leaks.
 - **Grid**: a filled Grid stretched every stacked row to the tallest on
   phones; its rows share the height from `tablet` up only.
 - **Table**: a sticky header had a background whenever its rows fit (nothing
@@ -247,7 +280,8 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/myeti/odium/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/myeti/odium/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/myeti/odium/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/myeti/odium/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/myeti/odium/compare/v0.2.0...v0.3.0
