@@ -1,12 +1,13 @@
-import { useEffect, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useEffect, type ComponentPropsWithRef, type ReactNode, type Ref } from 'react'
 import { cx, setFiles } from '../../utils'
 import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange' | 'placeholder'
 >
 
@@ -53,10 +54,12 @@ export function FileInput(props: FileInputProps) {
     buttonLabel = 'Browse…',
     clearLabel = 'Clear',
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { id, el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   // Keeps the native input (what the form submits) in sync with a value set
   // from outside, e.g. a reset to [].
@@ -95,7 +98,7 @@ export function FileInput(props: FileInputProps) {
       ) : (
         <>
           <input
-            ref={el as Ref<HTMLInputElement>}
+            ref={setEl}
             className="file-input_control"
             type="file"
             onChange={(e) => setValue(Array.from(e.target.files ?? []))}

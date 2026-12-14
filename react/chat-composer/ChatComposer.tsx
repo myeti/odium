@@ -2,12 +2,12 @@
 // (attach…), the send button. Enter sends, Shift+Enter is a new line; the
 // text is trimmed, sent with `onSend`, then cleared.
 import {
-  useEffect,
+  useLayoutEffect,
   useRef,
   type ComponentPropsWithRef,
-  type FormEvent,
   type KeyboardEvent,
   type ReactNode,
+  type SubmitEvent,
 } from 'react'
 import { autosize, cx, isSendKey } from '../../utils'
 import { Icon } from '../_internal/Icon'
@@ -38,12 +38,13 @@ export function ChatComposer({
   disabled,
   tools,
   className,
+  onSubmit: onSubmitProp,
   ...props
 }: ChatComposerProps) {
   const [text, setText] = useControllable(valueProp, defaultValue, onChange)
   const input = useRef<HTMLTextAreaElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (input.current) autosize(input.current)
   }, [text])
 
@@ -55,7 +56,9 @@ export function ChatComposer({
     input.current?.focus()
   }
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    onSubmitProp?.(event)
+    if (event.defaultPrevented) return
     event.preventDefault()
     send()
   }
@@ -67,7 +70,7 @@ export function ChatComposer({
   }
 
   return (
-    <form className={cx('chat-composer', disabled && 'disabled', className)} onSubmit={onSubmit} {...props}>
+    <form className={cx('chat-composer', disabled && 'disabled', className)} {...props} onSubmit={onSubmit}>
       {tools && <div className="chat-composer_tools">{tools}</div>}
       <textarea
         ref={input}

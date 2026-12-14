@@ -1,11 +1,12 @@
-import { useLayoutEffect, type CSSProperties, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react'
+import { useLayoutEffect, type ComponentPropsWithRef, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { autosize } from '../../utils'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  ComponentPropsWithRef<'textarea'>,
   keyof ControlProps | 'value' | 'defaultValue' | 'onChange' | 'rows'
 >
 
@@ -48,10 +49,12 @@ export function TextInput(props: TextInputProps) {
     rows = 3,
     maxRows,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLTextAreaElement>, ref)
 
   // Fallback for browsers without `field-sizing: content` (no-op elsewhere).
   useLayoutEffect(() => {
@@ -64,7 +67,7 @@ export function TextInput(props: TextInputProps) {
         renderMain(controlProps)
       ) : (
         <textarea
-          ref={el as Ref<HTMLTextAreaElement>}
+          ref={setEl}
           className="input_control text-input_control"
           style={{ '--od-text-input-rows': rows, '--od-text-input-max-rows': maxRows } as CSSProperties}
           value={value}

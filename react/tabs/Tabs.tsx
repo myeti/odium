@@ -67,8 +67,9 @@ export function Tabs({
   // added later still lands in place.
   const tabs = useMemo(() => [...entries].sort(byDocumentOrder), [entries])
   // Before the tabs register (server rendering, first render), trust the given
-  // value so its panel renders right away, as in Vue.
-  const active = tabs.length === 0 || tabs.some((t) => t.name === model) ? model : tabs.find((t) => !t.disabled)?.name
+  // value so its panel renders right away, as in Vue. Ignore disabled tabs.
+  const active =
+    tabs.length === 0 || tabs.some((t) => t.name === model && !t.disabled) ? model : tabs.find((t) => !t.disabled)?.name
   const context = useMemo(() => ({ active, keepMounted, register }), [active, keepMounted, register])
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

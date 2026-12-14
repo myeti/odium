@@ -4,9 +4,10 @@
 // and puts it next in the Tab order. Kept next to the trigger by
 // utils/anchor, flipped and shifted to stay in view. A non-modal dialog,
 // named by its title.
-import { useEffect, useId, useRef, type ComponentPropsWithoutRef, type ReactNode, type SyntheticEvent } from 'react'
+import { useEffect, useId, useRef, type ComponentPropsWithRef, type ReactNode, type SyntheticEvent } from 'react'
 import { anchor, cx } from '../../utils'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 import { Button } from '../button/Button'
 import { Heading } from '../heading/Heading'
 
@@ -15,9 +16,10 @@ export type PopoverTriggerProps = {
   popoverTarget: string
   'aria-haspopup': 'dialog'
   'aria-controls': string
+  'aria-expanded': boolean
 }
 
-export type PopoverProps = Omit<ComponentPropsWithoutRef<'div'>, 'title' | 'onToggle'> & {
+export type PopoverProps = Omit<ComponentPropsWithRef<'div'>, 'title' | 'onToggle'> & {
   title?: string
   subtitle?: string
   // Custom trigger, receiving the props to spread on it.
@@ -47,19 +49,28 @@ export function Popover({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
+  id: idProp,
+  ref,
   className,
   children,
   ...props
 }: PopoverProps) {
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
-  const id = useId()
+  const autoId = useId()
+  const id = idProp ?? autoId
   const titleId = useId()
   const wrapper = useRef<HTMLSpanElement>(null)
   const panel = useRef<HTMLDivElement>(null)
+  const setPanel = useMergedRef(panel, ref)
   // The trigger is the first element (the default Button otherwise).
   const triggerEl = () => (wrapper.current?.firstElementChild as HTMLElement | null) ?? null
 
-  const triggerProps: PopoverTriggerProps = { popoverTarget: id, 'aria-haspopup': 'dialog', 'aria-controls': id }
+  const triggerProps: PopoverTriggerProps = {
+    popoverTarget: id,
+    'aria-haspopup': 'dialog',
+    'aria-controls': id,
+    'aria-expanded': open,
+  }
 
   // Opened or closed by the state.
   useEffect(() => {
@@ -78,23 +89,25 @@ export function Popover({
   }, [open, placement, align])
 
   // Opened or closed by the browser (trigger, light dismiss, Escape).
-  const onToggle = (event: SyntheticEvent) => setOpen((event.nativeEvent as ToggleEvent).newState === 'open')
+  const onToggle = (event: SyntheticEvent) => {
+    const next = (event.nativeEvent as ToggleEvent).newState === 'open'
+    setOpen(next)
+    // If a controlled parent kept `open` true against light dismiss, re-sync the DOM.
+    const node = panel.current
+    if (openProp && !next && node && !node.matches(':popover-open')) {
+      node.showPopover({ source: triggerEl() ?? undefined })
+    }
+  }
 
   return (
     <>
       <span ref={wrapper} className="popover_trigger">
-        {trigger ? (
-          trigger(triggerProps, open)
-        ) : (
-          <Button {...triggerProps} aria-expanded={open}>
-            {label}
-          </Button>
-        )}
+        {trigger ? trigger(triggerProps, open) : <Button {...triggerProps}>{label}</Button>}
       </span>
       <div
-        id={id}
-        ref={panel}
         {...props}
+        id={id}
+        ref={setPanel}
         popover="auto"
         className={cx('popover', className)}
         role="dialog"

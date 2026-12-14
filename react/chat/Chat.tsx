@@ -2,7 +2,7 @@
 // newest one (unless the reader scrolled up), the composer. Embedded in its
 // container, or floating (`pip`) at the corner of the screen. Messages are
 // bubbles, or a `feed` for conversations between many (Slack, Teams).
-import { useEffect, useRef, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react'
 import { cx, followBottom } from '../../utils'
 import { ChatContext } from './context'
 
@@ -44,6 +44,7 @@ export function Chat({
   ...props
 }: ChatProps) {
   const log = useRef<HTMLDivElement>(null)
+  const context = useMemo(() => ({ feed }), [feed])
   useEffect(() => (log.current ? followBottom(log.current) : undefined), [])
 
   return (
@@ -63,7 +64,7 @@ export function Chat({
       </header>
       {/* A log: new messages are announced politely; focusable to scroll. */}
       <div ref={log} className="chat_messages" role="log" aria-label={label} tabIndex={0}>
-        <ChatContext value={{ feed }}>{children}</ChatContext>
+        <ChatContext value={context}>{children}</ChatContext>
       </div>
       {composer && <div className="chat_composer">{composer}</div>}
     </section>

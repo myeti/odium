@@ -1,18 +1,19 @@
 // A native color picker (drawn as a swatch) and a hex text input, kept in
 // sync; optional preset swatches below. The text input is the control: it
 // carries the id, the validity and the form value.
-import { useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useRef, useState, type ComponentPropsWithRef, type ReactNode, type Ref } from 'react'
 import { cx, toneClasses } from '../../utils'
 import { normalizeHex, normalizeSwatches, swatchKeyIndex } from '../../utils/color-input'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 // A plain color (its own label) or an object.
 export type ColorInputSwatch = string | { value: string; label?: string }
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange'
 >
 
@@ -56,10 +57,12 @@ export function ColorInput(props: ColorInputProps) {
     pickerLabel = 'Pick a color',
     swatchesLabel = 'Preset colors',
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
   // The wrapper takes the user's class and style; the box keeps the tones.
   const { ref: boxRef, className: _className, style: _style, onBlur, onInvalidCapture, ...inputBoxProps } = boxProps
   const tones = toneClasses({ main, danger, warn, success, invert, soft, plain })
@@ -101,7 +104,7 @@ export function ColorInput(props: ColorInputProps) {
               onChange={(e) => setValue(normalizeHex(e.target.value) ?? value)}
             />
             <input
-              ref={el as Ref<HTMLInputElement>}
+              ref={setEl}
               className="input_control color-input_control"
               type="text"
               value={text}

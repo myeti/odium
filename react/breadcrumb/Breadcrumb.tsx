@@ -43,10 +43,11 @@ export function Breadcrumb({
   const [expanded, setExpanded] = useState(false)
   const reveal = useRef(false)
 
-  // Collapsed again on navigation.
-  const [previous, setPrevious] = useState(items)
-  if (previous !== items) {
-    setPrevious(items)
+  // Collapsed again on navigation (compare trail content, not array identity).
+  const trailKey = items.map((item) => `${item.to ?? ''}\0${item.label}`).join('\n')
+  const [previous, setPrevious] = useState(trailKey)
+  if (previous !== trailKey) {
+    setPrevious(trailKey)
     setExpanded(false)
   }
 

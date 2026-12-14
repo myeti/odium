@@ -5,6 +5,7 @@ import { cx } from '../../utils'
 import { Button } from '../button/Button'
 import { Icon } from '../_internal/Icon'
 import { useLatest } from '../_internal/useLatest'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 export type ToastProps = Omit<ComponentPropsWithRef<'div'>, 'title'> & {
   title?: string
@@ -40,9 +41,11 @@ export function Toast({
   onAfterLeave,
   className,
   children,
+  ref,
   ...props
 }: ToastProps) {
   const root = useRef<HTMLDivElement>(null)
+  const setRoot = useMergedRef(root, ref)
   const afterLeave = useLatest(onAfterLeave)
   const icon = loading
     ? 'spinner'
@@ -61,7 +64,8 @@ export function Toast({
   useLayoutEffect(() => {
     if (!leaving || !root.current) return
     let active = true
-    Promise.allSettled(root.current.getAnimations().map((animation) => animation.finished)).then(() => {
+    const animations = root.current.getAnimations?.() ?? []
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
       if (active) afterLeave.current?.()
     })
     return () => {
@@ -71,7 +75,7 @@ export function Toast({
 
   return (
     <div
-      ref={root}
+      ref={setRoot}
       className={cx(
         'toast',
         main && 'main',

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithRef, ReactNode, Ref } from 'react'
 import { cx, normalizeOptions } from '../../utils'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
@@ -7,7 +7,7 @@ import { useControllable } from '../_internal/useControllable'
 // A plain value (used as its own label) or an object.
 export type CheckboxesOption<V = string> = V | { label: string; value: V; hint?: string; disabled?: boolean }
 
-type NativeProps = Omit<HTMLAttributes<HTMLDivElement>, keyof ControlProps | 'defaultValue' | 'onChange'>
+type NativeProps = Omit<ComponentPropsWithRef<'div'>, keyof ControlProps | 'defaultValue' | 'onChange'>
 
 export type CheckboxesProps<V = string> = ControlProps &
   NativeProps & {
@@ -65,6 +65,9 @@ export function Checkboxes<V = string>(props: CheckboxesProps<V>) {
 
   // `id` and ARIA go on the group; `disabled` on each checkbox.
   const { disabled: _disabled, required: _required, ...groupProps } = controlProps
+  const items = normalizeOptions(options)
+  const firstEnabled = items.findIndex((o) => !o.disabled)
+  const validityIndex = firstEnabled === -1 ? 0 : firstEnabled
 
   const toggle = (v: V, checked: boolean) => setValue(checked ? [...value, v] : value.filter((x) => x !== v))
 
@@ -80,11 +83,11 @@ export function Checkboxes<V = string>(props: CheckboxesProps<V>) {
           {...native}
           {...groupProps}
         >
-          {normalizeOptions(options).map((o, i) => (
+          {items.map((o, i) => (
             <label key={i} className={cx('checkboxes_option', o.disabled && 'disabled')}>
               <input
-                // The first checkbox carries the group's validity.
-                ref={i === 0 ? (el as Ref<HTMLInputElement>) : undefined}
+                // The first enabled checkbox carries the group's validity.
+                ref={i === validityIndex ? (el as Ref<HTMLInputElement>) : undefined}
                 className="checkboxes_control"
                 type="checkbox"
                 name={name}

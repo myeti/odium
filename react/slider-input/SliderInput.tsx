@@ -1,11 +1,12 @@
-import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithRef, CSSProperties, ReactNode, Ref } from 'react'
 import { clamp, percent } from '../../utils'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'min' | 'max' | 'step' | 'value' | 'defaultValue' | 'onChange'
 >
 
@@ -50,11 +51,13 @@ export function SliderInput(props: SliderInputProps) {
     defaultValue = min,
     onChange,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const current = clamp(value, min, max)
   const { id: controlId, el, boxProps, controlProps } = useControl(props, current)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   return (
     <InputBox
@@ -79,7 +82,7 @@ export function SliderInput(props: SliderInputProps) {
             <div className="slider-input_fill" />
           </div>
           <input
-            ref={el as Ref<HTMLInputElement>}
+            ref={setEl}
             className="slider-input_control"
             type="range"
             min={min}

@@ -28,29 +28,37 @@ export function Suggestions({ items, onInput, limit = 8, minChars = 0, debounce 
   const activeId = open && active >= 0 ? `${listId}-${active}` : undefined
   const request = useRef(0)
 
+  const excludeKey = control?.exclude?.join('\n')
+
   const update = async (q: string) => {
     const current = ++request.current
     if (q.length < minChars) return setResults([])
-    const list = onInput ? await onInput(q) : (items ?? [])
+    let list: Option<string>[]
+    try {
+      list = onInput ? await onInput(q) : (items ?? [])
+    } catch {
+      if (current === request.current) setResults([])
+      return
+    }
     if (current !== request.current) return
     const options = normalizeOptions(list)
     const exclude = control?.exclude ?? []
+    const excluded = new Set(exclude)
     setResults(
       onInput
-        ? options.filter((o) => !exclude.includes(o.value)).slice(0, limit)
+        ? options.filter((o) => !excluded.has(o.value)).slice(0, Math.max(0, limit))
         : filterOptions(options, q, { limit, exclude }),
     )
     setActive(-1)
   }
 
-  // Results follow the query, whatever changed it; only typing opens the list.
+  // Results follow the query, items, and excluded values; only typing opens the list.
   useEffect(() => {
     if (query === undefined) return
-    const timer = setTimeout(() => update(query), onInput ? debounce : 0)
+    const timer = setTimeout(() => void update(query), onInput ? debounce : 0)
     return () => clearTimeout(timer)
-    // On query changes only (debounced), not when the fetcher's identity changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query])
+  }, [query, items, excludeKey, limit, minChars])
 
   const pick = (option: OptionObject<string>) => {
     control?.pick(option.value)
@@ -65,7 +73,7 @@ export function Suggestions({ items, onInput, limit = 8, minChars = 0, debounce 
         event.preventDefault()
         if (!open) {
           setExpanded(true)
-          update(query ?? '')
+          void update(query ?? '')
           return
         }
         if (event.key === 'ArrowDown') setActive(active + 1 >= count ? 0 : active + 1)
@@ -88,6 +96,11 @@ export function Suggestions({ items, onInput, limit = 8, minChars = 0, debounce 
     }
   }
 
+  useEffect(() => {
+    if (open && active >= 0)
+      popup.current?.querySelector('.suggestions_item.active')?.scrollIntoView({ block: 'nearest' })
+  }, [open, active])
+
   // Latest handler, so the registered binding only changes with its state.
   const keyDown = useLatest(onKeyDown)
   const setSuggestions = field?.setSuggestions
@@ -98,9 +111,9 @@ export function Suggestions({ items, onInput, limit = 8, minChars = 0, debounce 
 
   // Open on typing (not on a picked or programmatic value); close when the
   // focus leaves the control.
-  const target = control?.anchor()
-  const input = control?.input()
   useEffect(() => {
+    const target = control?.anchor()
+    const input = control?.input()
     if (!target || !input) return
     const onInputEvent = () => setExpanded(true)
     const onFocusOut = (event: FocusEvent) => {
@@ -112,18 +125,19 @@ export function Suggestions({ items, onInput, limit = 8, minChars = 0, debounce 
       input.removeEventListener('input', onInputEvent)
       target.removeEventListener('focusout', onFocusOut)
     }
-  }, [target, input])
+  }, [control])
 
   useEffect(() => {
     const el = popup.current
+    const target = control?.anchor()
     if (!el || !target) return
     if (!open) {
       if (el.matches(':popover-open')) el.hidePopover()
       return
     }
-    el.showPopover()
+    if (!el.matches(':popover-open')) el.showPopover()
     return anchor(el, target)
-  }, [open, target])
+  }, [open, control])
 
   return (
     <div ref={popup} popover="manual" className="suggestions">

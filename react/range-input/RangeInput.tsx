@@ -1,10 +1,17 @@
-import { useMemo, type ChangeEvent, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from 'react'
+import {
+  useMemo,
+  type ChangeEvent,
+  type ComponentPropsWithRef,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from 'react'
 import { clamp, cx, percent } from '../../utils'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
 
-type NativeProps = Omit<HTMLAttributes<HTMLDivElement>, keyof ControlProps | 'defaultValue' | 'onChange'>
+type NativeProps = Omit<ComponentPropsWithRef<'div'>, keyof ControlProps | 'defaultValue' | 'onChange'>
 
 export type RangeInputProps = ControlProps &
   NativeProps & {
@@ -85,7 +92,7 @@ export function RangeInput(props: RangeInputProps) {
       bare
       extra={
         showValue && (
-          <output className="range-input_value" htmlFor={controlId}>
+          <output className="range-input_value" htmlFor={`${controlId}-from ${controlId}-to`}>
             {current[0]} – {current[1]}
           </output>
         )
@@ -106,6 +113,7 @@ export function RangeInput(props: RangeInputProps) {
             <div className="range-input_fill" />
           </div>
           <input
+            id={`${controlId}-from`}
             ref={el as Ref<HTMLInputElement>}
             {...inputProps}
             className={cx(inputProps.className, from > 50 && 'front')}
@@ -113,7 +121,13 @@ export function RangeInput(props: RangeInputProps) {
             aria-label={fromLabel}
             onChange={(e) => onInput(e, 0)}
           />
-          <input {...inputProps} value={current[1]} aria-label={toLabel} onChange={(e) => onInput(e, 1)} />
+          <input
+            id={`${controlId}-to`}
+            {...inputProps}
+            value={current[1]}
+            aria-label={toLabel}
+            onChange={(e) => onInput(e, 1)}
+          />
         </div>
       )}
     </InputBox>

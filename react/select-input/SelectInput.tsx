@@ -1,12 +1,13 @@
-import type { ReactNode, Ref, SelectHTMLAttributes } from 'react'
+import type { ComponentPropsWithRef, ReactNode, Ref } from 'react'
 import { normalizeOptions, type Option } from '../../utils'
 import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  SelectHTMLAttributes<HTMLSelectElement>,
+  ComponentPropsWithRef<'select'>,
   keyof ControlProps | 'value' | 'defaultValue' | 'onChange' | 'multiple'
 >
 
@@ -50,10 +51,12 @@ export function SelectInput<V extends string | number = string>(props: SelectInp
     onChange,
     arrow = <Icon name="chevronDown" />,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable<V | null>(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLSelectElement>, ref)
 
   const items = normalizeOptions(options)
   const index = value === null ? -1 : items.findIndex((o) => o.value === value)
@@ -68,7 +71,7 @@ export function SelectInput<V extends string | number = string>(props: SelectInp
         renderMain(controlProps)
       ) : (
         <select
-          ref={el as Ref<HTMLSelectElement>}
+          ref={setEl}
           className="input_control select-input_control"
           value={index === -1 ? '' : String(items[index].value)}
           // Option values are strings in the DOM: map back by position.

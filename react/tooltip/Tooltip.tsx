@@ -1,10 +1,11 @@
 // Wraps a trigger (hover / focus), or attaches to a `target` element and is
 // controlled with `open` (e.g. chart data points). WCAG 1.4.13: hoverable,
 // dismissible with Escape, shown on keyboard focus.
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { anchor, type Align, type Placement } from '../../utils'
+import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { anchor, cx, type Align, type Placement } from '../../utils'
+import { useMergedRef } from '../_internal/useMergedRef'
 
-export type TooltipProps = {
+export type TooltipProps = Omit<ComponentPropsWithRef<'div'>, 'content'> & {
   text?: string
   // Rich content; replaces `text`.
   content?: ReactNode
@@ -26,11 +27,17 @@ export function Tooltip({
   target,
   open = false,
   delay = 200,
+  id: idProp,
+  ref,
+  className,
   children,
+  ...props
 }: TooltipProps) {
-  const id = useId()
+  const autoId = useId()
+  const id = idProp ?? autoId
   const trigger = useRef<HTMLSpanElement>(null)
   const popup = useRef<HTMLDivElement>(null)
+  const setPopup = useMergedRef(popup, ref)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [hovered, setHovered] = useState(false)
   const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null)
@@ -38,16 +45,30 @@ export function Tooltip({
   const anchorEl = controlled ? target : triggerEl
   const shown = (controlled ? open : hovered) && !!anchorEl
 
-  // The described element: the trigger's first element.
+  // Track the described element without re-running on every parent render.
   useEffect(() => {
     if (controlled) return
-    const el = (trigger.current?.firstElementChild as HTMLElement | null) ?? trigger.current
-    setTriggerEl(el)
-    if (!el) return
-    const tokens = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
-    el.setAttribute('aria-describedby', [...tokens, id].join(' '))
-    return () => el.setAttribute('aria-describedby', tokens.join(' '))
-  }, [controlled, id, children])
+    const sync = () => {
+      const el = (trigger.current?.firstElementChild as HTMLElement | null) ?? trigger.current
+      setTriggerEl((prev) => (prev === el ? prev : el))
+    }
+    sync()
+    if (!trigger.current) return
+    const observer = new MutationObserver(sync)
+    observer.observe(trigger.current, { childList: true })
+    return () => observer.disconnect()
+  }, [controlled])
+
+  useEffect(() => {
+    if (controlled || !triggerEl) return
+    const tokens = (triggerEl.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
+    triggerEl.setAttribute('aria-describedby', [...tokens, id].join(' '))
+    return () => {
+      const remaining = (triggerEl.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
+      if (remaining.length) triggerEl.setAttribute('aria-describedby', remaining.join(' '))
+      else triggerEl.removeAttribute('aria-describedby')
+    }
+  }, [controlled, triggerEl, id])
 
   const show = (wait = delay) => {
     clearTimeout(timer.current)
@@ -68,15 +89,19 @@ export function Tooltip({
     }
     if (!node.matches(':popover-open')) node.showPopover()
     const release = anchor(node, anchorEl, { placement, align, gap: 6 })
+    if (controlled) return release
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setHovered(false)
+      if (event.key === 'Escape') {
+        clearTimeout(timer.current)
+        setHovered(false)
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
       release()
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [shown, anchorEl, placement, align])
+  }, [shown, anchorEl, placement, align, controlled])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -95,11 +120,12 @@ export function Tooltip({
         </span>
       )}
       <div
+        {...props}
         id={id}
-        ref={popup}
+        ref={setPopup}
         popover="manual"
         role="tooltip"
-        className="tooltip"
+        className={cx('tooltip', className)}
         onPointerEnter={keep}
         onPointerLeave={hide}
       >

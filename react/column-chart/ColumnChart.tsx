@@ -110,29 +110,39 @@ export function ColumnChart({
         }
       : undefined
 
+  const columnsByLabel = useMemo(() => {
+    const groups = labels.map(() => [] as NonNullable<typeof model>['columns'])
+    if (model) {
+      for (const column of model.columns) groups[column.label]?.push(column)
+    }
+    return groups
+  }, [labels, model])
+
   const status =
     keyboard && mark ? `${labels[mark.label]}, ${series[mark.series]?.name}: ${valueFormat(mark.value)}` : ''
 
   const onFocus = () => {
-    if (!plot.current?.matches(':focus-visible')) return
+    if (!plot.current?.matches(':focus-visible') || !labels.length || !series.length) return
     setKeyboard(true)
     setActive((a) => a ?? { label: 0, series: 0 })
   }
   const onBlur = () => {
     setKeyboard(false)
     setActive(null)
+    setHighlight(null)
   }
   const onPointer = (event: PointerEvent) => {
     if (!model || !plot.current) return
     setKeyboard(false)
     const c = columnAt(model, pointerIn(plot.current, event), stacked)
-    setActive(c ? { label: c.label, series: c.series } : null)
+    const next = c ? { label: c.label, series: c.series } : null
+    setActive((prev) => (prev?.label === next?.label && prev?.series === next?.series ? prev : next))
   }
   const onLeave = () => {
     if (!keyboard) setActive(null)
   }
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!model || !labels.length) return
+    if (!model || !labels.length || !series.length) return
     if (event.key === 'Escape') {
       if (active) event.preventDefault()
       setActive(null)
@@ -228,19 +238,17 @@ export function ColumnChart({
                   className="column-chart_group"
                   style={{ '--od-column-chart-index': i, transformOrigin: `0 ${model.baseline}px` } as CSSProperties}
                 >
-                  {model.columns
-                    .filter((c) => c.label === i)
-                    .map((column) =>
-                      column.d ? (
-                        <path
-                          key={column.series}
-                          className={cx('column-chart_column', dimmed(column.label, column.series) && 'dimmed')}
-                          d={column.d}
-                          fill={`url(#${uid}-${column.series})`}
-                          style={{ '--od-column-chart-color': colors[column.series] } as CSSProperties}
-                        />
-                      ) : null,
-                    )}
+                  {columnsByLabel[i].map((column) =>
+                    column.d ? (
+                      <path
+                        key={column.series}
+                        className={cx('column-chart_column', dimmed(column.label, column.series) && 'dimmed')}
+                        d={column.d}
+                        fill={`url(#${uid}-${column.series})`}
+                        style={{ '--od-column-chart-color': colors[column.series] } as CSSProperties}
+                      />
+                    ) : null,
+                  )}
                 </g>
               ))}
             </svg>

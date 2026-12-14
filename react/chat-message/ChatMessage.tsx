@@ -69,7 +69,12 @@ export function ChatMessage({
               <span aria-hidden="true" />
               <span aria-hidden="true" />
               <span aria-hidden="true" />
-              <span className="chat-message_typing-label">{typingLabel.replace('{author}', author ?? '')}</span>
+              <span className="chat-message_typing-label">
+                {typingLabel
+                  .replace('{author}', author ?? '')
+                  .replace(/\s+/g, ' ')
+                  .trim()}
+              </span>
             </span>
           ) : (
             children

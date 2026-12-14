@@ -7,6 +7,7 @@ import { Link } from '../_internal/Link'
 import { Media } from '../_internal/Media'
 import { useControllable } from '../_internal/useControllable'
 import { useLatest } from '../_internal/useLatest'
+import { useMergedRef } from '../_internal/useMergedRef'
 import { useMainMenu } from '../main-menu/context'
 
 export type NavItemProps = Omit<ComponentPropsWithRef<'li'>, 'title' | 'onClick'> & {
@@ -38,6 +39,7 @@ export function NavItem({
   onOpenChange,
   className,
   children,
+  ref,
   ...props
 }: NavItemProps) {
   const { retracted, linkAs, expand } = useMainMenu()
@@ -45,6 +47,7 @@ export function NavItem({
   const parent = children != null && children !== false
   const childrenId = useId()
   const root = useRef<HTMLLIElement>(null)
+  const setRoot = useMergedRef(root, ref)
 
   // Opens when a sub-item becomes current (at load, once the router has marked
   // it, or after a navigation), not while one stays current: a parent closed
@@ -92,7 +95,7 @@ export function NavItem({
   )
 
   return (
-    <li ref={root} className={cx('nav-item', parent && open && 'open', className)} {...props}>
+    <li ref={setRoot} className={cx('nav-item', parent && open && 'open', className)} {...props}>
       {parent ? (
         <button
           className="nav-item_link"
