@@ -1,12 +1,21 @@
-import { useEffect, useRef, useState, type DragEvent, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentPropsWithRef,
+  type DragEvent,
+  type ReactNode,
+  type Ref,
+} from 'react'
 import { acceptsFile, cx, formatSize, sameFile, setFiles } from '../../utils'
 import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange'
 >
 
@@ -53,10 +62,12 @@ export function FileDropInput(props: FileDropInputProps) {
     browseLabel = 'browse',
     removeLabel = 'Remove',
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { id, el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
   const [dragover, setDragover] = useState(false)
   // dragenter / dragleave also fire when crossing the zone's children.
   const depth = useRef(0)
@@ -123,7 +134,7 @@ export function FileDropInput(props: FileDropInputProps) {
           onDrop={onDrop}
         >
           <input
-            ref={el as Ref<HTMLInputElement>}
+            ref={setEl}
             className="file-drop-input_control"
             type="file"
             onChange={(e) => setValue(Array.from(e.target.files ?? []))}
@@ -141,7 +152,7 @@ export function FileDropInput(props: FileDropInputProps) {
       {value.length > 0 && (
         <ul className="file-drop-input_files">
           {value.map((file, i) => (
-            <li key={`${i}-${file.name}`} className="file-drop-input_file">
+            <li key={`${file.name}-${file.size}-${file.lastModified}`} className="file-drop-input_file">
               <span className="file-drop-input_file-icon">
                 <Icon name="file" />
               </span>

@@ -23,7 +23,7 @@ export type SuggestionsBinding = {
 
 export type FieldContextValue = {
   id: string
-  labelId: string
+  labelId?: string
   hintId?: string
   errorId: string
   // Explicit `error` prop of the Field.

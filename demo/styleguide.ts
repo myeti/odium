@@ -2,12 +2,23 @@
 // panel per example. Examples are the files of demo/showcases/<component>/,
 // ordered by their name (`1-styles.vue`, `2-icons.vue`…); each exports a
 // `meta` (title, description) from a plain <script> block.
+//
+// The code shown under an example is its implementation only (see
+// `implementation`): without the meta block, and without the parts marked
+// demo-only — `<!-- demo -->` … `<!-- /demo -->` in the template,
+// `// demo` … `// /demo` in the script — such as the buttons that drive the
+// example or a note on it.
+//
+// An example may have a React twin, `<n>-<slug>.tsx` beside it: the same
+// example with @odium-ui/react, type-checked, shown as its React code (never
+// rendered). Its HTML is the one the example renders (see markup.ts).
 import type { Component } from 'vue'
 import {
   AppWindow,
   BellRing,
   ChartColumn,
   KeyRound,
+  MessagesSquare,
   Compass,
   Palette,
   PanelsTopLeft,
@@ -52,7 +63,7 @@ export const categories: Category[] = [
     icon: Palette,
     description: 'Principles and design values: color, spacing, shape, type, motion.',
     components: [
-      entry('principles', 'Principles', 'What Odium is for, and the rules every component follows.', 'paper'),
+      entry('principles', 'Principles', 'What Odium UI is for, and the rules every component follows.', 'paper'),
       entry('color', 'Color', 'Surfaces, lines, text, the accent from one brand color, status and data colors.'),
       entry(
         'spacing',
@@ -125,13 +136,14 @@ export const categories: Category[] = [
     name: 'elements',
     title: 'Elements',
     icon: Type,
-    description: 'Small elements: avatars, badges, tags, text, code, quotes, stacks.',
+    description: 'Small elements: avatars, badges, tags, text, dividers, code, quotes, stacks.',
     components: [
       entry('avatar', 'Avatar', 'A picture or initials, with a status; in overlapping groups.'),
       entry('badge', 'Badge', 'A status or a count, as a pill.'),
       entry('tag', 'Tag', 'A label for a category or a keyword, optionally removable.'),
       entry('text', 'Text', 'Secondary text: muted, smaller, stronger, truncated. CSS only.'),
       entry('stack', 'Stack', 'Spacing between blocks, without margins: columns, rows, rules. CSS only.'),
+      entry('divider', 'Divider', 'A rule between two parts, with an optional text (“or”). CSS only.'),
       entry('code', 'Code', 'Inline code: the native <code>, styled.'),
       entry('code-block', 'CodeBlock', 'A block of code with a title, line numbers and a copy button.'),
       entry('quote', 'Quote', 'A quotation with its author and source.'),
@@ -199,10 +211,22 @@ export const categories: Category[] = [
     icon: KeyRound,
     description: 'Signing in and signing up, before the app: every step and every answer.',
     components: [
-      entry('login-box', 'LoginBox', 'Sign in with an email and a password.'),
-      entry('register-box', 'RegisterBox', 'Create an account with an email, then confirm it.'),
-      entry('magic-link-box', 'MagicLinkBox', 'Sign in with a link sent by email, or the code it carries.'),
-      entry('auth-box', 'AuthBox', 'The frame of the boxes, for your other steps.'),
+      entry(
+        'auth-box',
+        'AuthBox',
+        'The frame of a step — brand, title, subtitle — and the steps built in it: sign in, magic link, sign up.',
+      ),
+    ],
+  },
+  {
+    name: 'chat',
+    title: 'Chat',
+    icon: MessagesSquare,
+    description: 'Conversations: a window, embedded or floating, its messages and its composer.',
+    components: [
+      entry('chat', 'Chat', 'A conversation window: header, log, composer — embedded or picture in picture.'),
+      entry('chat-message', 'ChatMessage', 'A message: theirs or yours, in runs, with a status, or typing.'),
+      entry('chat-composer', 'ChatComposer', 'The bar to write and send a message, with your tools.'),
     ],
   },
   {
@@ -253,11 +277,66 @@ export type ExampleMeta = {
   bare?: boolean
 }
 
-export type Example = ExampleMeta & { name: string; component: Component; source: string; path: string }
+// An example's source as shown: what implements it, nothing about the demo.
+export function implementation(source: string): string {
+  const code = source
+    // The meta block: its title and description are shown above the example.
+    .replace(/<script lang="ts">\s*export const meta[\s\S]*?<\/script>\s*/, '')
+    // Demo-only parts, with their markers.
+    .replace(/^[ \t]*<!-- demo -->[\s\S]*?<!-- \/demo -->[ \t]*\n/gm, '')
+    .replace(/^[ \t]*\/\/ demo\n[\s\S]*?^[ \t]*\/\/ \/demo\n/gm, '')
+  return (
+    pruneImports(code)
+      // A script block left with comments only, or nothing.
+      .replace(/<script setup lang="ts">(?:\s*\/\/[^\n]*)*\s*<\/script>\s*/, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  )
+}
+
+// Without the demo-only parts, some imported names are used no more: they go,
+// and their import line if nothing is left.
+function pruneImports(source: string): string {
+  const imports = /^import (type )?(\w+)?(?:, )?(?:\{([^}]*)\})? from ('[^']+')\n/gm
+  const rest = source.replace(imports, '')
+  const used = (name: string) => new RegExp(`\\b${name}\\b`).test(rest)
+  return source.replace(imports, (_, type: string | undefined, main: string | undefined, names = '', from) => {
+    const kept = (names as string)
+      .split(',')
+      .map((name) => name.trim())
+      .filter(
+        (name) =>
+          name &&
+          used(
+            name
+              .replace(/^type /, '')
+              .split(' as ')
+              .pop()!,
+          ),
+      )
+    const parts = [main && used(main) ? main : '', kept.length ? `{ ${kept.join(', ')} }` : ''].filter(Boolean)
+    return parts.length ? `import ${type ?? ''}${parts.join(', ')} from ${from}\n` : ''
+  })
+}
+
+export type Example = ExampleMeta & {
+  name: string
+  component: Component
+  source: string
+  // The React twin's source, if there is one.
+  react?: string
+  path: string
+}
 
 const modules = import.meta.glob<{ default: Component; meta?: ExampleMeta }>('./showcases/*/*.vue', { eager: true })
 // The same files as text: shown under each example.
 const sources = import.meta.glob<string>('./showcases/*/*.vue', { eager: true, query: '?raw', import: 'default' })
+// The React twins, as text.
+const reactSources = import.meta.glob<string>('./showcases/*/*.tsx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
 
 export function examples(component: string): Example[] {
   return Object.entries(modules)
@@ -271,7 +350,8 @@ export function examples(component: string): Example[] {
           ...module.meta,
           name,
           component: module.default,
-          source: sources[path] ?? '',
+          source: implementation(sources[path] ?? ''),
+          react: reactSources[path.replace(/\.vue$/, '.tsx')]?.trim(),
           path: `demo/showcases/${folder}/${file}.vue`,
         },
       ]

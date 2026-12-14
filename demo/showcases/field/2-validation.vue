@@ -66,8 +66,10 @@ function onSubmit(event: Event) {
       <output class="text muted small">{{ submitted }}</output>
     </div>
   </form>
+  <!-- demo -->
   <p class="text muted small">
     A native <code>&lt;form class="form"&gt;</code>, no Form component. Don't add <code>novalidate</code>: it turns the
     check on submit off. Without a schema, the browser's own (localized) messages are shown.
   </p>
+  <!-- /demo -->
 </template>

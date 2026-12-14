@@ -1,10 +1,11 @@
-import type { InputHTMLAttributes, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithRef, KeyboardEvent, ReactNode, Ref } from 'react'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange'
 >
 
@@ -42,25 +43,36 @@ export function StringInput(props: StringInputProps) {
     value: valueProp,
     defaultValue = '',
     onChange,
+    onKeyDown: userKeyDown,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value, { suggest: { query: value, pick: setValue } })
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
+  const onKeyDown =
+    userKeyDown || controlProps.onKeyDown
+      ? (event: KeyboardEvent<HTMLInputElement>) => {
+          userKeyDown?.(event)
+          if (!event.defaultPrevented) controlProps.onKeyDown?.(event)
+        }
+      : undefined
 
   return (
     <InputBox {...boxProps}>
       {renderMain ? (
-        renderMain(controlProps)
+        renderMain({ ...controlProps, onKeyDown })
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control"
           type={type}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           {...native}
           {...controlProps}
+          onKeyDown={onKeyDown}
         />
       )}
     </InputBox>

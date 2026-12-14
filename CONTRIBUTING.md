@@ -107,6 +107,14 @@ properties, raw colors in components and class names outside the pattern.
 6. **Styleguide** — an entry in `demo/styleguide.ts` and its examples in
    `demo/showcases/<name>/`, one file per example (`1-basic.vue`,
    `2-sizes.vue`…), each exporting a `meta` with a title and a description.
+   The code shown under an example is its implementation only: wrap what
+   only drives or comments the example (a "+10" button, a note, a "Last
+   action" readout) in `<!-- demo -->` … `<!-- /demo -->` in the template, or
+   `// demo` … `// /demo` in the script. Imports left unused are dropped.
+   Beside it, its React twin `<n>-<example>.tsx` (a default-exported
+   function, the same example with `@odium-ui/react`): shown as the React
+   code, never rendered, but type-checked — `npm run typecheck` catches a
+   wrong prop. The HTML / CSS code is read from the rendered example.
 7. **Changelog** — a line under _Unreleased_ in [CHANGELOG.md](./CHANGELOG.md).
 
 Then run `npm run verify`.

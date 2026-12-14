@@ -11,12 +11,12 @@ import { Heading } from '@odium-ui/vue'
 </script>
 
 <template>
-  <div class="stack" style="--od-heading-space-before: 0; --od-heading-space-after: 0">
-    <Heading main title="Main" subtitle="A colored title" />
-    <Heading danger title="Danger" />
-    <Heading main soft title="Main, soft" subtitle="A tinted band" />
-    <Heading success soft title="Success, soft" />
-    <Heading warn plain title="Warn, plain" subtitle="A solid band" />
-    <Heading invert plain title="Invert, plain" />
+  <div class="stack">
+    <Heading flush main title="Main" subtitle="A colored title" />
+    <Heading flush danger title="Danger" />
+    <Heading flush main soft title="Main, soft" subtitle="A tinted band" />
+    <Heading flush success soft title="Success, soft" />
+    <Heading flush warn plain title="Warn, plain" subtitle="A solid band" />
+    <Heading flush invert plain title="Invert, plain" />
   </div>
 </template>

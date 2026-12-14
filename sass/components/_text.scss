@@ -1,8 +1,11 @@
 // Text — see docs/components/text.md
 //
-// CSS only, on any element (`<p>`, `<span>`…): no margin, and modifiers for
-// secondary text — `.muted` (color), `.small` / `.xsmall` (size), `.strong`
-// (weight), `.truncate` (one line, with an ellipsis).
+// CSS only, on any element (`<p>`, `<span>`…): no margin, and modifiers —
+// color: `.muted`; size: `.xxsmall` `.xsmall` `.small` (the base size by
+// default) `.large` `.xlarge` `.xxlarge`; weight: `.medium` `.strong` `.bold`;
+// face: `.display` (titles, key figures) `.mono` (code), `.label` (a small
+// uppercase instrument label); `.tight` (line height); `.truncate` (one line,
+// with an ellipsis); `.center`.
 
 @use '../tools' as od;
 
@@ -13,19 +16,68 @@
     color: var(--od-color-text-muted);
   }
 
-  &.small {
-    font-size: var(--od-font-size-s);
+  // Sizes: the type scale.
+  &.xxsmall {
+    font-size: var(--od-font-size-xxs);
   }
 
   &.xsmall {
     font-size: var(--od-font-size-xs);
   }
 
+  &.small {
+    font-size: var(--od-font-size-s);
+  }
+
+  &.large {
+    font-size: var(--od-font-size-l);
+  }
+
+  &.xlarge {
+    font-size: var(--od-font-size-xl);
+  }
+
+  &.xxlarge {
+    font-size: var(--od-font-size-xxl);
+  }
+
+  // Weights.
+  &.medium {
+    font-weight: var(--od-font-weight-medium);
+  }
+
   &.strong {
     font-weight: var(--od-font-weight-semibold);
   }
 
+  &.bold {
+    font-weight: var(--od-font-weight-bold);
+  }
+
+  // Faces.
+  &.display {
+    @include od.display;
+  }
+
+  &.mono {
+    font-family: var(--od-font-mono);
+  }
+
+  &.label {
+    @include od.micro-label;
+  }
+
+  &.tight {
+    line-height: var(--od-line-height-tight);
+  }
+
   &.truncate {
     @include od.truncate;
+
+    max-inline-size: 100%;
+  }
+
+  &.center {
+    text-align: center;
   }
 }

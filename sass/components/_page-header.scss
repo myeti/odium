@@ -36,6 +36,10 @@ $height: var(--od-page-header-height, #{main-menu.$header-height});
     padding-inline-end: var(--od-space-s);
   }
 
+  .heading_left {
+    flex: 1;
+  }
+
   .heading_subtitle {
     @include od.truncate;
   }

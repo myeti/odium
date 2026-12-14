@@ -30,9 +30,13 @@ export const mainMenuDrawer = {
     }
   },
   register(id: string) {
+    opener = null
     set({ id, open: false })
     return () => {
-      if (state.id === id) set({ id: null, open: false })
+      if (state.id === id) {
+        opener = null
+        set({ id: null, open: false })
+      }
     }
   },
   open(from?: HTMLElement | null) {

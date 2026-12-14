@@ -21,7 +21,7 @@ export type SuggestionsBinding = {
 
 export type FieldContext = {
   id: Readonly<Ref<string>>
-  labelId: string
+  labelId: Readonly<Ref<string | undefined>>
   hintId: Readonly<Ref<string | undefined>>
   errorId: string
   // Explicit `error` prop of the Field.

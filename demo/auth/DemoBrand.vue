@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { Brand } from '@odium-ui/vue'
-import Logo from '../Logo.vue'
 </script>
 
 <template>
-  <Brand title="Odium" subtitle="Dashboard UI library">
-    <template #logo><Logo /></template>
-  </Brand>
+  <Brand title="Odium UI" subtitle="Dashboard UI library" logo="/favicon.svg" />
 </template>

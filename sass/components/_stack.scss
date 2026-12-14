@@ -2,10 +2,10 @@
 //
 // CSS only: spacing between blocks, without margins. A column by default;
 // `.row` lays the items in a wrapping, centered row; `.end` pushes them to
-// the inline end; `.nowrap` keeps a row on one line; `.fill` takes the
-// remaining height of a column; `.divided` draws a rule
-// between the items of a column. Gap: `.small`, default, `.large` — one step
-// of the spacing scale each way (column s / m / l, row xs / s / m).
+// the inline end; `.between` spreads them across the row; `.nowrap` keeps a
+// row on one line; `.fill` takes the remaining height of a column; `.divided`
+// draws a rule between the items of a column. Gap: `.small`, default, `.large`
+// — one step of the spacing scale each way (column s / m / l, row xs / s / m).
 //
 // Custom properties:
 //   --od-stack-gap  default: var(--od-space-m) (row: var(--od-space-s))
@@ -26,6 +26,10 @@
     justify-content: flex-end;
   }
 
+  &.between {
+    justify-content: space-between;
+  }
+
   // Takes the remaining height of a column (`.screen` pages, filled panels).
   &.fill {
     flex: 1 1 auto;
@@ -38,24 +42,32 @@
   }
 
   &.small {
-    --od-stack-gap: var(--od-space-s);
+    gap: var(--od-stack-gap, var(--od-space-s));
   }
 
   &.large {
-    --od-stack-gap: var(--od-space-l);
+    gap: var(--od-stack-gap, var(--od-space-l));
   }
 
   &.row.small {
-    --od-stack-gap: var(--od-space-xs);
+    gap: var(--od-stack-gap, var(--od-space-xs));
   }
 
   &.row.large {
-    --od-stack-gap: var(--od-space-m);
+    gap: var(--od-stack-gap, var(--od-space-m));
   }
 
   // Sections of a column, ruled: the gap above and below each rule.
   &.divided:not(.row) > * + * {
     padding-block-start: var(--od-stack-gap, var(--od-space-m));
     border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  }
+
+  &.divided.small:not(.row) > * + * {
+    padding-block-start: var(--od-stack-gap, var(--od-space-s));
+  }
+
+  &.divided.large:not(.row) > * + * {
+    padding-block-start: var(--od-stack-gap, var(--od-space-l));
   }
 }

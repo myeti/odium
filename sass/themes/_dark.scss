@@ -34,7 +34,7 @@ $theme: (
     danger: #ff8585,
     danger-soft: oklch(from var(--od-color-danger) l c h / 0.16),
     // Categorical palette for charts, neon on deep space: cyan, violet (the
-    // Nebula gradient's hues first), lime, magenta, amber, azure. Validated
+    // Synth gradient's hues first), lime, magenta, amber, azure. Validated
     // with the dataviz checks on the surface #10131a: lightness band (OKLCH
     // 0.48–0.67), chroma >= 0.1, colour-blind separation (adjacent ΔE >= 15.2),
     // normal vision (>= 23.3), >= 3:1 contrast. Assign in order, never cycle
@@ -68,6 +68,18 @@ $theme: (
       linear-gradient(to bottom, rgb(255 255 255 / 0.012), transparent 45%),
     ),
   ),
+  // OKLCH derivation parameters used by :root, [data-theme], and [data-preset]
+  // so presets stay WCAG AA on any subtree in either theme.
+  accent: (
+    primary-l: 0.76,
+    primary-c: 0.14,
+    primary-soft-a: 0.16,
+    gradient-from-l: 0.8,
+    gradient-from-c: 0.15,
+    gradient-to-l: 0.74,
+    gradient-to-c: 0.17,
+    gradient-soft-a: 0.14,
+  ),
   neon: (
     // The halo of lit elements (toned surfaces, fills, markers, key figures).
     radius: 0.75rem,
@@ -92,10 +104,12 @@ $theme: (
       0 0 0.125rem rgb(0 0 0 / 0.45),
     ),
     m: (
-      0 0.25rem 0.75rem rgb(0 0 0 / 0.5),
+      0 0 0 0.0625rem rgb(255 255 255 / 0.03),
+      0 0.25rem 0.875rem rgb(0 0 0 / 0.55),
     ),
     l: (
-      0 0.75rem 2rem rgb(0 0 0 / 0.6),
+      0 0 0 0.0625rem rgb(255 255 255 / 0.06),
+      0 0.875rem 2.25rem rgb(0 0 0 / 0.72),
     ),
     // Under a bar the content scrolls beneath (the sticky page header): only
     // below it, the content fading into it.

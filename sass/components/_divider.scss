@@ -1,0 +1,41 @@
+// Divider — see docs/components/divider.md
+//
+// CSS only, on a native element: a horizontal rule between two parts —
+// `<hr class="divider">` — or, with a text, the text between two rules:
+// `<p class="divider">or</p>`. The text reads as a small uppercase label.
+//
+// Custom properties:
+//   --od-divider-color  default: var(--od-color-border)
+
+@use '../tools' as od;
+
+$rule: var(--od-border-width-thin) solid
+  var(--od-divider-color, color-mix(in srgb, var(--od-color-border-strong) 40%, var(--od-color-border)));
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--od-space-m);
+  margin: 0;
+  border: 0;
+
+  @include od.micro-label;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-block-start: $rule;
+  }
+
+  // No text (an <hr>): one rule.
+  &:empty {
+    display: block;
+    border-block-start: $rule;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+}

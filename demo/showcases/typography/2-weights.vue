@@ -9,11 +9,12 @@ export const meta = {
 import { DescriptionItem, DescriptionList } from '@odium-ui/vue'
 import { useTokens } from '../../tokens'
 
+// Each weight, and the Text modifier that sets it (regular: none).
 const weights = [
-  { name: 'regular', use: 'Text' },
-  { name: 'medium', use: 'Buttons, labels' },
-  { name: 'semibold', use: 'Titles, .text.strong' },
-  { name: 'bold', use: 'Floating counts, prices' },
+  { name: 'regular', text: '', use: 'Text' },
+  { name: 'medium', text: 'medium', use: 'Buttons, labels' },
+  { name: 'semibold', text: 'strong', use: 'Titles' },
+  { name: 'bold', text: 'bold', use: 'Floating counts, prices' },
 ]
 const values = useTokens(weights.map((weight) => `font-weight-${weight.name}`))
 </script>
@@ -25,8 +26,7 @@ const values = useTokens(weights.map((weight) => `font-weight-${weight.name}`))
         <code>font-weight-{{ weight.name }}</code>
       </template>
       <div class="stack row">
-        <!-- A token sample. -->
-        <span :style="{ fontWeight: `var(--od-font-weight-${weight.name})` }">Active customers</span>
+        <span class="text" :class="weight.text">Active customers</span>
         <span class="text muted small">{{ weight.use }} — {{ values[`font-weight-${weight.name}`] }}</span>
       </div>
     </DescriptionItem>

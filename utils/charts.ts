@@ -24,7 +24,8 @@ const toneColors: Record<ChartTone, string> = {
 // A series / slice color: explicit color, then tone, then the theme's
 // categorical palette in order (by position, so a color follows its entity).
 export function chartColor(index: number, color?: string, tone?: ChartTone): string {
-  return color ?? (tone ? toneColors[tone] : `var(--od-color-chart-${(index % paletteSize) + 1})`)
+  const slot = (((index % paletteSize) + paletteSize) % paletteSize) + 1
+  return color ?? (tone ? toneColors[tone] : `var(--od-color-chart-${slot})`)
 }
 
 // --- Formatting ---------------------------------------------------------------
@@ -44,13 +45,17 @@ export const formatPercent = (share: number) => percent.format(share)
 
 // A "nice" step (1, 2, 2.5 or 5 × 10^n) splitting `span` in about `count` parts.
 export function niceStep(span: number, count: number): number {
+  if (!Number.isFinite(span) || span <= 0) return 1
   const raw = span / Math.max(count, 1)
   const power = 10 ** Math.floor(Math.log10(raw))
   const f = raw / power
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * power
 }
 
-const tidy = (n: number) => Number(n.toPrecision(12))
+const tidy = (n: number) => {
+  const v = Number(n.toPrecision(12))
+  return Object.is(v, -0) ? 0 : v
+}
 
 export type NiceScale = { min: number; max: number; ticks: number[] }
 
@@ -61,20 +66,48 @@ export function niceScale(
   options: { min?: number; max?: number; count?: number; zero?: boolean } = {},
 ): NiceScale {
   const { count = 5, zero = false } = options
-  const data = zero ? [...values, 0] : values
-  let lo = options.min ?? (data.length ? Math.min(...data) : 0)
-  let hi = options.max ?? (data.length ? Math.max(...data) : 1)
+  const finite = values.filter(Number.isFinite)
+  const data = zero ? [...finite, 0] : finite
+  let dataMin = 0
+  let dataMax = 1
+  if (data.length) {
+    dataMin = data[0]
+    dataMax = data[0]
+    for (let i = 1; i < data.length; i++) {
+      if (data[i] < dataMin) dataMin = data[i]
+      if (data[i] > dataMax) dataMax = data[i]
+    }
+  }
+  let explicitMin = options.min !== undefined && Number.isFinite(options.min) ? options.min : undefined
+  let explicitMax = options.max !== undefined && Number.isFinite(options.max) ? options.max : undefined
+  if (explicitMin !== undefined && explicitMax !== undefined && explicitMax < explicitMin) {
+    ;[explicitMin, explicitMax] = [explicitMax, explicitMin]
+  }
+  let lo = explicitMin ?? dataMin
+  let hi = explicitMax ?? dataMax
   if (lo === hi) {
     const pad = Math.abs(lo) / 2 || 1
-    if (options.min === undefined && !(zero && lo === 0)) lo -= pad
-    if (options.max === undefined) hi += pad
+    if (explicitMin === undefined && !(zero && lo === 0)) lo -= pad
+    if (explicitMax === undefined) hi += pad
   }
   if (hi < lo) [lo, hi] = [hi, lo]
   const step = niceStep(hi - lo, count)
-  const min = options.min ?? tidy(Math.floor(lo / step + 1e-9) * step)
-  const max = options.max ?? tidy(Math.ceil(hi / step - 1e-9) * step)
+  const min = explicitMin ?? tidy(Math.floor(lo / step + 1e-9) * step)
+  const max = explicitMax ?? tidy(Math.ceil(hi / step - 1e-9) * step)
   const ticks: number[] = []
-  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-9; v += step) ticks.push(tidy(v))
+  if (min === max) {
+    ticks.push(tidy(min))
+  } else {
+    const first = Math.ceil(min / step - 1e-9)
+    const last = Math.floor(max / step + 1e-9)
+    const maxTicks = Math.min(last - first, Math.max(count * 4, 32))
+    for (let i = 0; i <= maxTicks; i++) {
+      const k = first + i
+      const v = k === 0 ? 0 : tidy(k * step)
+      if (v > max + step * 1e-9) break
+      ticks.push(v)
+    }
+  }
   return { min, max, ticks }
 }
 
@@ -91,7 +124,8 @@ export const tickCount = (height: number, rem: number) => Math.min(6, Math.max(2
 // Shows one category label every `step` so they don't overlap (estimated from
 // the longest label at the axis' font size).
 export function labelStep(labels: string[], width: number, rem: number): number {
-  const longest = Math.max(1, ...labels.map((l) => l.length))
+  let longest = 1
+  for (const label of labels) if (label.length > longest) longest = label.length
   const size = longest * 0.55 * 0.8 * rem + rem
   return Math.max(1, Math.ceil((labels.length * size) / Math.max(width, 1)))
 }
@@ -259,6 +293,7 @@ export function columnModel(input: {
       })
       let pos = 0
       let neg = 0
+      const clampScale = (v: number) => Math.min(Math.max(v, scale.min), scale.max)
       series.forEach((s, j) => {
         const v = s.values[i] ?? null
         const negative = v != null && v < 0
@@ -266,9 +301,9 @@ export function columnModel(input: {
         const to = from + (v ?? 0)
         if (negative) neg = to
         else pos = to
-        const y0 = y(from)
-        const y1 = y(to)
-        const end = y(negative ? negTotal : posTotal)
+        const y0 = y(clampScale(from))
+        const y1 = y(clampScale(to))
+        const end = y(clampScale(negative ? negTotal : posTotal))
         columns.push({
           label: i,
           series: j,
@@ -407,14 +442,16 @@ export function lineModel(input: {
 }): LineModel {
   const { labels, series, smooth = true, area, size } = input
   const { width, height, rem } = size
-  const values = series.flatMap((s) => s.values.filter((v): v is number => v != null))
+  const values = series.flatMap((s) =>
+    labels.map((_, i) => s.values[i]).filter((v): v is number => v != null && Number.isFinite(v)),
+  )
   // Areas need the 0 baseline; lines may zoom on their range.
   const scale = niceScale(values, { min: input.min, max: input.max, count: tickCount(height, rem), zero: area })
   const y = linear([scale.min, scale.max], [height, 0])
   // Inset so the end points (and their ring) aren't clipped.
-  const inset = 0.5 * rem
+  const inset = Math.min(0.5 * rem, width / 2)
   const n = labels.length
-  const step = n > 1 ? (width - 2 * inset) / (n - 1) : 0
+  const step = n > 1 ? Math.max(0, width - 2 * inset) / (n - 1) : 0
   const xs = labels.map((_, i) => (n > 1 ? inset + i * step : width / 2))
   const baseline = y(Math.min(Math.max(0, scale.min), scale.max))
 
@@ -445,8 +482,9 @@ export function lineModel(input: {
   }
 }
 
-// Index of the label nearest to `x`.
+// Index of the label nearest to `x` (-1 when `xs` is empty).
 export function nearestIndex(xs: number[], x: number): number {
+  if (!xs.length) return -1
   let best = 0
   xs.forEach((v, i) => Math.abs(v - x) < Math.abs(xs[best] - x) && (best = i))
   return best
@@ -477,11 +515,12 @@ export function slicePath(a0: number, a1: number, inner: number, outer: number, 
   const theta = a1 - a0
   const mid = (a0 + a1) / 2
 
-  // A whole ring (a single slice): no gap.
+  // A whole ring (a single slice): no gap. Inner circle winds counter-clockwise
+  // so default SVG `fill-rule="nonzero"` cuts out the donut hole cleanly.
   if (theta >= 2 * Math.PI - 1e-6) {
-    const ring = (r: number) =>
-      `M${pt(polar(0, r))}A${r} ${r} 0 1 1 ${pt(polar(Math.PI, r))}A${r} ${r} 0 1 1 ${pt(polar(0, r))}Z`
-    return ring(ro) + (ri ? ring(ri) : '')
+    const ring = (r: number, sweep: 0 | 1) =>
+      `M${pt(polar(0, r))}A${r} ${r} 0 1 ${sweep} ${pt(polar(Math.PI, r))}A${r} ${r} 0 1 ${sweep} ${pt(polar(0, r))}Z`
+    return ring(ro, 1) + (ri ? ring(ri, 0) : '')
   }
 
   const dOuter = Math.asin(Math.min(1, g / ro))
@@ -494,17 +533,17 @@ export function slicePath(a0: number, a1: number, inner: number, outer: number, 
     return `M${pt(polar(a0 + dOuter, ro))}A${ro} ${ro} 0 ${large} 1 ${pt(polar(a1 - dOuter, ro))}L${pt(polar(mid, corner))}Z`
   }
 
-  // A ring: parallel gaps. Where the inset edges meet, capped for slices close
-  // to a full turn.
-  const apex = Math.min(g / Math.max(Math.sin(theta / 2), 1e-6), ro)
+  // A ring: parallel gaps. Where the inset edges meet only applies to slices
+  // narrower than half a turn; wider slices never self-intersect at the center.
+  const apex = theta < Math.PI ? Math.min(g / Math.max(Math.sin(theta / 2), 1e-6), ro) : 0
   // Too thin for its gaps: a radial stroke (a pill) keeps it visible.
   const thin = theta - 2 * dOuter <= 0 || apex >= ro
-  if (thin) return `M${pt(polar(mid, ri || ro * 0.4))}L${pt(polar(mid, ro))}`
+  if (thin) return `M${pt(polar(mid, ri))}L${pt(polar(mid, ro))}`
 
   const large = (span: number) => (span > Math.PI ? 1 : 0)
   let d = `M${pt(polar(a0 + dOuter, ro))}A${ro} ${ro} 0 ${large(theta - 2 * dOuter)} 1 ${pt(polar(a1 - dOuter, ro))}`
-  const dInner = ri ? Math.asin(Math.min(1, g / ri)) : 0
-  if (ri && theta - 2 * dInner > 0 && apex < ri) {
+  const dInner = Math.asin(Math.min(1, g / ri))
+  if (theta - 2 * dInner > 0 && apex < ri) {
     d += `L${pt(polar(a1 - dInner, ri))}A${ri} ${ri} 0 ${large(theta - 2 * dInner)} 0 ${pt(polar(a0 + dInner, ri))}`
   } else {
     d += `L${pt(polar(mid, Math.max(apex, ri)))}`
@@ -533,11 +572,11 @@ export function pieModel(
   items: { value: number }[],
   thickness = 1,
 ): { total: number; slices: Slice[]; stroke: number } {
-  const values = items.map((i) => Math.max(0, i.value || 0))
+  const values = items.map((i) => (Number.isFinite(i.value) && i.value > 0 ? i.value : 0))
   const total = values.reduce((a, b) => a + b, 0)
   const inner = R * (1 - Math.min(Math.max(thickness, 0.05), 1))
   // Gaps and corners in viewBox units: 1 ≈ 0.15rem on a 14rem pie.
-  const gap = 1.4
+  const sliceGap = values.filter(Boolean).length > 1 ? 1.4 : 0
   const corner = 1.2
   let angle = 0
   const slices = values.map((value, index) => {
@@ -552,7 +591,7 @@ export function pieModel(
       index,
       value,
       share,
-      d: value > 0 ? slicePath(a0, a1, inner, R, values.filter(Boolean).length > 1 ? gap : 0, corner) : '',
+      d: value > 0 ? slicePath(a0, a1, inner, R, sliceGap, corner) : '',
       dx,
       dy,
       anchorX: side === 'end' ? 100 : 0,

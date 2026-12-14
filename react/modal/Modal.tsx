@@ -2,20 +2,13 @@
 // (focus trap) and focus restored on close by the browser. Closes on Escape,
 // on the close button and on a backdrop click (unless `persistent`) — or only
 // through its own buttons when not `dismissible`.
-import {
-  useId,
-  useLayoutEffect,
-  useRef,
-  type ComponentPropsWithRef,
-  type MouseEvent,
-  type ReactNode,
-  type Ref,
-} from 'react'
+import { useId, useLayoutEffect, useRef, type ComponentPropsWithRef, type MouseEvent, type ReactNode } from 'react'
 import { cx } from '../../utils'
 import { Button } from '../button/Button'
 import { Heading } from '../heading/Heading'
 import { Icon } from '../_internal/Icon'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 export type ModalProps = Omit<ComponentPropsWithRef<'dialog'>, 'title' | 'open'> & {
   // Controlled state. Omit to let the modal manage it, from `defaultOpen`.
@@ -38,11 +31,6 @@ export type ModalProps = Omit<ComponentPropsWithRef<'dialog'>, 'title' | 'open'>
   // Header content on the inline-end, before the close button.
   header?: ReactNode
   footer?: ReactNode
-}
-
-const assign = <T,>(ref: Ref<T> | undefined, value: T | null) => {
-  if (typeof ref === 'function') ref(value)
-  else if (ref) ref.current = value
 }
 
 export function Modal({
@@ -71,6 +59,7 @@ export function Modal({
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
   const titleId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
+  const setDialog = useMergedRef(dialog, ref)
   const previousFocus = useRef<HTMLElement | null>(null)
   const pressedOutside = useRef(false)
 
@@ -106,10 +95,7 @@ export function Modal({
 
   return (
     <dialog
-      ref={(node) => {
-        dialog.current = node
-        assign(ref, node)
-      }}
+      ref={setDialog}
       className={cx('modal', size !== 'default' && size, placement === 'center' && 'center', className)}
       aria-labelledby={title ? titleId : undefined}
       {...props}

@@ -16,6 +16,9 @@ export type PanelProps = Omit<ComponentPropsWithRef<'section'>, 'title'> &
     fill?: boolean
     // The body scrolls; the header and the footer stay.
     scroll?: boolean
+    // The body has no padding: its content (a List, a Table) reaches the
+    // panel's edges.
+    fit?: boolean
   }
 
 export function Panel({
@@ -26,6 +29,7 @@ export function Panel({
   framed,
   fill,
   scroll,
+  fit,
   main,
   danger,
   warn,
@@ -45,6 +49,7 @@ export function Panel({
         framed && 'framed',
         fill && 'fill',
         scroll && 'scroll',
+        fit && 'fit',
         className,
       )}
       {...props}

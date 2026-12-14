@@ -4,6 +4,7 @@
 //   --od-field-label-width  default: 12rem (inline layout)
 
 @use '../tools' as od;
+@use 'input';
 
 .field {
   display: flex;
@@ -22,7 +23,7 @@
       .field_header {
         flex-direction: column;
         align-items: flex-start;
-        min-block-size: var(--od-input-height, 2.5rem);
+        min-block-size: input.$height;
         justify-content: center;
       }
 
@@ -66,13 +67,18 @@
   }
 }
 
-// On the inline-end edge, same line as the label.
+// On the inline-end edge, same line as the label (or inline-start when there
+// is no label, e.g. a SwitchInput or CheckboxInput whose label sits beside it).
 .field_hint {
   @include od.truncate;
 
   margin-inline-start: auto;
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-xs);
+
+  .field_header:not(:has(.field_label)) > & {
+    margin-inline-start: 0;
+  }
 }
 
 .field_body {

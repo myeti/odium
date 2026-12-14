@@ -30,8 +30,10 @@ const values = useTokens(tokens.map((token) => token.name))
       </div>
     </DescriptionItem>
   </DescriptionList>
+  <!-- demo -->
   <p class="text muted small">
     The durations are <code>0ms</code> under <code>prefers-reduced-motion: reduce</code>: components using them need no
     media query of their own.
   </p>
+  <!-- /demo -->
 </template>

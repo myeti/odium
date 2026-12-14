@@ -39,7 +39,13 @@
   },
   "peerDependencies": {
     "@odium-ui/sass": "^0.5.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.0",
+    "vue-router": "^4.0.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue-router": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

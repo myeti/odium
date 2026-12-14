@@ -4,11 +4,11 @@ export type ColorInputSwatch = string | { value: string; label?: string }
 </script>
 
 <script setup lang="ts">
-import { toneClasses } from '../../utils'
 // A native color picker (drawn as a swatch) and a hex text input, kept in
 // sync; optional preset swatches below. The text input is the control: it
 // carries the id, the validity and the form value.
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useAttrs, watch } from 'vue'
+import { toneClasses } from '../../utils'
 import InputBox from '../_internal/InputBox.vue'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { normalizeHex, normalizeSwatches, swatchKeyIndex } from '../../utils/color-input'
@@ -23,7 +23,15 @@ const props = withDefaults(
 // "#rrggbb", or "" when empty.
 const value = defineModel<string>({ default: '' })
 
+const attrs = useAttrs()
 const { el, box, valid, invalid, boxAttrs, controlAttrs } = useControl(props, value)
+// Tones and `small` belong on the inner InputBox, not the outer `.color-input` wrapper.
+const wrapperAttrs = computed(() => {
+  const { class: _class, ...rest } = boxAttrs.value
+  return { ...rest, class: attrs.class }
+})
+
+defineExpose({ focus: () => el.value?.focus() })
 
 // What's typed, kept as is while it is a valid color (or empty): no rewrite
 // under the caret. Normalized (or reverted) when committed.
@@ -55,7 +63,7 @@ function onSwatchKeydown(event: KeyboardEvent, index: number) {
 </script>
 
 <template>
-  <div class="color-input" v-bind="boxAttrs">
+  <div class="color-input" v-bind="wrapperAttrs">
     <InputBox
       ref="box"
       :class="[toneClasses(props), { small }]"

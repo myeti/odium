@@ -23,8 +23,32 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 
 .table_scroll {
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-color-border-strong) transparent;
   // Keeps the rounded focus ring inside the panel.
   border-radius: var(--od-radius-m);
+
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      currentcolor var(--od-fade-start),
+      currentcolor calc(100% - var(--od-fade-end)),
+      transparent
+    );
+    animation: table-scroll-fade linear both;
+    animation-timeline: scroll(self inline);
+
+    &:dir(rtl) {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        currentcolor var(--od-fade-start),
+        currentcolor calc(100% - var(--od-fade-end)),
+        transparent
+      );
+    }
+  }
 
   &:focus-visible {
     @include od.focus-ring(-0.125rem);
@@ -45,6 +69,24 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 
 // `.fill`: takes the remaining height of a column (a filled Panel, a
 // `.screen` page) and scrolls inside it, its header sticky.
+@keyframes table-scroll-fade {
+  0% {
+    --od-fade-start: 0;
+    --od-fade-end: 1.5rem;
+  }
+
+  5%,
+  95% {
+    --od-fade-start: 1.25rem;
+    --od-fade-end: 1.5rem;
+  }
+
+  100% {
+    --od-fade-start: 1.25rem;
+    --od-fade-end: 0;
+  }
+}
+
 .table.fill {
   display: flex;
   flex: 1 1 auto;
@@ -113,7 +155,8 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
   white-space: nowrap;
 
   // Sticky: rows scroll under it, so it needs a background — only once the
-  // table is scrolled, where scroll-driven animations exist; always, elsewhere.
+  // table is scrolled (none while nothing scrolls), where scroll-driven
+  // animations exist; always, elsewhere.
   .table:is(.sticky, .fill) & {
     position: sticky;
     inset-block-start: 0;
@@ -121,6 +164,7 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
     background: var(--od-table-header-bg, var(--od-color-surface));
 
     @supports (animation-timeline: scroll()) {
+      background: var(--od-table-header-bg, transparent);
       animation: table-header-cover linear both;
       animation-timeline: scroll(nearest block);
       animation-range: 0 var(--od-space-m);
@@ -254,8 +298,8 @@ $compact-padding: var(--od-table-cell-padding, var(--od-space-xs) var(--od-space
 
 // The sticky header's background, faded in over the first scrolled pixels.
 @keyframes table-header-cover {
-  from {
-    background-color: transparent;
+  to {
+    background-color: var(--od-table-header-bg, var(--od-color-surface));
   }
 }
 

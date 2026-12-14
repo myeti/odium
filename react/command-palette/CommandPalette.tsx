@@ -14,12 +14,13 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
-  type Ref,
 } from 'react'
 import { cx, isHotkey, keyShortcuts, nextEnabled, searchCommands } from '../../utils'
 import { Icon } from '../_internal/Icon'
 import { Media } from '../_internal/Media'
 import { useControllable } from '../_internal/useControllable'
+import { useLatest } from '../_internal/useLatest'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 export type CommandItem = {
   id: string
@@ -66,11 +67,6 @@ export type CommandPaletteProps = Omit<ComponentPropsWithRef<'dialog'>, 'open' |
   navigate?: (to: string) => void
 }
 
-const assign = <T,>(ref: Ref<T> | undefined, value: T | null) => {
-  if (typeof ref === 'function') ref(value)
-  else if (ref) ref.current = value
-}
-
 export function CommandPalette({
   items,
   open: openProp,
@@ -97,6 +93,7 @@ export function CommandPalette({
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
   const listId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
+  const setDialog = useMergedRef(dialog, ref)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
@@ -121,7 +118,7 @@ export function CommandPalette({
     if (open && !el.open) {
       previousFocus.current = document.activeElement as HTMLElement | null
       setQuery('')
-      setActive(nextEnabled(results, -1))
+      setActive(nextEnabled(searchCommands(items, '', limit).results, -1))
       el.showModal()
       input.current?.focus()
       if (list.current) list.current.scrollTop = 0
@@ -153,10 +150,7 @@ export function CommandPalette({
   }, [active])
 
   // The hotkey, wherever the focus is.
-  const toggle = useRef(() => {})
-  useLayoutEffect(() => {
-    toggle.current = () => setOpen(!open)
-  })
+  const toggle = useLatest(() => setOpen(!open))
   useEffect(() => {
     if (!hotkey) return
     const onKeydown = (event: globalThis.KeyboardEvent) => {
@@ -166,7 +160,7 @@ export function CommandPalette({
     }
     document.addEventListener('keydown', onKeydown)
     return () => document.removeEventListener('keydown', onKeydown)
-  }, [hotkey])
+  }, [hotkey, toggle])
 
   const run = (item: CommandItem) => {
     if (item.disabled) return
@@ -176,7 +170,8 @@ export function CommandPalette({
     onSelect?.(item)
     item.action?.()
     if (item.to) {
-      if (navigate) navigate(item.to)
+      const external = /^([a-z][a-z\d+.-]*:|\/\/)/i.test(item.to)
+      if (navigate && !external) navigate(item.to)
       else location.assign(item.to)
     }
   }
@@ -212,10 +207,7 @@ export function CommandPalette({
 
   return (
     <dialog
-      ref={(node) => {
-        dialog.current = node
-        assign(ref, node)
-      }}
+      ref={setDialog}
       className={cx('command-palette', className)}
       aria-label={label}
       {...props}

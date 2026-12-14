@@ -77,7 +77,8 @@ const captionId = `${id}-caption`
 const shownRows = computed(() => (props.manualSort ? props.rows : sortRows(props.rows, sort.value)))
 const key = (row: T) => keyOf(row, props.rowKey) as K
 const keys = computed(() => props.rows.map(key))
-const count = computed(() => keys.value.filter((k) => selected.value.includes(k)).length)
+const selectedSet = computed(() => new Set(selected.value))
+const count = computed(() => keys.value.filter((k) => selectedSet.value.has(k)).length)
 const all = computed(() => count.value > 0 && count.value === keys.value.length)
 const some = computed(() => count.value > 0 && !all.value)
 const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0))
@@ -169,13 +170,13 @@ const regionAttrs = computed(() =>
             v-for="row in shownRows"
             :key="String(key(row))"
             class="table_row"
-            :class="{ selected: selectable && selected.includes(key(row)) }"
+            :class="{ selected: selectable && selectedSet.has(key(row)) }"
           >
             <td v-if="selectable" class="table_cell check">
               <input
                 class="table_checkbox"
                 type="checkbox"
-                :checked="selected.includes(key(row))"
+                :checked="selectedSet.has(key(row))"
                 :aria-label="rowLabel(row)"
                 @change="toggle(row, ($event.target as HTMLInputElement).checked)"
               />

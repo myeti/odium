@@ -1,10 +1,11 @@
-import { useEffect, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useEffect, type ComponentPropsWithRef, type ReactNode, type Ref } from 'react'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'checked' | 'defaultChecked' | 'onChange' | 'children'
 >
 
@@ -49,10 +50,12 @@ export function CheckboxInput(props: CheckboxInputProps) {
     defaultValue = false,
     onChange,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   useEffect(() => {
     // The native element's own state: a ref is made to be written in effects.
@@ -69,7 +72,7 @@ export function CheckboxInput(props: CheckboxInputProps) {
       ) : (
         <label className="checkbox-input">
           <input
-            ref={el as Ref<HTMLInputElement>}
+            ref={setEl}
             className="checkbox-input_control"
             type="checkbox"
             checked={value}

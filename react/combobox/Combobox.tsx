@@ -7,11 +7,12 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type ChangeEvent,
+  type ComponentPropsWithRef,
   type FocusEvent,
-  type InputHTMLAttributes,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -22,9 +23,10 @@ import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange' | 'name' | 'placeholder' | 'multiple'
 >
 
@@ -85,6 +87,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
     defaultValue,
     onChange,
     onKeyDown: userKeyDown,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable<V | V[] | null>(
@@ -93,6 +96,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
     onChange as (value: V | V[] | null) => void,
   )
   const { field, el, box, boxProps, controlProps } = useControl(props, value, { customRequired: true })
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   const listId = useId()
   const popup = useRef<HTMLDivElement>(null)
@@ -106,14 +110,19 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
   // Set by the keyboard: the active option is scrolled into view.
   const scroll = useRef(false)
 
-  const items = normalizeOptions(options)
-  const values: V[] = multiple ? (Array.isArray(value) ? value : []) : value === null ? [] : [value as V]
-  const labelOf = (v: V) => items.find((o) => o.value === v)?.label ?? String(v)
-  const isSelected = (option: OptionObject<V>) => values.includes(option.value)
+  const items = useMemo(() => normalizeOptions(options), [options])
+  const labelMap = useMemo(() => new Map(items.map((o) => [o.value, o.label])), [items])
+  const values: V[] = useMemo(
+    () => (multiple ? (Array.isArray(value) ? value : []) : value == null ? [] : [value as V]),
+    [multiple, value],
+  )
+  const selectedSet = useMemo(() => new Set(values), [values])
+  const labelOf = (v: V) => labelMap.get(v) ?? String(v)
+  const isSelected = (option: OptionObject<V>) => selectedSet.has(option.value)
 
   const searching = multiple || editing
   const text = searching ? query : values.length ? labelOf(values[0]) : ''
-  const visible = matchOptions(items, searching ? query : '')
+  const visible = useMemo(() => matchOptions(items, searching ? query : ''), [items, searching, query])
   const optionId = (i: number) => `${listId}-${i}`
   const activeId = open && visible.includes(active) ? optionId(active) : undefined
   // Hidden inputs: one per value, or a single one (empty when null).
@@ -197,7 +206,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
         // Never submits the form while the list is open.
         if (!open) return
         event.preventDefault()
-        if (active >= 0) pick(active)
+        if (active >= 0 && visible.includes(active)) pick(active)
         break
       case 'Escape':
         if (open) {
@@ -234,7 +243,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
   }
 
   const onBoxBlur = (event: FocusEvent<HTMLDivElement>) => {
-    boxProps.onBlur()
+    boxProps.onBlur(event)
     if (box.current?.contains(event.relatedTarget as Node | null)) return
     close()
     reset()
@@ -273,7 +282,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
     if (!scroll.current) return
     scroll.current = false
     popup.current?.querySelector('.combobox_option.active')?.scrollIntoView({ block: 'nearest' })
-  })
+  }, [active, open])
 
   // Spread on the input (or the `renderMain` control).
   const inputProps = {
@@ -314,7 +323,9 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
           {visible.map((i) => (
             <li
               id={optionId(i)}
-              key={i}
+              key={
+                typeof items[i].value === 'string' || typeof items[i].value === 'number' ? String(items[i].value) : i
+              }
               className={cx(
                 'combobox_option',
                 i === active && 'active',
@@ -372,7 +383,7 @@ export function Combobox<V extends string | number = string>(props: ComboboxProp
         renderMain(inputProps)
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control combobox_control"
           type="text"
           autoComplete="off"

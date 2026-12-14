@@ -1,7 +1,16 @@
 // Shared behavior of every input control: id, Field wiring, validation
 // (Standard Schema + native constraints), touched / valid / invalid state, and
 // the combobox binding used by <Suggestions>.
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEvent,
+  type FormEvent,
+  type ReactNode,
+} from 'react'
 import { cx, isEmpty, onInvalid, toneClasses, validate, type Schema, type ToneProps } from '../../utils'
 import { useField } from '../field/context'
 import { useLatest } from './useLatest'
@@ -49,17 +58,20 @@ export function useControl(props: ControlProps, value: unknown, options: Options
   const [message, setMessage] = useState<string>()
 
   useEffect(() => {
+    if (!el.current) return
     let cancelled = false
-    validate(props.schema, value).then((schemaMessage) => {
-      const target = el.current
-      if (cancelled || !target) return
-      const requiredMessage =
-        options.customRequired && props.required && isEmpty(value)
-          ? (props.requiredMessage ?? 'Please fill out this field.')
-          : ''
-      target.setCustomValidity(schemaMessage ?? requiredMessage)
-      setMessage(target.validationMessage || undefined)
-    })
+    validate(props.schema, value)
+      .then((schemaMessage) => {
+        const target = el.current
+        if (cancelled || !target) return
+        const requiredMessage =
+          options.customRequired && props.required && isEmpty(value)
+            ? (props.requiredMessage ?? 'Please fill out this field.')
+            : ''
+        target.setCustomValidity(schemaMessage ?? requiredMessage)
+        setMessage(target.validationMessage || undefined)
+      })
+      .catch(() => {})
     return () => {
       cancelled = true
     }
@@ -79,16 +91,20 @@ export function useControl(props: ControlProps, value: unknown, options: Options
   }, [options.group, setLabelFor])
 
   // Latest `pick`, so the registered binding doesn't change on every render.
+  // Only syncs into Field when a sibling <Suggestions> is mounted, avoiding
+  // an extra Field + input re-render on every keystroke otherwise.
   const pick = useLatest(options.suggest?.pick)
   const setControl = field?.setControl
+  const hasSuggestions = !!field?.suggestions
   const query = options.suggest?.query
   const exclude = options.suggest?.exclude
+  const excludeKey = exclude?.join('\n')
   useEffect(() => {
-    if (query === undefined || !setControl) return
+    if (query === undefined || !setControl || !hasSuggestions) return
     setControl({ query, exclude, pick: (v) => pick.current?.(v), anchor: () => box.current, input: () => el.current })
     // `exclude` compared by content (a new array each render); `pick` is a stable ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setControl, query, exclude?.join('\n')])
+  }, [setControl, hasSuggestions, query, excludeKey])
   useEffect(() => () => setControl?.(null), [setControl])
 
   const invalid = (touched && !!message) || !!field?.error
@@ -109,7 +125,10 @@ export function useControl(props: ControlProps, value: unknown, options: Options
     disabled: props.disabled,
     className: cx(props.className, ...toneClasses(props), props.small && 'small'),
     style: props.style,
-    onBlur: () => setTouched(true),
+    onBlur: (event: FocusEvent<HTMLDivElement>) => {
+      if (event.currentTarget.contains(event.relatedTarget as Node | null)) return
+      setTouched(true)
+    },
     onInvalidCapture: (event: FormEvent) => {
       setTouched(true)
       onInvalid(event.nativeEvent)

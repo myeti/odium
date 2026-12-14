@@ -1,7 +1,8 @@
 <script lang="ts">
 export const meta = {
   title: 'Line heights',
-  description: 'base (1.5) for running text, tight (1.25) for UI: controls, titles, table cells.',
+  description:
+    'base (1.5) for running text, by default; tight (1.25) for UI — controls, titles, table cells — and the .tight Text modifier.',
 }
 </script>
 
@@ -14,8 +15,7 @@ import { Grid, GridItem } from '@odium-ui/vue'
     <GridItem>
       <div class="stack small">
         <p class="text strong">line-height-base</p>
-        <!-- A token sample. -->
-        <p class="text" :style="{ lineHeight: 'var(--od-line-height-base)' }">
+        <p class="text">
           Reports are generated every night and kept for a year. Older reports are archived, and can be restored from
           the settings of the workspace.
         </p>
@@ -24,7 +24,7 @@ import { Grid, GridItem } from '@odium-ui/vue'
     <GridItem>
       <div class="stack small">
         <p class="text strong">line-height-tight</p>
-        <p class="text" :style="{ lineHeight: 'var(--od-line-height-tight)' }">
+        <p class="text tight">
           Reports are generated every night and kept for a year. Older reports are archived, and can be restored from
           the settings of the workspace.
         </p>

@@ -12,7 +12,6 @@
 //   --od-column-chart-color   set inline per column and legend item (from
 //                             `color`, `tone` or --od-color-chart-1…6)
 
-@use '../tools' as od;
 @use 'chart';
 @include chart.root(column-chart);
 @include chart.cartesian(column-chart);
@@ -32,7 +31,7 @@
 .column-chart_column {
   // A faint glow in the series' color (dark theme only, see --od-chart-glow).
   filter: drop-shadow(
-    0 0 calc(var(--od-chart-glow, 0) * 0.75) color-mix(in srgb, var(--od-column-chart-color) 45%, transparent)
+    0 0 calc(var(--od-chart-glow, 0rem) * 0.75) color-mix(in srgb, var(--od-column-chart-color) 45%, transparent)
   );
   transition:
     opacity var(--od-duration-fast) var(--od-easing-standard),

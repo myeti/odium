@@ -1,10 +1,11 @@
-import type { InputHTMLAttributes, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithRef, ReactNode, Ref } from 'react'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max'
 >
 
@@ -48,10 +49,12 @@ export function DateInput(props: DateInputProps) {
     min,
     max,
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   return (
     <InputBox {...boxProps}>
@@ -59,7 +62,7 @@ export function DateInput(props: DateInputProps) {
         renderMain(controlProps)
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control date-input_control"
           type={type}
           min={min}

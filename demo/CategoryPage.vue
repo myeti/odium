@@ -12,7 +12,6 @@ defineProps<{ category: Category }>()
       <ActionCard
         :title="component.title"
         :description="component.description"
-        :icon="category.icon"
         :to="`/styleguide/${category.name}/${component.name}`"
       />
     </GridItem>

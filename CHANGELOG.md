@@ -7,11 +7,71 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+Authentication, reworked into building blocks.
+
+### Added
+
+- **Chat**: `Chat`, a conversation window — header, a log that follows the
+  newest message, the composer — embedded (`height`, `fill`) or floating at
+  the corner of the screen (`pip`, opened by a `.chat-launcher` button);
+  `ChatMessage` (theirs or yours, in runs, with a status, or typing);
+  `ChatComposer` (a growing field, your tools, Enter to send). `feed` lays a
+  conversation between many out as in Slack or Teams: rows on the same side,
+  each with its author, no bubbles.
+- **GridItem**: spans by the width of the grid's container —
+  `span-cols-medium` (48rem), `span-cols-large` (64rem) — and a span of 0
+  hides an item: panes that adapt to the room beside the MainMenu, not only
+  to the screen.
+- **Panel**: `fit`, a body without padding — a List, a Table or a Chat reaches
+  the panel's edges.
+- **Text**: modifiers for the whole type scale (`.xxsmall` to `.xxlarge`),
+  weights (`.medium`, `.bold`), faces (`.display`, `.mono`, `.label`) and
+  `.tight`.
+- **Heading**: `flush`, no room of its own around it.
+- **Divider**: a CSS element — `<hr class="divider">`, or a text between two
+  rules, `<p class="divider">or</p>`.
+- **Text**: a `.center` modifier.
+- The demo, now titled **Odium UI**, has a **Setup** page: what the library is,
+  then install, styles, fonts, a first page in Vue, React or HTML, theming;
+  a **Team chat** page (channels, direct messages, and an assistant that answers) and an **Emails** page (a webmail: three panes on large screens, the list with the folders or the message below). It has
+  no CSS of its own at all: no stylesheet, no inline style but the library's
+  documented custom properties.
+- Styleguide: every example's code in **Vue, React and HTML / CSS**, showing
+  only its implementation — no metadata, no demo controls or notes.
+
 ### Changed
 
+- **AuthBox** is now only the frame of a step — brand, title, subtitle —
+  around your content: a native form, Fields, Buttons, a Divider, an
+  Announcement. Its `error`, `notice`, `icon` and `footer` are gone: put an
+  Announcement or a line of text in the content instead. The styleguide
+  builds sign in, magic link, sign up and the other steps with it.
+- **Panel**: a little room between the header and the body.
+- **NotificationGroup**: the day label has no background at rest; it covers
+  the items only once the list scrolls (like the Table's sticky header).
+- **NavGroup**: in a retracted MainMenu, the first group shows its rule too,
+  like the others.
+- **Page**: the `paper` column is wider (52rem, was 46rem), and its header
+  stays full width, as on every page.
 - **ColumnChart**: columns are capsules, both ends fully round; a stack is one
   capsule, its segments touching (no more gaps). No line along the plot's
   bottom edge. The dark theme's glow now takes each column's series color.
+
+### Removed
+
+- **LoginBox**, **RegisterBox** and **MagicLinkBox**: build these steps with
+  AuthBox and the form controls (see the AuthBox examples).
+
+### Fixed
+
+- **Grid**: a filled Grid stretched every stacked row to the tallest on
+  phones; its rows share the height from `tablet` up only.
+- **Table**: a sticky header had a background whenever its rows fit (nothing
+  to scroll); it's now transparent until the table scrolls.
+- **MainMenu**: nav items in the footer (Settings, Sign out…) are centered in
+  the retracted rail, like the body's.
+- **Page**: in the `paper` layout, an aside (a QuickMenu) is never squeezed
+  when the margin is narrow: the column gives way.
 
 ## [0.5.0] — 2026-12-10
 

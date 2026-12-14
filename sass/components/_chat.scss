@@ -1,0 +1,406 @@
+// Chat — see docs/components/chat.md
+//
+// A conversation: the window (`.chat`) — a header, a scrolling log of
+// messages, a composer at the bottom — embedded in its container (a
+// Panel's place, a `screen` Page) or floating as a docked window (`.pip`,
+// picture in picture), opened by a `.chat-launcher` button. Messages
+// (`.chat-message`) are bubbles: the others' on the start side with their
+// avatar, yours (`.own`) on the end side, in a soft tint of the accent —
+// or, in a `.feed` (conversations between many: Slack, Teams), rows on the
+// start side, each with its author, without bubbles. The
+// composer (`.chat-composer`) is a bar: a growing text field, your buttons,
+// the send button.
+//
+// Custom properties:
+//   --od-chat-pip-width    `.pip`: default 24rem
+//   --od-chat-pip-height   `.pip`: default 36rem
+//   --od-chat-bubble-max   a bubble's maximum width; default 80%
+//   --od-chat-height       embedded: default 100% of its container (`height` prop)
+
+@use '../tools' as od;
+
+$pip-gap: var(--od-space-l);
+
+// The window.
+.chat {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--od-chat-height, 100%);
+  min-block-size: 0;
+  overflow: hidden;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+
+  @include od.surface;
+
+  box-shadow: var(--od-shadow-edge), var(--od-shadow-m);
+
+  // Takes the remaining height of a column (a `screen` Page, a filled Panel),
+  // as it fills a grid cell.
+  &.fill {
+    flex: 1 1 auto;
+  }
+
+  // Docked at the inline-end bottom corner, above the page.
+  &.pip {
+    position: fixed;
+    inset-block-end: $pip-gap;
+    inset-inline-end: $pip-gap;
+    z-index: 40;
+    inline-size: min(var(--od-chat-pip-width, 24rem), calc(100vw - 2 * #{$pip-gap}));
+    block-size: min(var(--od-chat-pip-height, 36rem), calc(100dvh - 2 * #{$pip-gap}));
+    box-shadow: var(--od-shadow-edge), var(--od-shadow-l);
+    transition:
+      opacity var(--od-duration-base) var(--od-easing-standard),
+      translate var(--od-duration-base) var(--od-easing-standard);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--od-space-m);
+    }
+
+    // Phones: the whole screen.
+    @include od.down(tablet) {
+      inset: 0;
+      inline-size: auto;
+      block-size: auto;
+      border-radius: 0;
+    }
+  }
+}
+
+.chat_header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--od-space-s);
+  padding: var(--od-space-s) var(--od-space-m);
+  border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+}
+
+.chat_heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: var(--od-line-height-tight);
+}
+
+.chat_title {
+  @include od.truncate;
+
+  margin: 0;
+  font-size: var(--od-font-size-m);
+  font-weight: var(--od-font-weight-semibold);
+}
+
+.chat_subtitle {
+  @include od.truncate;
+
+  margin: 0;
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.chat_actions {
+  display: flex;
+  flex: none;
+  gap: var(--od-space-xs);
+}
+
+// The log: scrolls on its own, follows the newest message.
+.chat_messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--od-space-s);
+  min-block-size: 0;
+  padding: var(--od-space-m);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+
+  // A day between the messages (`<p class="divider">Today</p>`).
+  > .divider {
+    margin-block: var(--od-space-xs);
+  }
+}
+
+.chat_composer {
+  flex: none;
+  padding: var(--od-space-s) var(--od-space-m) var(--od-space-m);
+}
+
+// A message.
+.chat-message {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--od-space-s);
+  max-inline-size: var(--od-chat-bubble-max, 80%);
+
+  &.own {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+  }
+
+  // The next message of the same author: closer, without its name.
+  &.continued {
+    margin-block-start: calc(-1 * var(--od-space-xs));
+  }
+}
+
+.chat-message_avatar {
+  flex: none;
+
+  // Keeps its room in a continued run, so the bubbles stay aligned.
+  .chat-message.continued > & {
+    visibility: hidden;
+  }
+}
+
+.chat-message_content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--od-space-xxs);
+  min-inline-size: 0;
+
+  .chat-message.own > & {
+    align-items: flex-end;
+  }
+}
+
+.chat-message_meta {
+  display: flex;
+  gap: var(--od-space-s);
+  margin: 0;
+  padding-inline: var(--od-space-xs);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xs);
+}
+
+.chat-message_author {
+  color: var(--od-color-text);
+  font-weight: var(--od-font-weight-medium);
+}
+
+.chat-message_bubble {
+  padding: var(--od-space-s) var(--od-space-m);
+  overflow-wrap: anywhere;
+  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border-radius: var(--od-radius-l);
+  border-end-start-radius: var(--od-radius-s);
+  background: var(--od-color-surface-raised);
+  box-shadow: var(--od-shadow-edge);
+  line-height: var(--od-line-height-base);
+
+  // Paragraphs, lists, code inside.
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+
+  .chat-message.own & {
+    border-color: color-mix(in srgb, var(--od-color-primary) 30%, transparent);
+    border-radius: var(--od-radius-l);
+    border-end-end-radius: var(--od-radius-s);
+    background: var(--od-gradient-soft), var(--od-color-surface-raised);
+  }
+
+  .chat-message.error & {
+    border-color: var(--od-color-danger);
+  }
+}
+
+.chat-message_status {
+  margin: 0;
+  padding-inline: var(--od-space-xs);
+  color: var(--od-color-text-muted);
+  font-size: var(--od-font-size-xxs);
+
+  .chat-message.error & {
+    color: var(--od-color-danger);
+  }
+}
+
+// Typing: three dots, pulsing in turn (still under reduced motion).
+.chat-message_typing {
+  display: flex;
+  gap: var(--od-space-xs);
+  padding-block: var(--od-space-xs);
+
+  > span {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-radius: var(--od-radius-full);
+    background: var(--od-color-text-muted);
+    animation: chat-typing calc(6 * var(--od-duration-base)) var(--od-easing-standard) infinite;
+
+    &:nth-child(2) {
+      animation-delay: calc(var(--od-duration-base));
+    }
+
+    &:nth-child(3) {
+      animation-delay: calc(2 * var(--od-duration-base));
+    }
+  }
+}
+
+.chat-message_typing-label {
+  @include od.visually-hidden;
+}
+
+// `.feed`: conversations between many (Slack, Teams). Every message is a row
+// on the start side — avatar, author and time, then the text — yours too;
+// no bubbles; a row highlights under the pointer.
+.chat.feed {
+  .chat_messages {
+    gap: 0;
+    padding-inline: 0;
+
+    > .divider {
+      margin-inline: var(--od-space-m);
+    }
+  }
+
+  .chat-message {
+    flex-direction: row;
+    align-self: stretch;
+    align-items: flex-start;
+    gap: var(--od-space-s);
+    max-inline-size: none;
+    margin-block-start: var(--od-space-s);
+    padding: var(--od-space-xs) var(--od-space-m);
+    transition: background-color var(--od-duration-fast) var(--od-easing-standard);
+
+    &:hover {
+      background: var(--od-color-surface-hover);
+    }
+
+    &.continued {
+      margin-block-start: 0;
+      padding-block-start: 0;
+    }
+  }
+
+  .chat-message_avatar {
+    padding-block-start: var(--od-space-xxs);
+  }
+
+  .chat-message_content {
+    flex: 1;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .chat-message_meta,
+  .chat-message_status {
+    padding-inline: 0;
+  }
+
+  .chat-message_author {
+    font-size: var(--od-font-size-m);
+    font-weight: var(--od-font-weight-semibold);
+  }
+
+  .chat-message_meta {
+    align-items: baseline;
+  }
+
+  .chat-message_bubble,
+  .chat-message.own .chat-message_bubble {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .chat-message.error .chat-message_bubble {
+    color: var(--od-color-danger);
+  }
+}
+
+// The composer: a bar like an input box — your buttons, a growing text
+// field, the send button.
+.chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--od-space-xs);
+  margin: 0;
+  padding: var(--od-space-xs);
+  border: var(--od-border-width-thin) solid var(--od-input-border, var(--od-color-border-strong));
+  border-radius: var(--od-radius-l);
+  background: var(--od-color-field);
+  transition:
+    border-color var(--od-duration-fast) var(--od-easing-standard),
+    box-shadow var(--od-duration-fast) var(--od-easing-standard);
+
+  &:focus-within {
+    border-color: var(--od-color-primary);
+    box-shadow: 0 0 0 0.1875rem var(--od-color-primary-soft);
+  }
+
+  &.disabled {
+    opacity: 0.55;
+  }
+}
+
+.chat-composer_input {
+  flex: 1;
+  min-inline-size: 0;
+  // One line, growing up to a few (then it scrolls).
+  min-block-size: 2rem;
+  max-block-size: 10rem;
+  margin: 0;
+  padding: var(--od-space-xs) var(--od-space-s);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: var(--od-line-height-base);
+  resize: none;
+  field-sizing: content;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--od-color-text-muted);
+    opacity: 1;
+  }
+}
+
+.chat-composer_tools {
+  display: flex;
+  flex: none;
+  gap: var(--od-space-xxs);
+}
+
+// Opens a `.pip` Chat: a round button at its place, the corner of the screen.
+.chat-launcher {
+  position: fixed;
+  inset-block-end: $pip-gap;
+  inset-inline-end: $pip-gap;
+  z-index: 40;
+  box-shadow: var(--od-shadow-l), var(--od-shadow-glow);
+}
+
+@keyframes chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}

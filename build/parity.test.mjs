@@ -14,8 +14,9 @@ import { renderToString } from '@vue/server-renderer'
 import * as R from '../packages/react/dist/react/index.js'
 import * as V from '../packages/vue/dist/vue/index.js'
 
-// Attributes holding generated ids (or framework-specific bookkeeping).
-const ignored = new Set([
+// Attributes holding generated ids: normalize their values rather than dropping
+// them, so missing ARIA / linking attributes in either framework are caught.
+const idAttrs = new Set([
   'id',
   'for',
   'name',
@@ -28,8 +29,9 @@ const ignored = new Set([
   'list',
   'form',
   'headers',
-  'data-v-app',
 ])
+
+const ignored = new Set(['data-v-app'])
 
 function normalizeTag(tag) {
   const match = tag.match(/^<([a-zA-Z][\w-]*)([\s\S]*?)(\/?)>$/)
@@ -41,6 +43,10 @@ function normalizeTag(tag) {
     if (ignored.has(k)) continue
     // Vue writes an empty `style` attribute when there's no style.
     if (k === 'style' && value === '') continue
+    if (idAttrs.has(k)) {
+      if (value !== '') attrs.push(`${k}="__id__"`)
+      continue
+    }
     // React writes `inputMode`, `tabIndex`…; Vue writes `value` for `value=""`.
     attrs.push(value === '' ? k : `${k}="${value.replace(/;\s*$/, '').replace(/:\s*/g, ':').replace(/;\s*/g, ';')}"`)
   }
@@ -441,85 +447,198 @@ const cases = [
   ],
   [
     'AuthBox',
-    () =>
-      react(
-        R.AuthBox,
-        { title: 'T', subtitle: 'S', level: 2, error: 'E', brand: 'B', footer: 'F', icon: 'i.svg' },
-        'Body',
-      ),
+    () => react(R.AuthBox, { title: 'T', subtitle: 'S', level: 2, brand: 'B' }, 'Body'),
+    () => vue(V.AuthBox, { title: 'T', subtitle: 'S', level: 2 }, { brand: () => 'B', default: () => 'Body' }),
+  ],
+  ['AuthBox (title only)', () => react(R.AuthBox, { title: 'T' }), () => vue(V.AuthBox, { title: 'T' })],
+  [
+    'Heading (flush)',
+    () => react(R.Heading, { title: 'T', flush: true, main: true }),
+    () => vue(V.Heading, { title: 'T', flush: true, main: true }),
+  ],
+  [
+    'Panel (fit)',
+    () => react(R.Panel, { title: 'T', fit: true, scroll: true }, 'Body'),
+    () => vue(V.Panel, { title: 'T', fit: true, scroll: true }, () => 'Body'),
+  ],
+  [
+    'Chat (feed, own message named)',
+    () => react(R.Chat, { title: 'T', feed: true }, r(R.ChatMessage, { own: true, author: 'Me', time: '9:00' }, 'Hi')),
     () =>
       vue(
-        V.AuthBox,
-        { title: 'T', subtitle: 'S', level: 2, error: 'E', icon: 'i.svg' },
-        { brand: () => 'B', footer: () => 'F', default: () => 'Body' },
+        V.Chat,
+        { title: 'T', feed: true },
+        { default: () => v(V.ChatMessage, { own: true, author: 'Me', time: '9:00' }, () => 'Hi') },
       ),
   ],
   [
-    'AuthBox (notice)',
-    () => react(R.AuthBox, { title: 'T', notice: 'N' }, 'Body'),
-    () => vue(V.AuthBox, { title: 'T', notice: 'N' }, () => 'Body'),
+    'GridItem (spans by width)',
+    () => react(R.GridItem, { spanCols: 0, spanColsMedium: 4, spanColsLarge: 3 }, 'x'),
+    () => vue(V.GridItem, { spanCols: 0, spanColsMedium: 4, spanColsLarge: 3 }, () => 'x'),
   ],
   [
-    'LoginBox',
-    () => react(R.LoginBox, { defaultEmail: 'a@b.c', footer: 'F', providers: 'P' }),
-    () => vue(V.LoginBox, { email: 'a@b.c' }, { footer: () => 'F', providers: () => 'P' }),
-  ],
-  [
-    'LoginBox (wrong credentials, options)',
+    'Chat',
+    () => react(R.Chat, { title: 'T', subtitle: 'S', left: 'L', actions: 'A', composer: 'C' }, 'Messages'),
     () =>
-      react(R.LoginBox, {
-        error: 'Wrong',
-        errors: { email: 'Unknown' },
-        remember: true,
-        forgotTo: '/reset',
-        labels: { submit: 'Go' },
-      }),
+      vue(
+        V.Chat,
+        { title: 'T', subtitle: 'S' },
+        { left: () => 'L', actions: () => 'A', composer: () => 'C', default: () => 'Messages' },
+      ),
+  ],
+  [
+    'Chat (pip)',
+    () => react(R.Chat, { title: 'T', pip: true, label: 'Log' }),
+    () => vue(V.Chat, { title: 'T', pip: true, label: 'Log' }),
+  ],
+  [
+    'ChatMessage',
+    () => react(R.ChatMessage, { author: 'Ada Lovelace', time: '10:42', datetime: '2026-12-14T10:42' }, 'Hi'),
+    () => vue(V.ChatMessage, { author: 'Ada Lovelace', time: '10:42', datetime: '2026-12-14T10:42' }, () => 'Hi'),
+  ],
+  [
+    'ChatMessage (own, status)',
+    () => react(R.ChatMessage, { own: true, time: '10:43', status: 'Read' }, 'Hello'),
+    () => vue(V.ChatMessage, { own: true, time: '10:43', status: 'Read' }, () => 'Hello'),
+  ],
+  [
+    'ChatMessage (continued, error, no avatar)',
+    () => react(R.ChatMessage, { author: 'Ada', continued: true, error: true, avatar: false, status: 'Not sent' }, 'x'),
     () =>
-      vue(V.LoginBox, {
-        error: 'Wrong',
-        errors: { email: 'Unknown' },
-        remember: true,
-        forgotTo: '/reset',
-        labels: { submit: 'Go' },
-      }),
-  ],
-  ['LoginBox (loading)', () => react(R.LoginBox, { loading: true }), () => vue(V.LoginBox, { loading: true })],
-  [
-    'RegisterBox',
-    () => react(R.RegisterBox, { name: true, password: true, terms: 'I agree', errors: { email: 'Taken' } }),
-    () => vue(V.RegisterBox, { name: true, password: true, errors: { email: 'Taken' } }, { terms: () => 'I agree' }),
+      vue(V.ChatMessage, { author: 'Ada', continued: true, error: true, avatar: false, status: 'Not sent' }, () => 'x'),
   ],
   [
-    'RegisterBox (sent)',
-    () => react(R.RegisterBox, { defaultSent: true, defaultEmail: 'a@b.c', notice: 'Sent again' }),
-    () => vue(V.RegisterBox, { sent: true, email: 'a@b.c', notice: 'Sent again' }),
+    'ChatMessage (typing)',
+    () => react(R.ChatMessage, { author: 'Ada', typing: true }),
+    () => vue(V.ChatMessage, { author: 'Ada', typing: true }),
   ],
+  ['ChatComposer', () => react(R.ChatComposer, { tools: 'T' }), () => vue(V.ChatComposer, {}, { tools: () => 'T' })],
   [
-    'MagicLinkBox (loading)',
-    () => react(R.MagicLinkBox, { loading: true, defaultEmail: 'a@b.c' }),
-    () => vue(V.MagicLinkBox, { loading: true, email: 'a@b.c' }),
-  ],
-  [
-    'MagicLinkBox (sent, code)',
-    () =>
-      react(R.MagicLinkBox, {
-        defaultSent: true,
-        defaultEmail: 'a@b.c',
-        otp: 4,
-        errors: { code: 'Expired' },
-        resendDelay: 0,
-      }),
-    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', otp: 4, errors: { code: 'Expired' }, resendDelay: 0 }),
-  ],
-  [
-    'MagicLinkBox (sent, link only, loading)',
-    () => react(R.MagicLinkBox, { defaultSent: true, defaultEmail: 'a@b.c', loading: true }),
-    () => vue(V.MagicLinkBox, { sent: true, email: 'a@b.c', loading: true }),
+    'ChatComposer (value, disabled)',
+    () => react(R.ChatComposer, { defaultValue: 'Hi', disabled: true, placeholder: 'P', label: 'L', sendLabel: 'S' }),
+    () => vue(V.ChatComposer, { modelValue: 'Hi', disabled: true, placeholder: 'P', label: 'L', sendLabel: 'S' }),
   ],
   [
     'Page (auth)',
     () => react(R.Page, { layout: 'auth', footer: 'F' }, 'Box'),
     () => vue(V.Page, { layout: 'auth' }, { default: () => 'Box', footer: () => 'F' }),
+  ],
+  [
+    'AlertDialog',
+    () => react(R.AlertDialog, { title: 'Notice', message: 'Saved', success: true }),
+    () => vue(V.AlertDialog, { title: 'Notice', message: 'Saved', success: true }),
+  ],
+  [
+    'CheckboxInput',
+    () => react(R.CheckboxInput, { label: 'Accept', defaultValue: true }),
+    () => vue(V.CheckboxInput, { label: 'Accept', modelValue: true }),
+  ],
+  [
+    'SwitchInput',
+    () => react(R.SwitchInput, { label: 'Alerts', defaultValue: true }),
+    () => vue(V.SwitchInput, { label: 'Alerts', modelValue: true }),
+  ],
+  [
+    'DateInput',
+    () => react(R.DateInput, { type: 'date', defaultValue: '2026-12-14' }),
+    () => vue(V.DateInput, { type: 'date', modelValue: '2026-12-14' }),
+  ],
+  [
+    'SecretInput',
+    () => react(R.SecretInput, { defaultValue: 'secret' }),
+    () => vue(V.SecretInput, { modelValue: 'secret' }),
+  ],
+  [
+    'TextInput',
+    () => react(R.TextInput, { rows: 4, defaultValue: 'Hello' }),
+    () => vue(V.TextInput, { rows: 4, modelValue: 'Hello' }),
+  ],
+  [
+    'Radioboxes',
+    () => react(R.Radioboxes, { options: ['a', 'b'], defaultValue: 'a' }),
+    () => vue(V.Radioboxes, { options: ['a', 'b'], modelValue: 'a' }),
+  ],
+  [
+    'RangeInput',
+    () => react(R.RangeInput, { defaultValue: [20, 80] }),
+    () => vue(V.RangeInput, { modelValue: [20, 80] }),
+  ],
+  ['FileInput', () => react(R.FileInput, { accept: '.pdf' }), () => vue(V.FileInput, { accept: '.pdf' })],
+  [
+    'FileDropInput',
+    () => react(R.FileDropInput, { accept: 'image/*', multiple: true }),
+    () => vue(V.FileDropInput, { accept: 'image/*', multiple: true }),
+  ],
+  [
+    'Field + Suggestions',
+    () => react(R.Field, { label: 'City' }, r(R.StringInput, {}), r(R.Suggestions, { items: ['Paris', 'Lyon'] })),
+    () => vue(V.Field, { label: 'City' }, () => [v(V.StringInput, {}), v(V.Suggestions, { items: ['Paris', 'Lyon'] })]),
+  ],
+  [
+    'ColorInput (toned, small)',
+    () => react(R.ColorInput, { defaultValue: '#336699', main: true, small: true }),
+    () => vue(V.ColorInput, { modelValue: '#336699', main: true, small: true }),
+  ],
+  [
+    'DisclosureGroup',
+    () => react(R.DisclosureGroup, { exclusive: true }, r(R.Disclosure, { title: 'Q1' }, 'A1')),
+    () => vue(V.DisclosureGroup, { exclusive: true }, () => v(V.Disclosure, { title: 'Q1' }, () => 'A1')),
+  ],
+  [
+    'Dropdown (label + separator)',
+    () =>
+      react(
+        R.Dropdown,
+        { label: 'More' },
+        r(R.DropdownLabel, {}, 'Actions'),
+        r(R.DropdownItem, {}, 'Edit'),
+        r(R.DropdownSeparator, {}),
+        r(R.DropdownItem, { danger: true }, 'Delete'),
+      ),
+    () =>
+      vue(V.Dropdown, { label: 'More' }, () => [
+        v(V.DropdownLabel, {}, () => 'Actions'),
+        v(V.DropdownItem, {}, () => 'Edit'),
+        v(V.DropdownSeparator, {}),
+        v(V.DropdownItem, { danger: true }, () => 'Delete'),
+      ]),
+  ],
+  [
+    'MediaCard',
+    () => react(R.MediaCard, { src: '/cover.png', alt: 'Cover', title: 'T', description: 'D' }),
+    () => vue(V.MediaCard, { src: '/cover.png', alt: 'Cover', title: 'T', description: 'D' }),
+  ],
+  [
+    'ProfileCard',
+    () =>
+      react(R.ProfileCard, {
+        name: 'Ada Lovelace',
+        role: 'Engineer',
+        stats: [{ label: 'Projects', value: '12' }],
+      }),
+    () =>
+      vue(V.ProfileCard, {
+        name: 'Ada Lovelace',
+        role: 'Engineer',
+        stats: [{ label: 'Projects', value: '12' }],
+      }),
+  ],
+  [
+    'PieChart',
+    () =>
+      react(R.PieChart, {
+        items: [
+          { label: 'A', value: 2 },
+          { label: 'B', value: 3 },
+        ],
+      }),
+    () =>
+      vue(V.PieChart, {
+        items: [
+          { label: 'A', value: 2 },
+          { label: 'B', value: 3 },
+        ],
+      }),
   ],
 ]
 

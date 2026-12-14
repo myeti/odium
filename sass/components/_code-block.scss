@@ -25,7 +25,8 @@
   align-items: center;
   gap: var(--od-space-s);
   min-block-size: 2.5rem;
-  padding: var(--od-space-xs) var(--od-space-xs) var(--od-space-xs) var(--od-space-m);
+  padding-block: var(--od-space-xs);
+  padding-inline: var(--od-space-m) var(--od-space-xs);
   border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
   background: var(--od-color-surface);
 }
@@ -66,6 +67,40 @@
   tab-size: 2;
   scrollbar-width: thin;
   scrollbar-color: var(--od-color-border) transparent;
+
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      currentcolor var(--od-fade-start),
+      currentcolor calc(100% - var(--od-fade-end)),
+      transparent
+    );
+    animation: code-block-scroll-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  &:focus-visible {
+    @include od.focus-ring(-0.125rem);
+  }
+}
+
+@keyframes code-block-scroll-fade {
+  0% {
+    --od-fade-start: 0;
+    --od-fade-end: 1.75rem;
+  }
+
+  5%,
+  95% {
+    --od-fade-start: 1.25rem;
+    --od-fade-end: 1.75rem;
+  }
+
+  100% {
+    --od-fade-start: 1.25rem;
+    --od-fade-end: 0;
+  }
 }
 
 // Line numbers.

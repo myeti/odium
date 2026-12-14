@@ -44,10 +44,8 @@
     translate var(--od-duration-base) var(--od-easing-standard);
 
   &:hover {
-    border-color: transparent;
-    background:
-      linear-gradient(var(--od-color-surface), var(--od-color-surface)) padding-box,
-      var(--od-gradient-accent) border-box;
+    @include od.gradient-border(var(--od-action-card-bg, var(--od-color-surface)));
+
     box-shadow: var(--od-shadow-l);
     translate: 0 -0.125rem;
   }
@@ -60,7 +58,8 @@
     @include od.focus-ring;
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     opacity: 0.55;
     pointer-events: none;
   }

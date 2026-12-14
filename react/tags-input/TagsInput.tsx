@@ -1,8 +1,8 @@
 import {
   useState,
   type ClipboardEvent,
+  type ComponentPropsWithRef,
   type FocusEvent,
-  type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
   type Ref,
@@ -12,9 +12,10 @@ import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange' | 'name'
 >
 
@@ -65,6 +66,7 @@ export function TagsInput(props: TagsInputProps) {
     onKeyDown: userKeyDown,
     onPaste: userPaste,
     onBlur: userBlur,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
@@ -86,6 +88,7 @@ export function TagsInput(props: TagsInputProps) {
     customRequired: true,
     suggest: { query: draft, pick: addTag, exclude: value },
   })
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   const removeTag = (index: number) => {
     setValue(value.filter((_, i) => i !== index))
@@ -147,7 +150,7 @@ export function TagsInput(props: TagsInputProps) {
         renderMain(inputProps)
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control tags-input_control"
           type="text"
           value={draft}

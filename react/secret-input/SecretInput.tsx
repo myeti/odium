@@ -1,11 +1,12 @@
-import { useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useState, type ComponentPropsWithRef, type ReactNode, type Ref } from 'react'
 import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange'
 >
 
@@ -45,11 +46,13 @@ export function SecretInput(props: SecretInputProps) {
     onChange,
     revealLabel = 'Show password',
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const [revealed, setRevealed] = useState(false)
   const { el, boxProps, controlProps } = useControl(props, value)
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   const toggle = (
     <button
@@ -70,7 +73,7 @@ export function SecretInput(props: SecretInputProps) {
         renderMain(controlProps)
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control secret-input_control"
           type={revealed ? 'text' : 'password'}
           value={value}

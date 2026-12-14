@@ -31,9 +31,42 @@ Single theme only (no `[data-theme]` rules emitted):
 );
 ```
 
+## Preset palettes
+
+Odium ships **seven built-in accent presets**, orthogonal to the `dark` and `light` themes:
+
+| Preset                  | Gradient (`from` → `to`)                         | Brand     |
+| ----------------------- | ------------------------------------------------ | --------- |
+| **`synth`** _(default)_ | Cyan `#06b6d4` → Violet `#8b5cf6`                | `#7c5cff` |
+| **`ember`**             | Dark orange `#ea580c` → Forest green `#15803d`   | `#ea580c` |
+| **`cobalt`**            | Royal blue `#2563eb` → Teal `#14b8a6`            | `#2563eb` |
+| **`aurora`**            | Emerald `#10b981` → Sky `#0ea5e9`                | `#0d9488` |
+| **`flare`**             | Rose `#e11d48` → Amber `#f59e0b`                 | `#e11d48` |
+| **`orchid`**            | Indigo `#6366f1` → Fuchsia `#ec4899`             | `#a855f7` |
+| **`mono`**              | Monochrome silver `#a3a3a3` → Graphite `#525252` | `#737373` |
+
+Pick a default preset at compile time, and optionally restrict which `[data-preset]` rules are emitted for runtime switching (set `$presets: ()` to emit none):
+
+```scss
+@use '@odium-ui/sass' with (
+  $preset: ember,
+  $presets: (
+    synth,
+    ember,
+    cobalt,
+  )
+);
+```
+
+Switch presets at runtime on `<html>` — or on any subtree — with `data-preset`:
+
+```html
+<html data-theme="dark" data-preset="ember"></html>
+```
+
 ## Brand color
 
-One color sets the accent of every theme:
+One color sets the accent of every theme, overriding the active `$preset`:
 
 ```scss
 @use '@odium-ui/sass' with (
@@ -60,23 +93,15 @@ A two-color gradient marks what matters: the main buttons, the current menu
 item, tab and quick-menu markers, progress fills, checked switches and
 boxes, selected segments, the featured pricing card, main key figures.
 
+You can pass a custom `$gradient` (and `$brand`) to override `$preset`:
+
 ```scss
-// Nebula, the default: cyan to violet
 @use '@odium-ui/sass' with (
   $gradient: (
     from: #06b6d4,
     to: #8b5cf6,
   ),
   $brand: #7c5cff
-);
-
-// Ember: dark orange to forest green
-@use '@odium-ui/sass' with (
-  $gradient: (
-    from: #ea580c,
-    to: #15803d,
-  ),
-  $brand: #ea580c
 );
 ```
 

@@ -11,7 +11,9 @@ import { ArrowRight } from '@lucide/vue'
 import { Button, CodeBlock } from '@odium-ui/vue'
 
 const code = `<Page layout="auth">
-  <LoginBox @submit="signIn" :loading="loading" :error="error" />
+  <AuthBox title="Sign in">
+    <form class="form" @submit.prevent="signIn">…</form>
+  </AuthBox>
   <template #footer>© 2026 Acme · Privacy · Terms</template>
 </Page>`
 </script>

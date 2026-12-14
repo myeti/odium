@@ -13,6 +13,8 @@ const value = defineModel<string>({ default: '' })
 const { el, box, valid, invalid, boxAttrs, controlAttrs } = useControl(props, value, {
   suggest: { query: value, pick: (v) => (value.value = v) },
 })
+
+defineExpose({ focus: () => el.value?.focus() })
 </script>
 
 <template>

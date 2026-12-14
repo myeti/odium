@@ -8,6 +8,10 @@ import { examples, type StyleguidePage } from './styleguide'
 const props = defineProps<{ page: StyleguidePage }>()
 
 const items = computed(() => examples(props.page.name))
+
+// Each example's rendered element, for its HTML code.
+const previews: Record<string, Element | null> = {}
+const keep = (path: string) => (el: unknown) => (previews[path] = el as Element | null)
 </script>
 
 <template>
@@ -23,14 +27,14 @@ const items = computed(() => examples(props.page.name))
       <!-- An example that is itself a surface (a panel, a card): no panel around it. -->
       <section v-if="item.bare" :id="item.name" class="stack" :data-quick-menu-label="item.title">
         <!-- Sized like the panels' titles, spaced by the section's stack. -->
-        <Heading
-          :level="3"
-          :title="item.title"
-          :subtitle="item.description"
-          :style="{ '--od-heading-space-before': 0, '--od-heading-space-after': 0 }"
+        <Heading :level="3" :title="item.title" :subtitle="item.description" flush />
+        <div :ref="keep(item.path)" class="stack"><component :is="item.component" /></div>
+        <ShowcaseCode
+          :source="item.source"
+          :react="item.react"
+          :path="item.path"
+          :preview="() => previews[item.path]"
         />
-        <div class="stack"><component :is="item.component" /></div>
-        <ShowcaseCode :source="item.source" :path="item.path" />
       </section>
       <Panel
         v-else
@@ -40,8 +44,13 @@ const items = computed(() => examples(props.page.name))
         :data-quick-menu-label="item.title"
       >
         <div class="stack large">
-          <div class="stack"><component :is="item.component" /></div>
-          <ShowcaseCode :source="item.source" :path="item.path" />
+          <div :ref="keep(item.path)" class="stack"><component :is="item.component" /></div>
+          <ShowcaseCode
+            :source="item.source"
+            :react="item.react"
+            :path="item.path"
+            :preview="() => previews[item.path]"
+          />
         </div>
       </Panel>
     </template>

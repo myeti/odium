@@ -25,5 +25,7 @@ const last = ref('none')
       <DropdownItem :icon="Trash2" danger @select="last = 'Delete'">Delete</DropdownItem>
     </Dropdown>
   </div>
+  <!-- demo -->
   <p class="text muted small">Last action: {{ last }}</p>
+  <!-- /demo -->
 </template>

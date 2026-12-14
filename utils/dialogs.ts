@@ -34,7 +34,10 @@ const emit = () => listeners.forEach((listener) => listener(dialogs))
 
 // Queues a dialog; resolves with the answer (`true` for confirm / OK).
 export function openDialog(request: DialogRequest): Promise<boolean> {
-  if (!listeners.size) console.warn('odium: no ConfirmHost is mounted, the dialog will never show.')
+  if (!listeners.size) {
+    console.warn('odium: no ConfirmHost is mounted, the dialog will never show.')
+    return Promise.resolve(false)
+  }
   const id = ++lastId
   return new Promise((resolve) => {
     resolvers.set(id, resolve)
@@ -49,8 +52,11 @@ export function closeDialog(id: number, value: boolean) {
   if (!resolve) return
   resolvers.delete(id)
   dialogs = dialogs.filter((dialog) => dialog.id !== id)
-  emit()
-  resolve(value)
+  try {
+    emit()
+  } finally {
+    resolve(value)
+  }
 }
 
 export function getDialogs(): readonly DialogEntry[] {

@@ -52,6 +52,8 @@ onMounted(() => sync(open.value))
 // Closing (rather than just removing) restores the focus.
 onBeforeUnmount(() => dialog.value?.open && dialog.value.close())
 
+defineExpose({ open: () => (open.value = true), close: () => (open.value = false) })
+
 // Escape: closed through the model, so a controlled `open` stays in charge.
 const onCancel = (event: Event) => {
   event.preventDefault()

@@ -4,8 +4,9 @@
 // "Earlier"…). Its small label sticks to the top while its items scroll.
 //
 // Custom properties:
-//   --od-notification-group-bg  label background (it covers the scrolled items),
-//                               default: var(--od-panel-bg, var(--od-color-surface))
+//   --od-notification-group-bg  label background, default: transparent; once the
+//                               list scrolls, var(--od-panel-bg, var(--od-color-surface))
+//                               covers the items scrolled under it
 
 @use '../tools' as od;
 
@@ -22,16 +23,32 @@
   z-index: 1;
   padding: var(--od-space-xs) var(--od-space-m);
   border-block-end: var(--od-border-width-thin) solid var(--od-color-border);
+  // Transparent: the label sits on its container's surface. Once the list
+  // scrolls, a background covers the items passing under it — where
+  // scroll-driven animations exist; always, elsewhere.
   background: var(--od-notification-group-bg, var(--od-panel-bg, var(--od-color-surface)));
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-xs);
   font-weight: var(--od-font-weight-semibold);
   line-height: var(--od-line-height-tight);
   text-transform: uppercase;
+
+  @supports (animation-timeline: scroll()) {
+    background: var(--od-notification-group-bg, transparent);
+    animation: notification-group-cover linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 var(--od-space-m);
+  }
 }
 
 .notification-group_items {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@keyframes notification-group-cover {
+  to {
+    background-color: var(--od-notification-group-bg, var(--od-panel-bg, var(--od-color-surface)));
+  }
 }

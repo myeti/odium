@@ -70,6 +70,7 @@ $edge: input.edge($tag-height);
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-s);
   background: var(--od-combobox-tag-bg, var(--od-color-surface-raised));
+  color: var(--od-color-text);
   font-size: var(--od-font-size-s);
   line-height: var(--od-line-height-tight);
 }

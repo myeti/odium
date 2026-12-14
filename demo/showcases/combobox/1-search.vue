@@ -37,8 +37,10 @@ const countries = [
   <Field label="Country" :hint="`Try “cote” · value: ${country}`">
     <Combobox v-model="country" name="country" :options="countries" :icon="Globe" placeholder="Search a country" />
   </Field>
+  <!-- demo -->
   <p class="text muted small">
     ↓ / ↑ open the list and move, Enter picks, Escape closes, then drops the typed text. Enter doesn't submit the form
     while the list is open.
   </p>
+  <!-- /demo -->
 </template>

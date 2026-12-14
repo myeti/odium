@@ -27,8 +27,10 @@ const email = ref('')
       </Field>
     </GridItem>
   </Grid>
+  <!-- demo -->
   <p class="text muted small">
     Without a <code>label</code>, give the control an <code>aria-label</code>. One control per Field: a Field holds a
     single control (and its Suggestions).
   </p>
+  <!-- /demo -->
 </template>

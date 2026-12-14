@@ -60,6 +60,7 @@ $border: var(--od-border-width-thin) solid var(--od-color-border);
   padding-inline: var(--od-space-m);
   border-inline-end: $border;
   background: var(--od-file-input-button-bg, var(--od-color-surface-raised));
+  color: var(--od-color-text);
   font-size: var(--od-font-size-s);
   font-weight: var(--od-font-weight-medium);
   transition: background-color var(--od-duration-fast) var(--od-easing-standard);
@@ -78,5 +79,9 @@ $border: var(--od-border-width-thin) solid var(--od-color-border);
 
   &.empty {
     color: var(--od-color-text-muted);
+
+    .input.plain & {
+      color: color-mix(in srgb, var(--od-input-on) 85%, transparent);
+    }
   }
 }

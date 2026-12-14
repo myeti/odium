@@ -47,7 +47,7 @@ $wide: 26rem;
   --od-avatar-size: var(--od-profile-card-avatar-size, 4rem);
 
   box-shadow:
-    0 0 0 0.1875rem var(--od-color-surface),
+    0 0 0 0.1875rem var(--od-profile-card-bg, var(--od-color-surface)),
     0 0 0 0.25rem var(--od-color-border);
   font-size: var(--od-font-size-l);
 }

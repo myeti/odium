@@ -80,7 +80,6 @@ export function LineChart({
   const [active, setActive] = useState<number | null>(null)
   const [keyboard, setKeyboard] = useState(false)
   const [highlight, setHighlight] = useState<number | null>(null)
-  const [status, setStatus] = useState('')
 
   useLayoutEffect(() => observeSize(plot.current!, setSize), [])
 
@@ -92,37 +91,41 @@ export function LineChart({
   const showLegend = legend ?? series.length > 1
   const axisFormat = format ?? formatCompact
   const valueFormat = (v: number | null | undefined) => (v == null ? '—' : (format ?? formatFull)(v))
-  const dimmed = (i: number) => highlight !== null && highlight !== i
+  const safeActive = active !== null && active < labels.length ? active : null
+  const safeHighlight = highlight !== null && highlight < series.length ? highlight : null
+  const dimmed = (i: number) => safeHighlight !== null && safeHighlight !== i
 
   // Kept while the tooltip fades out.
   const [last, setLast] = useState<number | null>(null)
-  if (active !== null && active !== last) setLast(active)
-  const tip = active ?? last
+  if (safeActive !== null && safeActive !== last) setLast(safeActive)
+  const tip = safeActive ?? (last !== null && last < labels.length ? last : null)
 
   // The tooltip sits beside the label's band (between its neighbors), level
   // with its points, so it never covers the pointer.
   let anchorStyle: CSSProperties | undefined
-  if (model && active !== null && size) {
-    const ys = model.lines.map((l) => l.points[active]?.y).filter((y): y is number => y !== undefined)
+  if (model && safeActive !== null && size) {
+    const ys = model.lines.map((l) => l.points[safeActive]?.y).filter((y): y is number => y !== undefined)
     const top = ys.length ? Math.min(...ys) : 0
     const bottom = ys.length ? Math.max(...ys) : size.height
     anchorStyle = {
-      insetInlineStart: pct(model.xs[active] - model.step / 2, size.width),
+      insetInlineStart: pct(model.xs[safeActive] - model.step / 2, size.width),
       insetBlockStart: pct(top, size.height),
       inlineSize: pct(model.step, size.width),
       blockSize: pct(bottom - top, size.height),
     }
   }
 
-  const announce = (i: number, only: number | null) => {
-    const rows = series.flatMap((s, j) =>
-      only === null || only === j ? [`${s.name}: ${valueFormat(s.values[i])}`] : [],
-    )
-    setStatus(`${labels[i]}, ${rows.join(', ')}`)
-  }
+  const status =
+    keyboard && safeActive !== null
+      ? `${labels[safeActive]}, ${series
+          .flatMap((s, j) =>
+            safeHighlight === null || safeHighlight === j ? [`${s.name}: ${valueFormat(s.values[safeActive])}`] : [],
+          )
+          .join(', ')}`
+      : ''
 
   const onFocus = () => {
-    if (!plot.current?.matches(':focus-visible')) return
+    if (!plot.current?.matches(':focus-visible') || !labels.length) return
     setKeyboard(true)
     setActive((a) => a ?? 0)
   }
@@ -130,12 +133,12 @@ export function LineChart({
     setKeyboard(false)
     setActive(null)
     setHighlight(null)
-    setStatus('')
   }
   const onPointer = (event: PointerEvent) => {
     if (!model || !plot.current || !labels.length) return
     setKeyboard(false)
-    setActive(nearestIndex(model.xs, pointerIn(plot.current, event).x))
+    const next = nearestIndex(model.xs, pointerIn(plot.current, event).x)
+    setActive(next >= 0 ? next : null)
   }
   const onLeave = () => {
     if (!keyboard) setActive(null)
@@ -143,14 +146,15 @@ export function LineChart({
   const onKeyDown = (event: KeyboardEvent) => {
     if (!model || !labels.length) return
     if (event.key === 'Escape') {
-      if (active !== null) event.preventDefault()
+      if (safeActive !== null) event.preventDefault()
       setActive(null)
       return
     }
-    let index = active ?? 0
-    let h = highlight
+    let index = safeActive ?? 0
+    let h = safeHighlight
     const count = series.length
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      if (!count) return
       h =
         event.key === 'ArrowUp'
           ? h === null
@@ -168,7 +172,6 @@ export function LineChart({
     setKeyboard(true)
     setActive(index)
     setHighlight(h)
-    announce(index, h)
   }
 
   return (

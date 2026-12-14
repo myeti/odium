@@ -43,12 +43,12 @@ is shown from the `desktop` breakpoint up.
 
 ## Layouts
 
-| Vue / React `layout` | Class     | For                                                                                                                            |
-| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `default`            | —         | A scrolling page: dashboards, settings                                                                                         |
-| `paper`              | `.paper`  | Reading: a centered column (`--od-page-paper-width`, 46rem), the header and footer lined up on it; an aside sits in the margin |
-| `screen`             | `.screen` | Apps: the page is the viewport (100dvh) and never scrolls — editors, canvases, inboxes, consoles                               |
-| `auth`               | `.auth`   | Before the app: the content centered in the viewport, without a MainMenu — a [LoginBox](./login-box.md), an error page         |
+| Vue / React `layout` | Class     | For                                                                                                                                        |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `default`            | —         | A scrolling page: dashboards, settings                                                                                                     |
+| `paper`              | `.paper`  | Reading: a centered column (`--od-page-paper-width`, 52rem), the footer lined up on it, the header full width; an aside sits in the margin |
+| `screen`             | `.screen` | Apps: the page is the viewport (100dvh) and never scrolls — editors, canvases, inboxes, consoles                                           |
+| `auth`               | `.auth`   | Before the app: the content centered in the viewport, without a MainMenu — an [AuthBox](./auth-box.md), an error page                      |
 
 In a `screen` page, the body is a column its content **fills**, and what's
 too long **scrolls inside**:
@@ -90,7 +90,9 @@ MainMenu, no PageHeader:
 
 ```vue
 <Page layout="auth">
-  <LoginBox :loading="loading" :error="error" @submit="signIn" />
+  <AuthBox title="Sign in">
+    <form class="form" @submit.prevent="signIn">…</form>
+  </AuthBox>
   <template #footer>© 2026 Acme · Privacy · Terms</template>
 </Page>
 ```
@@ -117,4 +119,4 @@ is a `complementary` landmark.
 | ------------------------- | ------------------------------------------------------------------------------------------------- |
 | `--od-page-padding`       | `var(--od-space-l)`                                                                               |
 | `--od-page-sticky-offset` | where the aside and sticky GridItems stick, under the header; default: the height of a PageHeader |
-| `--od-page-paper-width`   | `.paper`: the column's width; default: `46rem`                                                    |
+| `--od-page-paper-width`   | `.paper`: the column's width; default: `52rem`                                                    |

@@ -140,7 +140,8 @@ function run(item: CommandItem) {
   emit('select', item)
   item.action?.()
   if (item.to) {
-    if (router) router.push(item.to)
+    const external = typeof item.to === 'string' && /^([a-z][a-z\d+.-]*:|\/\/)/i.test(item.to)
+    if (router && !external) router.push(item.to)
     else if (typeof item.to === 'string') location.assign(item.to)
   }
 }

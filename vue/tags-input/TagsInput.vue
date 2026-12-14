@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, mergeProps, ref } from 'vue'
 import Icon from '../_internal/Icon.vue'
 import InputBox from '../_internal/InputBox.vue'
 import { useControl, type ControlProps } from '../_internal/useControl'
@@ -49,9 +49,7 @@ function removeTag(index: number) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  // Suggestions first: Enter on an active option picks it (and is prevented).
-  const theirs = controlAttrs.value.onKeydown as ((event: KeyboardEvent) => void) | undefined
-  theirs?.(event)
+  // User and Suggestions handlers run first (merged before ours).
   if (event.defaultPrevented || event.isComposing) return
   if (props.separators.includes(event.key)) {
     // Enter on an empty draft still submits the form.
@@ -74,7 +72,9 @@ function onPaste(event: ClipboardEvent) {
   addTags(parts)
 }
 
-const inputAttrs = computed(() => ({ ...controlAttrs.value, onKeydown }))
+const inputAttrs = computed(() => mergeProps(controlAttrs.value, { onKeydown }))
+
+defineExpose({ focus: () => el.value?.focus() })
 </script>
 
 <template>

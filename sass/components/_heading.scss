@@ -18,6 +18,13 @@
   gap: var(--od-space-s) var(--od-space-m);
   padding-block: var(--od-heading-space-before, var(--od-space-xxl)) var(--od-heading-space-after, var(--od-space-xl));
 
+  // `.flush`: no room of its own around it — in a Stack, or anything that
+  // already spaces its children.
+  &.flush {
+    --od-heading-space-before: 0;
+    --od-heading-space-after: 0;
+  }
+
   // Levels 4 to 6 title a group inside a block (a panel's sections): no room
   // of their own around them, the layout spaces them.
   &:has(> .heading_left .heading_title:is(h4, h5, h6)) {
@@ -36,7 +43,7 @@
 
 .heading_left {
   display: flex;
-  flex: 1;
+  flex: 1 1 12rem;
   grid-area: left;
   align-items: center;
   gap: var(--od-space-s);
@@ -123,11 +130,14 @@
   }
 
   &.plain {
+    // `--od-tone-on` doesn't inherit: hand it down to the subtitle.
+    --od-heading-on: var(--od-tone-on);
+
     background: var(--od-tone);
     color: var(--od-tone-on);
   }
 
   &.plain .heading_subtitle {
-    color: color-mix(in srgb, var(--od-tone-on) 80%, transparent);
+    color: color-mix(in srgb, var(--od-heading-on) 80%, transparent);
   }
 }

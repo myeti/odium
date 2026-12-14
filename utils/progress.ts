@@ -7,7 +7,9 @@ export function progress(value: number | null | undefined, max = 100): number | 
   return value == null || Number.isNaN(value) ? null : percent(value, 0, max)
 }
 
+const percentFormat = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 0 })
+
 // "45%", in the user's locale.
 export function formatPercent(share: number): string {
-  return new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 0 }).format(share / 100)
+  return percentFormat.format(share / 100)
 }

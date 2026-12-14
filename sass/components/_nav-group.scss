@@ -8,8 +8,9 @@
     margin-block-start: var(--od-space-m);
   }
 
-  // Retracted: the label is hidden, groups are separated by a rule instead.
-  .main-menu.retracted & + &::before {
+  // Retracted: the label is hidden, a rule stands in for it — above every
+  // group, the first one included.
+  .main-menu.retracted &::before {
     content: '';
     display: block;
     block-size: var(--od-border-width-thin);

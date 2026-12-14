@@ -27,8 +27,8 @@ $theme: (
     focus: var(--od-color-primary),
     // The gradient's stops (config `$gradient`, or `--od-gradient-from` /
     // `--od-gradient-to`), at a lightness where white text stays AA on them.
-    gradient-from: oklch(from var(--od-gradient-from) 0.52 min(c, 0.15) h),
-    gradient-to: oklch(from var(--od-gradient-to) 0.48 min(c, 0.2) h),
+    gradient-from: oklch(from var(--od-gradient-from) 0.535 min(c, 0.2) h),
+    gradient-to: oklch(from var(--od-gradient-to) 0.5 min(c, 0.2) h),
     success: #106f47,
     warning: #875500,
     danger: #b42b2b,
@@ -66,14 +66,26 @@ $theme: (
       linear-gradient(to top, rgb(16 24 40 / 0.02), transparent 50%),
     ),
   ),
+  // OKLCH derivation parameters used by :root, [data-theme], and [data-preset]
+  // so presets stay WCAG AA on any subtree in either theme.
+  accent: (
+    primary-l: 0.5,
+    primary-c: 0.2,
+    primary-soft-a: 0.1,
+    gradient-from-l: 0.535,
+    gradient-from-c: 0.2,
+    gradient-to-l: 0.5,
+    gradient-to-c: 0.2,
+    gradient-soft-a: 0.1,
+  ),
   neon: (
     // No halos on light surfaces: neon only glows in the dark.
-    radius: 0,
+    radius: 0rem,
   ),
   chart: (
     // A glow around lines and points, in their own color: traces on a screen
     // in the dark theme, none in the light one.
-    glow: 0,
+    glow: 0rem,
   ),
   // Share of a color in tinted backgrounds (buttons…), at rest / hover / active.
   tints: (

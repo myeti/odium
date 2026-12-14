@@ -24,10 +24,12 @@ const selected = computed(() => items.find((item) => String(item.id) === route.q
 </script>
 
 <template>
+  <!-- demo -->
   <p class="text muted small">
     In a real screen page, <code>&lt;Grid fill&gt;</code> takes the page's height. Here the example sets the rows'
     height (<code>--od-grid-row-height</code>) to stand in for it.
   </p>
+  <!-- /demo -->
   <!-- A documented custom property, standing in for the screen's height. -->
   <Grid :cols="12" :style="{ '--od-grid-row-height': '22rem' }">
     <GridItem :span-cols="5">

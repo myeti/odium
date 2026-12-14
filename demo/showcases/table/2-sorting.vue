@@ -35,5 +35,7 @@ const sort = ref<TableSort | null>({ key: 'date', direction: 'desc' })
 
 <template>
   <Table v-model:sort="sort" :columns="columns" :rows="invoices" caption="Recent invoices" hide-caption />
+  <!-- demo -->
   <p class="text muted small">Sorted by {{ sort ? `${sort.key} (${sort.direction})` : 'nothing' }}</p>
+  <!-- /demo -->
 </template>

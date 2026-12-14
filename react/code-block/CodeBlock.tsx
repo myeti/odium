@@ -31,11 +31,24 @@ export function CodeBlock({
   ...props
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
+  const mounted = useRef(true)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      clearTimeout(timer.current)
+    }
+  }, [])
 
   const onCopy = async () => {
-    await navigator.clipboard.writeText(code)
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(code)
+    } catch {
+      return
+    }
+    if (!mounted.current) return
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2000)

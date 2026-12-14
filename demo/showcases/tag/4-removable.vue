@@ -20,12 +20,16 @@ const remove = (filter: string) => (filters.value = filters.value.filter((f) => 
 <template>
   <div class="stack row">
     <Tag v-for="filter in filters" :key="filter" soft removable :label="filter" @remove="remove(filter)" />
+    <!-- demo -->
     <Button v-if="filters.length < all.length" small soft :icon-left="RotateCcw" @click="filters = [...all]">
       Reset
     </Button>
+    <!-- /demo -->
   </div>
+  <!-- demo -->
   <p class="text muted small">
     Pass the text as <code>label</code>, not in the slot, so that the button's name includes it;
     <code>remove-label</code> translates it ("Retirer Design").
   </p>
+  <!-- /demo -->
 </template>

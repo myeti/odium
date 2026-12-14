@@ -38,9 +38,9 @@ $padding: var(--od-panel-padding, var(--od-space-m));
   min-block-size: 0;
   padding: $padding;
 
-  // The header's padding already separates them.
+  // The header's padding separates them, plus a little room.
   .panel_header + & {
-    padding-block-start: 0;
+    padding-block-start: var(--od-space-s);
   }
 }
 
@@ -83,17 +83,24 @@ $padding: var(--od-panel-padding, var(--od-space-m));
   }
 
   &.plain {
+    &:not(.main, .danger, .warn, .success, .invert) {
+      --od-tone: var(--od-color-text-muted);
+    }
+
+    // `--od-tone-on` doesn't inherit: hand it down to the header and footer.
+    --od-panel-on: var(--od-tone-on);
+
     border-color: transparent;
     background: var(--od-tone);
     box-shadow: var(--od-shadow-highlight), od.neon(var(--od-tone), 35%), var(--od-shadow-m);
     color: var(--od-tone-on);
 
     .heading_subtitle {
-      color: color-mix(in srgb, var(--od-tone-on) 80%, transparent);
+      color: color-mix(in srgb, var(--od-panel-on) 80%, transparent);
     }
 
     .panel_footer {
-      border-color: color-mix(in srgb, var(--od-tone-on) 25%, transparent);
+      border-color: color-mix(in srgb, var(--od-panel-on) 25%, transparent);
     }
   }
 }
@@ -102,15 +109,15 @@ $padding: var(--od-panel-padding, var(--od-space-m));
 // matters (a headline figure, an alert). In the tone, or muted.
 $frame-length: 0.75rem;
 $frame-width: var(--od-border-width-thin);
-$frame-color: var(--od-panel-frame);
+$frame-color: var(--od-panel-frame, var(--od-panel-frame-default));
 
 .panel.framed {
-  --od-panel-frame: var(--od-color-text-muted);
+  --od-panel-frame-default: var(--od-color-text-muted);
 
   position: relative;
 
   &:is(.main, .danger, .warn, .success, .invert) {
-    --od-panel-frame: var(--od-tone);
+    --od-panel-frame-default: var(--od-tone);
   }
 
   &::after {
@@ -165,5 +172,43 @@ $frame-color: var(--od-panel-frame);
   > .panel_body {
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--od-color-border-strong) transparent;
+
+    @supports (animation-timeline: scroll()) {
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        currentcolor var(--od-fade-start),
+        currentcolor calc(100% - var(--od-fade-end)),
+        transparent
+      );
+      animation: panel-scroll-fade linear both;
+      animation-timeline: scroll(self block);
+    }
   }
+}
+
+@keyframes panel-scroll-fade {
+  0% {
+    --od-fade-start: 0;
+    --od-fade-end: 1.5rem;
+  }
+
+  5%,
+  95% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 1.5rem;
+  }
+
+  100% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 0;
+  }
+}
+
+// `.fit`: the body has no padding — its content (a List, a Table, a Chat)
+// reaches the panel's edges, rows highlighting from side to side.
+.panel.fit > .panel_body {
+  padding: 0;
 }

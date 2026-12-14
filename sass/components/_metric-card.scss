@@ -131,7 +131,11 @@
   .metric-card_bar {
     inline-size: 50%;
     block-size: 0.1875rem;
-    background: none;
+    background: color-mix(in srgb, var(--od-metric-card-tone) 16%, transparent);
+  }
+
+  .metric-card_fill {
+    min-inline-size: min(100%, 0.75rem);
   }
 }
 

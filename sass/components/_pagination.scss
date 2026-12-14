@@ -4,7 +4,7 @@
 // .plain`. Page numbers are at least square; the chevrons are mirrored in
 // right-to-left. Wraps on narrow screens.
 
-@use '../tools' as od;
+@use 'button';
 
 .pagination_list {
   display: flex;
@@ -22,7 +22,7 @@
 
 // On a Button: numbers as wide as high at least, with aligned digits.
 .pagination_button {
-  min-inline-size: var(--od-button-height, 2.5rem);
+  min-inline-size: button.$height;
   font-variant-numeric: tabular-nums;
 }
 

@@ -34,7 +34,9 @@ const tabs = computed(() =>
   ),
 )
 const active = computed(() =>
-  tabs.value.some((t) => t.name === model.value) ? model.value : tabs.value.find((t) => !t.disabled)?.name,
+  tabs.value.some((t) => t.name === model.value && !t.disabled)
+    ? model.value
+    : tabs.value.find((t) => !t.disabled)?.name,
 )
 
 provide(tabsKey, {
@@ -42,7 +44,10 @@ provide(tabsKey, {
   keepMounted: toRef(props, 'keepMounted'),
   register(entry) {
     entries.push(entry)
-    return () => entries.splice(entries.indexOf(entry), 1)
+    return () => {
+      const i = entries.indexOf(entry)
+      if (i >= 0) entries.splice(i, 1)
+    }
   },
 })
 
@@ -88,8 +93,16 @@ function measure() {
     if (tab) resize.observe(tab)
     observed = tab
   }
-  if (!tab) return (indicator.value = { left: 0, width: 0, animate: false })
-  indicator.value = { left: tab.offsetLeft, width: tab.offsetWidth, animate: indicator.value.width > 0 }
+  if (!tab) {
+    if (indicator.value.width !== 0 || indicator.value.left !== 0) {
+      indicator.value = { left: 0, width: 0, animate: false }
+    }
+    return
+  }
+  const left = tab.offsetLeft
+  const width = tab.offsetWidth
+  if (left === indicator.value.left && width === indicator.value.width) return
+  indicator.value = { left, width, animate: indicator.value.width > 0 }
 }
 
 watch([active, tabs, () => props.pills, () => props.stretch], measure, { flush: 'post' })

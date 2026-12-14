@@ -28,7 +28,9 @@ const scss = `@use '@odium-ui/sass' with (
 
 <template>
   <CodeBlock :code="scss" title="styles/app.scss" language="scss" line-numbers />
+  <!-- demo -->
   <p class="text muted small">
     <code>--od-code-block-max-height</code> changes the maximum height; the block scrolls on both axes.
   </p>
+  <!-- /demo -->
 </template>

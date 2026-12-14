@@ -7,11 +7,11 @@
 // Layouts: default (the page scrolls), `.paper` (a centered reading column),
 // `.screen` (the page is the viewport, its content fills it and scrolls
 // inside: editors, inboxes, consoles — from `tablet` up), `.auth` (the
-// content centered in the viewport: a LoginBox before the app, an error page).
+// content centered in the viewport: an AuthBox before the app, an error page).
 //
 // Custom properties:
 //   --od-page-padding       default: var(--od-space-l)
-//   --od-page-paper-width   `.paper`: the column's width; default: 46rem
+//   --od-page-paper-width   `.paper`: the column's width; default: 52rem
 //   --od-page-sticky-offset  where the aside and sticky GridItems stick, under
 //                            the sticky header; default: a PageHeader's height
 
@@ -64,7 +64,9 @@ $padding: var(--od-page-padding, var(--od-space-l));
 // width.
 @include od.down(tablet) {
   .main-menu ~ .page,
-  .main-menu.attached ~ .page {
+  .main-menu.retracted ~ .page,
+  .main-menu.attached ~ .page,
+  .main-menu.attached.retracted ~ .page {
     margin-inline-start: 0;
   }
 }
@@ -177,12 +179,12 @@ $padding: var(--od-page-padding, var(--od-space-l));
   text-align: center;
 }
 
-// `.paper`: a centered reading column — header, body and footer line up on it.
-$paper-width: var(--od-page-paper-width, 46rem);
+// `.paper`: a centered reading column — the body and the footer line up on
+// it; the header stays full width, as on every page.
+$paper-width: var(--od-page-paper-width, 52rem);
 
 .page.paper {
-  .page_body,
-  > .page_header > .page-header {
+  .page_body {
     inline-size: 100%;
     max-inline-size: calc(#{$paper-width} + 2 * #{$padding});
     margin-inline: auto;
@@ -209,6 +211,8 @@ $paper-width: var(--od-page-paper-width, 46rem);
 
     > .page_aside {
       grid-column: 3;
+      // Never squeezed: when the margin is too narrow, the column gives way.
+      min-inline-size: max-content;
     }
   }
 }

@@ -5,6 +5,8 @@
 //   --od-text-input-rows      default: 3
 //   --od-text-input-max-rows  default: unset (grows without limit)
 
+@use 'input';
+
 // Block padding of the textarea.
 $padding-block: var(--od-space-s);
 
@@ -18,7 +20,7 @@ $padding-block: var(--od-space-s);
   }
 
   > .input_icon {
-    margin-block-start: calc(#{$padding-block} + (1lh - 1rem) / 2);
+    margin-block-start: calc(#{$padding-block} + (1lh - #{input.$icon-size}) / 2);
   }
 }
 

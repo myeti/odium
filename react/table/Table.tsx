@@ -1,6 +1,15 @@
 // A native <table>: sortable headers, row selection, sticky header, empty and
 // loading states. Cells are customized with `renderCell` or a column's `render`.
-import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from 'react'
 import { cx } from '../../utils'
 import { ariaSort, cellText, cellValue, keyOf, nextSort, sortRows, toggleKeys } from '../../utils/table'
 import { Icon } from '../_internal/Icon'
@@ -97,12 +106,19 @@ export function Table<T extends Record<string, any>, K = unknown>({
   const [selected, setSelected] = useControllable<K[]>(selectedProp, defaultSelected, onSelectedChange)
   const captionId = `${useId()}-caption`
 
-  const shownRows = manualSort ? rows : sortRows(rows, sort)
-  const key = (row: T) => keyOf(row, rowKey) as K
-  const keys = rows.map(key)
-  const count = keys.filter((k) => selected.includes(k)).length
+  const shownRows = useMemo(() => (manualSort ? rows : sortRows(rows, sort)), [manualSort, rows, sort])
+  const key = useCallback((row: T) => keyOf(row, rowKey) as K, [rowKey])
+  const keys = useMemo(() => rows.map(key), [rows, key])
+  const selectedSet = useMemo(() => new Set(selected), [selected])
+  const count = useMemo(() => keys.filter((k) => selectedSet.has(k)).length, [keys, selectedSet])
   const all = count > 0 && count === keys.length
   const some = count > 0 && !all
+  const selectAllRef = useCallback(
+    (el: HTMLInputElement | null) => {
+      if (el) el.indeterminate = some
+    },
+    [some],
+  )
   const rowLabel = (row: T) => `${selectRowLabel} ${columns[0] ? cellText(row, columns[0]) : ''}`.trim()
 
   const sortIcon = (column: TableColumn<T>) =>
@@ -163,9 +179,7 @@ export function Table<T extends Record<string, any>, K = unknown>({
               {selectable && (
                 <th className="table_header check" scope="col">
                   <input
-                    ref={(el) => {
-                      if (el) el.indeterminate = some
-                    }}
+                    ref={selectAllRef}
                     className="table_checkbox"
                     type="checkbox"
                     checked={all}
@@ -200,7 +214,7 @@ export function Table<T extends Record<string, any>, K = unknown>({
           <tbody>
             {shownRows.map((row) => {
               const k = key(row)
-              const checked = selected.includes(k)
+              const checked = selectedSet.has(k)
               return (
                 <tr key={String(k)} className={cx('table_row', selectable && checked && 'selected')}>
                   {selectable && (

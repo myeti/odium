@@ -27,7 +27,9 @@ const team = [
     <AvatarGroup :items="team.slice(0, 3)" label="Reviewers" size="large" />
     <AvatarGroup :items="team" :max="3" label="Équipe" more-label="{count} de plus" />
   </div>
+  <!-- demo -->
   <p class="text muted small">
     <code>more-label</code> names the counter, <code>{count}</code> being replaced: "4 more" by default.
   </p>
+  <!-- /demo -->
 </template>

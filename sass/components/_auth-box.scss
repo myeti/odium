@@ -1,10 +1,10 @@
 // AuthBox — see docs/components/auth-box.md
 //
-// The frame of an authentication step (LoginBox, RegisterBox, MagicLinkBox,
-// or your own): the brand, an icon, a title and a subtitle, centered; a
-// message; the form; another way in after an "or"; a footer. A surface lit
-// by the accent along its top edge. Centered in its container, at most
-// `--od-auth-box-width` wide — in the middle of the screen on an `.auth` Page.
+// The frame of an authentication step: the brand, a title and a subtitle,
+// centered, then the content — yours: a form, Fields, Buttons, a Divider. A
+// surface lit by the accent along its top edge. Centered in its container,
+// at most `--od-auth-box-width` wide — in the middle of the screen on an
+// `.auth` Page.
 //
 // Custom properties:
 //   --od-auth-box-width    default: 26rem
@@ -62,25 +62,6 @@ $padding: var(--od-auth-box-padding, var(--od-space-xl));
   text-align: center;
 }
 
-// In a soft circle, as an EmptyState's.
-.auth-box_icon {
-  display: grid;
-  place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  margin-block-end: var(--od-space-s);
-  border-radius: var(--od-radius-full);
-  background: var(--od-gradient-soft);
-  box-shadow: var(--od-shadow-edge);
-  color: var(--od-color-primary);
-
-  > img,
-  > svg {
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-  }
-}
-
 .auth-box_title {
   margin: 0;
 
@@ -97,154 +78,32 @@ $padding: var(--od-auth-box-padding, var(--od-space-xl));
   }
 }
 
-.auth-box_subtitle,
-.auth-box_text {
+.auth-box_subtitle {
   margin: 0;
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-s);
 }
 
-.auth-box_text {
-  text-align: center;
-  overflow-wrap: anywhere;
-
-  > strong {
-    color: var(--od-color-text);
-    font-weight: var(--od-font-weight-semibold);
-  }
-}
-
+// The content: a column, its children full width (a form, buttons…).
 .auth-box_body {
   display: flex;
   flex-direction: column;
   gap: var(--od-space-l);
-}
 
-.auth-box_form {
-  --od-form-gap: var(--od-space-m);
-}
+  // Plain links in the content (not Buttons): in the accent.
+  :where(a:not(.button)) {
+    border-radius: var(--od-radius-s);
+    color: var(--od-color-primary);
+    font-weight: var(--od-font-weight-medium);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
 
-// "Remember me" and "Forgot password?" on one row.
-.auth-box_options {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--od-space-s) var(--od-space-m);
-  font-size: var(--od-font-size-s);
+    &:hover {
+      text-decoration: underline;
+    }
 
-  > .auth-box_link:only-child {
-    margin-inline-start: auto;
-  }
-}
-
-// The box's own links, and those in its texts (the footer, the terms).
-.auth-box_link,
-.auth-box :where(.auth-box_footer, .auth-box_text, .checkbox-input_label) a {
-  border-radius: var(--od-radius-s);
-  color: var(--od-color-primary);
-  font-weight: var(--od-font-weight-medium);
-  text-decoration: none;
-  text-underline-offset: 0.2em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    @include od.focus-ring;
-  }
-}
-
-.auth-box_submit {
-  inline-size: 100%;
-}
-
-// After a failure (the alert), no field looks "valid": a green border would
-// contradict "Wrong email or password".
-.auth-box:has(> .auth-box_message.danger) .input.valid:not(:hover, :focus-within) {
-  border-color: var(--od-input-border, var(--od-color-border-strong));
-}
-
-// A busy button (`aria-busy`): its spinner turns; it ignores clicks
-// (`aria-disabled`) but keeps the focus.
-.auth-box .button {
-  &[aria-busy='true'] > .button_icon > svg {
-    animation: auth-box-spin calc(4 * var(--od-duration-base)) linear infinite;
-  }
-
-  &[aria-disabled='true'] {
-    cursor: not-allowed;
-  }
-
-  &[aria-busy='true'] {
-    cursor: progress;
-  }
-
-  &[aria-disabled='true']:not([aria-busy='true']) {
-    opacity: 0.6;
-  }
-}
-
-// A one-time code: large monospaced digits, spaced out and centered.
-.auth-box_code .input_control {
-  font-family: var(--od-font-mono);
-  font-size: var(--od-font-size-xl);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.5em;
-  text-align: center;
-  // The spacing follows the last digit too: balance it.
-  text-indent: 0.5em;
-}
-
-// Resend / use another email: side by side, stacked when narrow.
-.auth-box_actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--od-space-s);
-
-  > .button {
-    inline-size: 100%;
-  }
-}
-
-// "or", between two rules.
-.auth-box_divider {
-  display: flex;
-  align-items: center;
-  gap: var(--od-space-m);
-  margin: 0;
-
-  @include od.micro-label;
-
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
-  }
-}
-
-.auth-box_providers {
-  display: flex;
-  flex-direction: column;
-  gap: var(--od-space-s);
-
-  > .button {
-    inline-size: 100%;
-  }
-}
-
-.auth-box_footer {
-  padding-block-start: var(--od-space-m);
-  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
-  color: var(--od-color-text-muted);
-  font-size: var(--od-font-size-s);
-  text-align: center;
-}
-
-@keyframes auth-box-spin {
-  to {
-    rotate: 1turn;
+    &:focus-visible {
+      @include od.focus-ring;
+    }
   }
 }

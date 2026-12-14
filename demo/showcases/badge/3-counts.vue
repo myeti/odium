@@ -18,7 +18,9 @@ import { Badge, Button } from '@odium-ui/vue'
     <Badge warn :count="12" :max="9" hidden-text="alerts" />
     <Button soft :icon-left="Mail">Inbox <Badge main :count="3" hidden-text="unread" /></Button>
   </div>
+  <!-- demo -->
   <p class="text muted small">
     Read as "99+ unread messages", "Inbox 3 unread": the count alone wouldn't say what it counts.
   </p>
+  <!-- /demo -->
 </template>

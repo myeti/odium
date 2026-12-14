@@ -20,6 +20,33 @@
 
   color: var(--od-color-text);
   box-shadow: var(--od-shadow-l);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--od-duration-fast) var(--od-easing-standard),
+    translate var(--od-duration-fast) var(--od-easing-standard),
+    display var(--od-duration-fast) allow-discrete,
+    overlay var(--od-duration-fast) allow-discrete;
+
+  &[data-placement='top'] {
+    translate: 0 0.25rem;
+  }
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  &[data-placement='top']:popover-open {
+    @starting-style {
+      translate: 0 0.25rem;
+    }
+  }
 }
 
 .suggestions_list {

@@ -38,8 +38,9 @@ function rank(label: string, query: string) {
 // description. Best matches first, ties in their original order; an empty
 // query keeps them all, in order.
 export function filterCommands<T extends CommandEntry>(items: readonly T[], query: string, limit?: number): T[] {
+  const cap = limit === undefined ? undefined : Math.max(0, limit)
   const q = fold(query).trim().replace(/\s+/g, ' ')
-  if (!q) return items.slice(0, limit)
+  if (!q) return items.slice(0, cap)
   const words = q.split(' ')
   return items
     .map((item, index) => {
@@ -53,7 +54,7 @@ export function filterCommands<T extends CommandEntry>(items: readonly T[], quer
     })
     .filter((entry) => entry.score >= 0)
     .sort((a, b) => a.score - b.score || a.index - b.index)
-    .slice(0, limit)
+    .slice(0, cap)
     .map((entry) => entry.item)
 }
 
@@ -91,37 +92,40 @@ export function nextEnabled(items: readonly { disabled?: boolean }[], from: numb
   return -1
 }
 
-const modifiers: Record<string, string> = {
-  '⌘': 'Meta',
-  cmd: 'Meta',
-  command: 'Meta',
-  meta: 'Meta',
-  '⌃': 'Control',
-  ctrl: 'Control',
-  control: 'Control',
-  '⌥': 'Alt',
-  alt: 'Alt',
-  option: 'Alt',
-  '⇧': 'Shift',
-  shift: 'Shift',
-}
+const modifiers = new Map<string, string>([
+  ['⌘', 'Meta'],
+  ['cmd', 'Meta'],
+  ['command', 'Meta'],
+  ['meta', 'Meta'],
+  ['⌃', 'Control'],
+  ['ctrl', 'Control'],
+  ['control', 'Control'],
+  ['⌥', 'Alt'],
+  ['alt', 'Alt'],
+  ['option', 'Alt'],
+  ['⇧', 'Shift'],
+  ['shift', 'Shift'],
+])
 
-const keys: Record<string, string> = {
-  '↵': 'Enter',
-  '⏎': 'Enter',
-  enter: 'Enter',
-  return: 'Enter',
-  '⌫': 'Backspace',
-  '⌦': 'Delete',
-  esc: 'Escape',
-  '⎋': 'Escape',
-  '⇥': 'Tab',
-  '↑': 'ArrowUp',
-  '↓': 'ArrowDown',
-  '←': 'ArrowLeft',
-  '→': 'ArrowRight',
-  space: 'Space',
-}
+const modifierNames = new Set(modifiers.values())
+
+const keys = new Map<string, string>([
+  ['↵', 'Enter'],
+  ['⏎', 'Enter'],
+  ['enter', 'Enter'],
+  ['return', 'Enter'],
+  ['⌫', 'Backspace'],
+  ['⌦', 'Delete'],
+  ['esc', 'Escape'],
+  ['⎋', 'Escape'],
+  ['⇥', 'Tab'],
+  ['↑', 'ArrowUp'],
+  ['↓', 'ArrowDown'],
+  ['←', 'ArrowLeft'],
+  ['→', 'ArrowRight'],
+  ['space', 'Space'],
+  ['+', 'Plus'],
+])
 
 // `aria-keyshortcuts` value of a displayed shortcut (['⌘', 'S'] → "Meta+S").
 // Only for a key combination (modifiers then a key): a sequence such as
@@ -129,11 +133,17 @@ const keys: Record<string, string> = {
 export function keyShortcuts(shortcut: readonly string[] | undefined) {
   if (!shortcut?.length) return undefined
   const names = shortcut.map((key) => {
-    const k = key.trim().toLowerCase()
-    return modifiers[key] ?? modifiers[k] ?? keys[key] ?? keys[k] ?? (key.length === 1 ? key.toUpperCase() : key)
+    const trimmed = key.trim()
+    const k = trimmed.toLowerCase()
+    return (
+      modifiers.get(trimmed) ??
+      modifiers.get(k) ??
+      keys.get(trimmed) ??
+      keys.get(k) ??
+      (trimmed.length === 1 ? trimmed.toUpperCase() : trimmed)
+    )
   })
-  const isModifier = (name: string) => Object.values(modifiers).includes(name)
-  if (names.slice(0, -1).some((name) => !isModifier(name)) || isModifier(names.at(-1)!)) return undefined
+  if (names.slice(0, -1).some((name) => !modifierNames.has(name)) || modifierNames.has(names.at(-1)!)) return undefined
   return names.join('+')
 }
 

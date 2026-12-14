@@ -47,6 +47,7 @@ let lastId = 0
 let paused = false
 const listeners = new Set<Listener>()
 const timers = new Map<number, Timer>()
+const leaveTimers = new Map<number, ReturnType<typeof setTimeout>>()
 
 const emit = () => listeners.forEach((listener) => listener(toasts))
 
@@ -71,7 +72,7 @@ const run = (id: number, timer: Timer) => {
 const schedule = (id: number, duration: number) => {
   clearTimeout(timers.get(id)?.handle)
   timers.delete(id)
-  if (duration <= 0) return
+  if (!Number.isFinite(duration) || duration <= 0) return
   const timer: Timer = { remaining: duration, start: 0 }
   timers.set(id, timer)
   if (!paused) run(id, timer)
@@ -100,13 +101,21 @@ function update(id: number, input: ToastInput) {
 function dismiss(id?: number) {
   const targets = toasts.filter((toast) => (id === undefined || toast.id === id) && !toast.leaving)
   if (!targets.length) return
+  const targetIds = new Set(targets.map((target) => target.id))
   for (const target of targets) {
     clearTimeout(timers.get(target.id)?.handle)
     timers.delete(target.id)
-    setTimeout(() => removeToast(target.id), leaveTimeout)
+    if (listeners.size) {
+      clearTimeout(leaveTimers.get(target.id))
+      leaveTimers.set(
+        target.id,
+        setTimeout(() => removeToast(target.id), leaveTimeout),
+      )
+    }
   }
-  toasts = toasts.map((toast) => (targets.includes(toast) ? { ...toast, leaving: true } : toast))
-  if (!listeners.size) toasts = toasts.filter((toast) => !toast.leaving)
+  toasts = listeners.size
+    ? toasts.map((toast) => (targetIds.has(toast.id) ? { ...toast, leaving: true } : toast))
+    : toasts.filter((toast) => !targetIds.has(toast.id))
   emit()
 }
 
@@ -114,8 +123,12 @@ function promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): num
   const id = show({ ...normalize(messages.loading), loading: true })
   const settle = <V>(message: ToastInput | ((value: V) => ToastInput) | undefined, value: V, tone: ToastTone) => {
     if (message === undefined) return dismiss(id)
-    const options = normalize(typeof message === 'function' ? message(value) : message)
-    update(id, { tone, ...options, loading: false })
+    try {
+      const options = normalize(typeof message === 'function' ? message(value) : message)
+      update(id, { tone, ...options, loading: false })
+    } catch {
+      dismiss(id)
+    }
   }
   promise.then(
     (value) => settle(messages.success, value, 'success'),
@@ -141,6 +154,8 @@ export type ToastApi = typeof toast
 
 // Removes a dismissed toast once its exit animation is done.
 export function removeToast(id: number) {
+  clearTimeout(leaveTimers.get(id))
+  leaveTimers.delete(id)
   if (!toasts.some((toast) => toast.id === id)) return
   toasts = toasts.filter((toast) => toast.id !== id)
   emit()
@@ -152,7 +167,7 @@ export function pauseToasts() {
   paused = true
   for (const timer of timers.values()) {
     clearTimeout(timer.handle)
-    timer.remaining -= Date.now() - timer.start
+    timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.start))
   }
 }
 
@@ -173,4 +188,5 @@ export function subscribe(listener: Listener): () => void {
 
 export function unsubscribe(listener: Listener) {
   listeners.delete(listener)
+  if (!listeners.size) paused = false
 }

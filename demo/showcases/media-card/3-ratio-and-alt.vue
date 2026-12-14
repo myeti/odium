@@ -30,5 +30,7 @@ const bars =
       />
     </GridItem>
   </Grid>
+  <!-- demo -->
   <p class="text muted small">The <code>media</code> slot replaces the image with any content: a video, a chart.</p>
+  <!-- /demo -->
 </template>

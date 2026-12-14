@@ -23,6 +23,8 @@ import {
 
 export type { QuickMenuItem }
 
+import { useMergedRef } from '../_internal/useMergedRef'
+
 export type QuickMenuProps = Omit<ComponentPropsWithRef<'nav'>, 'title'> & {
   // Explicit items, instead of collecting headings.
   items?: readonly QuickMenuItem[]
@@ -80,13 +82,11 @@ export function QuickMenu({
     onNavigate?.(id)
   }
 
+  const setNav = useMergedRef(nav, ref)
+
   return (
     <nav
-      ref={(node) => {
-        nav.current = node
-        if (typeof ref === 'function') ref(node)
-        else if (ref) ref.current = node
-      }}
+      ref={setNav}
       className={cx('quick-menu', className)}
       aria-labelledby={titleId}
       hidden={!list.length}

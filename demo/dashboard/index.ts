@@ -1,6 +1,8 @@
-// The simulated dashboard: pages built with Odium, as an app would.
+// The simulated dashboard: pages built with Odium UI, as an app would.
 import type { Component } from 'vue'
-import { LayoutDashboard, UserRound, Users } from '@lucide/vue'
+import { LayoutDashboard, Mail, MessagesSquare, UserRound, Users } from '@lucide/vue'
+import Chatbot from './Chatbot.vue'
+import Emails from './Emails.vue'
 import Customers from './Customers.vue'
 import Overview from './Overview.vue'
 import Profile from './Profile.vue'
@@ -33,6 +35,24 @@ export const dashboard: DashboardPage[] = [
     icon: Users,
     component: Customers,
     // A data screen: the table scrolls inside, the filters and the pagination stay.
+    layout: 'screen',
+  },
+  {
+    name: 'chatbot',
+    title: 'Team chat',
+    description: 'Channels and direct messages — and an assistant that answers from your data.',
+    icon: MessagesSquare,
+    component: Chatbot,
+    // A conversation: the log scrolls inside, the composer stays.
+    layout: 'screen',
+  },
+  {
+    name: 'emails',
+    title: 'Emails',
+    description: 'Read, sort and answer your mail.',
+    icon: Mail,
+    component: Emails,
+    // A webmail: three panes side by side, each scrolling on its own.
     layout: 'screen',
   },
   {

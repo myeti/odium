@@ -8,7 +8,7 @@ const props = defineProps<{ label?: string; id?: string; hint?: string; error?: 
 
 const autoId = useId()
 const id = computed(() => props.id ?? autoId)
-const labelId = `${autoId}-label`
+const labelId = computed(() => (props.label ? `${autoId}-label` : undefined))
 const errorId = `${autoId}-error`
 const hintId = computed(() => (props.hint ? `${autoId}-hint` : undefined))
 const message = ref<string>()

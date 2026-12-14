@@ -1,39 +1,43 @@
 # AuthBox
 
-The frame of an authentication step: the brand, an icon, a title and a
-subtitle, a message, the form, another way in after an "or", a footer.
-[LoginBox](./login-box.md), [RegisterBox](./register-box.md) and
-[MagicLinkBox](./magic-link-box.md) are built on it; use it for the other
-steps — a new password, a second factor, an expired link. Centered in its
-container, at most 26rem wide: in the middle of the screen on an
+The frame of an authentication step — sign in, sign up, a magic link, a new
+password, an expired link: the brand, a title and a subtitle, centered. The
+content is yours: a native form with [Fields](./field.md) and inputs,
+[Buttons](./button.md), a [Divider](./divider.md), an
+[Announcement](./announcement.md) for what the server says back. Centered in
+its container, at most 26rem wide: in the middle of the screen on an
 [`auth` Page](./page.md#layouts).
+
+The styleguide's AuthBox page builds every usual step — sign in, magic link
+with a one-time code, sign up, check your inbox, a new password — and the
+demo's sign-in pages run them against a simulated server.
 
 ## Usage
 
 ```vue
 <Page layout="auth">
-  <AuthBox title="Choose a new password" subtitle="For ada@odium.dev." :error="error">
+  <AuthBox title="Sign in" subtitle="Welcome back.">
     <template #brand><Brand title="Acme" :logo="logo" /></template>
-    <form class="form" @submit.prevent="save">
-      <Field label="New password"><SecretInput v-model="password" autocomplete="new-password" required /></Field>
-      <Button type="submit" main plain>Change my password</Button>
+    <Announcement v-if="error" danger soft urgent>{{ error }}</Announcement>
+    <form class="form" @submit.prevent="signIn">
+      <Field label="Email"><StringInput v-model="email" type="email" autocomplete="username" required /></Field>
+      <Field label="Password"><SecretInput v-model="password" autocomplete="current-password" required /></Field>
+      <Button type="submit" main plain>Sign in</Button>
     </form>
-    <template #footer><RouterLink to="/sign-in">Back to sign in</RouterLink></template>
+    <p class="divider">or</p>
+    <Button soft>Continue with single sign-on</Button>
+    <p class="text muted small center">No account yet? <a href="/sign-up">Create one</a></p>
   </AuthBox>
 </Page>
 ```
 
 ```tsx
-<AuthBox
-  title="Choose a new password"
-  subtitle="For ada@odium.dev."
-  error={error}
-  brand={<Brand title="Acme" logo={logo} />}
-  footer={<Link to="/sign-in">Back to sign in</Link>}
->
-  <form className="form" onSubmit={save}>
+<AuthBox title="Sign in" subtitle="Welcome back." brand={<Brand title="Acme" logo={logo} />}>
+  <form className="form" onSubmit={signIn}>
     …
   </form>
+  <p className="divider">or</p>
+  <Button soft>Continue with single sign-on</Button>
 </AuthBox>
 ```
 
@@ -41,67 +45,44 @@ container, at most 26rem wide: in the middle of the screen on an
 <section class="auth-box" aria-labelledby="t">
   <div class="auth-box_brand">…</div>
   <header class="auth-box_header">
-    <span class="auth-box_icon"><svg aria-hidden="true">…</svg></span>
-    <h1 id="t" class="auth-box_title" tabindex="-1">Choose a new password</h1>
-    <p class="auth-box_subtitle">For ada@odium.dev.</p>
+    <h1 id="t" class="auth-box_title" tabindex="-1">Sign in</h1>
+    <p class="auth-box_subtitle">Welcome back.</p>
   </header>
-  <div class="announcement danger soft auth-box_message" role="alert">…</div>
   <div class="auth-box_body">
-    <form class="form auth-box_form">…</form>
-    <p class="auth-box_divider">or</p>
-    <div class="auth-box_providers">…</div>
+    <form class="form">…</form>
   </div>
-  <footer class="auth-box_footer">…</footer>
 </section>
 ```
 
 ## Elements
 
-| Class                 | Description                                                                                         |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `.auth-box`           | Block: a surface lit by the accent along its top edge, at most `--od-auth-box-width` wide, centered |
-| `.auth-box_brand`     | The app's [Brand](./brand.md), centered                                                             |
-| `.auth-box_header`    | Icon, title and subtitle, centered                                                                  |
-| `.auth-box_icon`      | Icon in a soft circle (the boxes' "Check your inbox" step)                                          |
-| `.auth-box_title`     | The heading (`h1` by default), focusable by script: the boxes focus it when their step changes      |
-| `.auth-box_subtitle`  | Muted text under the title                                                                          |
-| `.auth-box_message`   | An [Announcement](./announcement.md): the error (an alert) or the notice (a status)                 |
-| `.auth-box_body`      | The content: a column                                                                               |
-| `.auth-box_form`      | A [`.form`](./form.md), tighter                                                                     |
-| `.auth-box_options`   | A row under the fields: "Remember me" and "Forgot password?"                                        |
-| `.auth-box_link`      | A link of the box (links in the footer, the text and a checkbox label look the same)                |
-| `.auth-box_submit`    | The form's button, full width                                                                       |
-| `.auth-box_text`      | A paragraph, centered; `<strong>` for a value (the email)                                           |
-| `.auth-box_code`      | On an input box: a one-time code — large monospaced digits, spaced out, centered                    |
-| `.auth-box_actions`   | Buttons stacked full width (resend, use another email)                                              |
-| `.auth-box_divider`   | "or" between two rules                                                                              |
-| `.auth-box_providers` | Other ways in, full-width buttons (single sign-on…)                                                 |
-| `.auth-box_footer`    | Under a rule, centered, small: the way to the other step ("No account yet? Create one")             |
-
-A busy button (`aria-busy="true"`) spins its icon; with `aria-disabled="true"`
-it ignores clicks but keeps the focus, unlike a disabled button. After a
-failure (an error message), the fields lose their "valid" border.
+| Class                | Description                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `.auth-box`          | Block: a surface lit by the accent along its top edge, at most `--od-auth-box-width` wide, centered |
+| `.auth-box_brand`    | The app's [Brand](./brand.md), centered                                                             |
+| `.auth-box_header`   | Title and subtitle, centered                                                                        |
+| `.auth-box_title`    | The heading (`h1` by default), focusable by script: move the focus there when the step changes      |
+| `.auth-box_subtitle` | Muted text under the title                                                                          |
+| `.auth-box_body`     | Your content: a column, its children full width; plain links in the accent                          |
 
 ## Props
 
-| Vue prop   | React prop | Type                                         | Description                                 |
-| ---------- | ---------- | -------------------------------------------- | ------------------------------------------- |
-| `title`    | `title`    | `string`                                     | Required                                    |
-| `subtitle` | `subtitle` | Vue `string`, React `ReactNode`              | Or the `#subtitle` slot                     |
-| `icon`     | `icon`     | Vue `string \| Component`, React `ReactNode` | Or the `#icon` slot                         |
-| `level`    | `level`    | `1`–`6`                                      | The title's heading level; default `1`      |
-| `error`    | `error`    | `string`                                     | What went wrong: a danger alert             |
-| `notice`   | `notice`   | `string`                                     | A message to read first (shown if no error) |
-| `#brand`   | `brand`    | slot / `ReactNode`                           |                                             |
-| `#footer`  | `footer`   | slot / `ReactNode`                           |                                             |
-| default    | `children` | slot / `ReactNode`                           | The content                                 |
+| Vue prop   | React prop | Type                            | Description                            |
+| ---------- | ---------- | ------------------------------- | -------------------------------------- |
+| `title`    | `title`    | `string`                        | Required                               |
+| `subtitle` | `subtitle` | Vue `string`, React `ReactNode` | Or the `#subtitle` slot                |
+| `level`    | `level`    | `1`–`6`                         | The title's heading level; default `1` |
+| `#brand`   | `brand`    | slot / `ReactNode`              |                                        |
+| default    | `children` | slot / `ReactNode`              | The content                            |
 
 ## Accessibility
 
 The box is a region named by its title. Keep the title an `h1` on a
-dedicated page (one per page); lower it with `level` when the box sits under
-other headings. The error is an alert (announced at once), the notice a
-polite status. Links and buttons keep the focus ring.
+dedicated page; lower it with `level` under other headings. When a step
+changes in place (an email sent, "Check your inbox"), move the focus to the
+new title — it's focusable — or to the new step's first field, so screen
+readers announce it. Say what went wrong in an urgent Announcement (an
+alert), and "wrong email or password" rather than which one.
 
 ## Custom properties
 

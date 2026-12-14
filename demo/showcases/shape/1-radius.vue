@@ -7,29 +7,44 @@ export const meta = {
 </script>
 
 <script setup lang="ts">
-import { Grid, GridItem, Panel } from '@odium-ui/vue'
+import { Avatar, Badge, Button, DescriptionItem, DescriptionList, Panel, Tag } from '@odium-ui/vue'
 import { useTokens } from '../../tokens'
 
-const radii = [
-  { name: 's', use: 'Tags, inner buttons, inline code' },
-  { name: 'm', use: 'Controls, buttons, menus' },
-  { name: 'l', use: 'Panels, dialogs, popovers' },
-  { name: 'full', use: 'Pills, avatars, round buttons' },
-]
-const values = useTokens(radii.map((radius) => `radius-${radius.name}`))
+const values = useTokens(['radius-s', 'radius-m', 'radius-l', 'radius-full'])
 </script>
 
 <template>
-  <!-- Samples: panels with each radius. -->
-  <Grid :cols="4">
-    <GridItem v-for="radius in radii" :key="radius.name">
-      <Panel
-        :title="`radius-${radius.name}`"
-        :subtitle="values[`radius-${radius.name}`]"
-        :style="{ borderRadius: `var(--od-radius-${radius.name})` }"
-      >
-        <p class="text muted small">{{ radius.use }}</p>
-      </Panel>
-    </GridItem>
-  </Grid>
+  <!-- Each radius on the components that use it. -->
+  <DescriptionList inline divided>
+    <DescriptionItem>
+      <template #label><code>radius-s</code></template>
+      <div class="stack row">
+        <Tag soft>Design</Tag>
+        <code>inline code</code>
+        <span class="text muted small">Tags, inner buttons, inline code — {{ values['radius-s'] }}</span>
+      </div>
+    </DescriptionItem>
+    <DescriptionItem>
+      <template #label><code>radius-m</code></template>
+      <div class="stack row">
+        <Button small soft>Button</Button>
+        <span class="text muted small">Controls, buttons, menus — {{ values['radius-m'] }}</span>
+      </div>
+    </DescriptionItem>
+    <DescriptionItem>
+      <template #label><code>radius-l</code></template>
+      <div class="stack">
+        <Panel title="Panel" subtitle="Dialogs and popovers too" />
+        <span class="text muted small">Panels, dialogs, popovers — {{ values['radius-l'] }}</span>
+      </div>
+    </DescriptionItem>
+    <DescriptionItem>
+      <template #label><code>radius-full</code></template>
+      <div class="stack row">
+        <Avatar name="Ada Lovelace" />
+        <Badge main soft label="Pill" />
+        <span class="text muted small">Pills, avatars, round buttons — {{ values['radius-full'] }}</span>
+      </div>
+    </DescriptionItem>
+  </DescriptionList>
 </template>

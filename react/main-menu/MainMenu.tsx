@@ -15,7 +15,9 @@ import {
 } from 'react'
 import { cx, drawerQuery, mainMenuDrawer } from '../../utils'
 import { MainMenuContext } from './context'
+import { useControllable } from '../_internal/useControllable'
 import { useLatest } from '../_internal/useLatest'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 export type MainMenuProps = ComponentPropsWithRef<'aside'> & {
   header?: ReactNode
@@ -43,18 +45,15 @@ export function MainMenu({
   attached,
   className,
   id,
+  ref,
+  onClick: onClickProp,
   ...props
 }: MainMenuProps) {
-  const [uncontrolled, setUncontrolled] = useState(defaultRetracted)
-  const retracted = controlled ?? uncontrolled
+  const [retracted, setRetracted] = useControllable(controlled, defaultRetracted, onRetractedChange)
   const autoId = useId()
   const menuId = id ?? autoId
   const root = useRef<HTMLElement>(null)
-
-  const setRetracted = (next: boolean) => {
-    setUncontrolled(next)
-    onRetractedChange?.(next)
-  }
+  const setRoot = useMergedRef(root, ref)
 
   // Client only: matchMedia doesn't exist during server rendering.
   const [small, setSmall] = useState(false)
@@ -93,7 +92,7 @@ export function MainMenu({
   const open = drawer.open
   useEffect(() => {
     if (!open || !isSmall()) return
-    root.current?.querySelector<HTMLElement>('.main-menu_body :is(a[href], button)')?.focus()
+    root.current?.querySelector<HTMLElement>('.main-menu_body :is(a[href], button:not(:disabled))')?.focus()
     const onPointerDown = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) mainMenuDrawer.close()
     }
@@ -110,17 +109,18 @@ export function MainMenu({
 
   // Following a link navigates away from the drawer.
   const onClick = (event: MouseEvent<HTMLElement>) => {
+    onClickProp?.(event)
     if (isSmall() && (event.target as Element).closest('a[href]')) mainMenuDrawer.close()
   }
 
   return (
     <MainMenuContext value={context}>
       <aside
-        ref={root}
+        ref={setRoot}
         id={menuId}
         className={cx('main-menu', rail && 'retracted', attached && 'attached', drawer.open && 'open', className)}
-        onClick={onClick}
         {...props}
+        onClick={onClick}
       >
         <button
           className="main-menu_toggle"

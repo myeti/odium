@@ -43,19 +43,30 @@ const hide = () => {
 }
 const keep = () => clearTimeout(timer)
 const onKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') hovered.value = false
+  if (event.key === 'Escape') {
+    clearTimeout(timer)
+    hovered.value = false
+  }
+}
+
+const removeDescribedBy = (node: HTMLElement | null | undefined) => {
+  if (!node) return
+  const tokens = (node.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
+  if (tokens.length) node.setAttribute('aria-describedby', tokens.join(' '))
+  else node.removeAttribute('aria-describedby')
 }
 
 // aria-describedby on the described element, added to any existing value.
 watch(
   anchorEl,
   (el, previous) => {
-    const without = (node: HTMLElement) =>
-      (node.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
-    if (previous) previous.setAttribute('aria-describedby', without(previous).join(' '))
-    if (el && !controlled.value) el.setAttribute('aria-describedby', [...without(el), id].join(' '))
+    removeDescribedBy(previous)
+    if (el && !controlled.value) {
+      const tokens = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((t) => t && t !== id)
+      el.setAttribute('aria-describedby', [...tokens, id].join(' '))
+    }
   },
-  { flush: 'post' },
+  { flush: 'post', immediate: true },
 )
 
 let release: (() => void) | undefined
@@ -69,18 +80,19 @@ watch(
     if (isShown && el) {
       if (!node.matches(':popover-open')) node.showPopover()
       release = anchor(node, el, { placement: props.placement, align: props.align, gap: 6 })
-      document.addEventListener('keydown', onKeydown)
+      if (!controlled.value) document.addEventListener('keydown', onKeydown)
     } else {
       if (node.matches(':popover-open')) node.hidePopover()
       document.removeEventListener('keydown', onKeydown)
     }
   },
-  { flush: 'post' },
+  { flush: 'post', immediate: true },
 )
 
 onUnmounted(() => {
   clearTimeout(timer)
   release?.()
+  removeDescribedBy(anchorEl.value)
   document.removeEventListener('keydown', onKeydown)
 })
 </script>

@@ -1,5 +1,5 @@
 import { Field } from './Field'
 
 export { Field }
-export type { FieldProps } from './Field'
+export type { FieldProps, FieldRenderProps } from './Field'
 export default Field

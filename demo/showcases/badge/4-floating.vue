@@ -19,8 +19,10 @@ import { Avatar, Badge } from '@odium-ui/vue'
       <Badge main plain floating label="New" />
     </Avatar>
   </div>
+  <!-- demo -->
   <p class="text muted small">
     On an icon button, put the count in the button's <code>aria-label</code> ("Notifications, 3 unread") and hide the
     badge with <code>aria-hidden="true"</code>.
   </p>
+  <!-- /demo -->
 </template>

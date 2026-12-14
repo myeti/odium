@@ -2,7 +2,7 @@ import { useId, useMemo, useState, type ComponentPropsWithRef, type ReactNode } 
 import { cx } from '../../utils'
 import { FieldContext, type ControlBinding, type SuggestionsBinding } from './context'
 
-export type FieldRenderProps = { id: string; labelId: string; describedby: string; invalid: boolean }
+export type FieldRenderProps = { id: string; labelId?: string; describedby: string; invalid: boolean }
 
 export type FieldProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   label?: string
@@ -17,7 +17,7 @@ export type FieldProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 export function Field({ label, id: idProp, hint, error, inline, className, children, ...props }: FieldProps) {
   const autoId = useId()
   const id = idProp ?? autoId
-  const labelId = `${autoId}-label`
+  const labelId = label ? `${autoId}-label` : undefined
   const errorId = `${autoId}-error`
   const hintId = hint ? `${autoId}-hint` : undefined
   const [message, setMessage] = useState<string>()

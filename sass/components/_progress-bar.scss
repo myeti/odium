@@ -81,25 +81,40 @@
   .progress-bar.indeterminate & {
     position: absolute;
     inset-block: 0;
+    inset-inline-start: 0;
     inline-size: 40%;
     animation: progress-bar-slide 1.6s var(--od-easing-standard) infinite;
 
+    &:dir(rtl) {
+      animation-name: progress-bar-slide-rtl;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      inset-inline-start: 0;
       inline-size: 100%;
+      translate: none;
       animation: progress-bar-pulse 1.6s ease-in-out infinite;
     }
   }
 }
 
-// Logical offsets: slides toward the inline-end in both directions.
+// GPU-composited slide toward the inline-end in both directions (250% of 40% = 100%).
 @keyframes progress-bar-slide {
   from {
-    inset-inline-start: -40%;
+    translate: -100% 0;
   }
 
   to {
-    inset-inline-start: 100%;
+    translate: 250% 0;
+  }
+}
+
+@keyframes progress-bar-slide-rtl {
+  from {
+    translate: 100% 0;
+  }
+
+  to {
+    translate: -250% 0;
   }
 }
 

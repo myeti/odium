@@ -22,7 +22,7 @@ export type QuickMenuController = {
 export function slugify(text: string) {
   const slug = text
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{Mn}/gu, '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '')
@@ -31,7 +31,7 @@ export function slugify(text: string) {
 
 function levelOf(element: HTMLElement) {
   const level = Number(element.dataset.quickMenuLevel)
-  if (level) return level
+  if (Number.isFinite(level) && level >= 1) return Math.min(6, Math.max(1, Math.round(level)))
   const match = /^H([1-6])$/.exec(element.tagName)
   return match ? Number(match[1]) : 2
 }
@@ -104,7 +104,8 @@ export function observeHeadings(
   }
 }
 
-const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+const rem = () =>
+  typeof document === 'undefined' ? 14 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 14
 
 // Bottom of the sticky header of the Page the menu is in: content above it is
 // hidden.
@@ -128,6 +129,7 @@ export function createQuickMenu(
   let unlock: () => void = () => {}
   let current: string | null = null
   const setActive = (id: string | null) => {
+    if (id === current) return
     current = id
     options.onActive(id)
   }
@@ -188,15 +190,30 @@ export function createQuickMenu(
       target.style.scrollMarginBlockStart = margin
 
       // Released when scrolling ends (or never started).
+      const onScrollEnd = (event: Event) => {
+        if (
+          event.target === document ||
+          event.target === document.scrollingElement ||
+          (event.target instanceof Node && event.target.contains(target))
+        ) {
+          release()
+        }
+      }
       const release = () => {
         clearTimeout(timer)
-        document.removeEventListener('scrollend', release, true)
+        document.removeEventListener('scrollend', onScrollEnd, true)
+        locked = false
+        unlock = () => {}
+        schedule()
+      }
+      const timer = setTimeout(release, 1000)
+      document.addEventListener('scrollend', onScrollEnd, { capture: true })
+      unlock = () => {
+        clearTimeout(timer)
+        document.removeEventListener('scrollend', onScrollEnd, true)
         locked = false
         unlock = () => {}
       }
-      const timer = setTimeout(release, 1000)
-      document.addEventListener('scrollend', release, { capture: true, once: true })
-      unlock = release
     },
     destroy() {
       unlock()

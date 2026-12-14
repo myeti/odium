@@ -21,8 +21,10 @@ import { Button, PageHeader } from '@odium-ui/vue'
       <Button soft aria-label="Notifications" :icon-left="Bell" />
     </template>
   </PageHeader>
+  <!-- demo -->
   <p class="text muted small">
     Below <code>tablet</code>, a PageHeader placed after a <code>MainMenu</code> starts with a menu button opening the
     menu's drawer (<code>menu-label</code> names it): narrow the window to see it on this page's header.
   </p>
+  <!-- /demo -->
 </template>

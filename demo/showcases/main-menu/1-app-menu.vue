@@ -34,8 +34,10 @@ const code = `<MainMenu v-model:retracted="retracted" :attached="attached">
     </DescriptionItem>
   </DescriptionList>
   <CodeBlock :code="code" title="App.vue" language="vue" />
+  <!-- demo -->
   <p class="text muted small">
     The drawer's state is shared with the PageHeader through a store: a second <code>MainMenu</code> in the page would
     fight over it. Its parts are shown below, outside a menu.
   </p>
+  <!-- /demo -->
 </template>

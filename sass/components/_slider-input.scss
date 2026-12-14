@@ -77,6 +77,11 @@ $track: 0.5rem;
   box-shadow:
     0 0 0 0.125rem var(--od-color-surface),
     0 0 0 0.25rem var(--od-color-focus);
+
+  @media (forced-colors: active) {
+    outline: 0.125rem solid Highlight;
+    outline-offset: 0.125rem;
+  }
 }
 
 // Track inset by half a thumb on each side, so that a percentage of it ends

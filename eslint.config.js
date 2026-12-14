@@ -18,7 +18,7 @@ export default defineConfig(
     languageOptions: { parserOptions: { parser: ts.parser } },
   },
   {
-    files: ['react/**/*.{ts,tsx}'],
+    files: ['react/**/*.{ts,tsx}', 'demo/**/*.tsx'],
     extends: [reactHooks.configs.flat['recommended-latest']],
   },
   {

@@ -20,7 +20,7 @@ export const meta = {
     <p class="text muted small">Updated 2 minutes ago</p>
   </div>
   <p class="text">
-    Inline too: 1,204 orders, <span class="text strong">+12%</span>
-    <span class="text muted small">since last month</span>.
+    Inline too: 1,204 orders, <span class="text strong">+12%</span>{{ ' '
+    }}<span class="text muted small">since last month</span>.
   </p>
 </template>

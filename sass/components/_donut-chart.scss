@@ -23,7 +23,7 @@
   grid-area: 1 / 1;
   place-self: center;
   align-items: center;
-  max-inline-size: calc((1 - var(--od-donut-chart-thickness, 0.3)) * 80%);
+  max-inline-size: calc((1 - var(--od-donut-chart-thickness, 0.3)) * 86%);
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-xs);
   line-height: var(--od-line-height-tight);
@@ -32,11 +32,17 @@
 }
 
 .donut-chart_total {
+  @include od.truncate;
+
   max-inline-size: 100%;
   color: var(--od-color-text);
-  font-size: var(--od-font-size-xl);
+  font-size: clamp(
+    var(--od-font-size-m),
+    calc((1 - var(--od-donut-chart-thickness, 0.3)) * 1.7rem),
+    var(--od-font-size-xl)
+  );
   font-weight: var(--od-font-weight-semibold);
-  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .donut-chart_total-label {

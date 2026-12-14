@@ -50,7 +50,7 @@ const rules = [
   },
   {
     label: 'Dependency-free',
-    value: 'No runtime dependency beyond Vue or React; charts are drawn by Odium.',
+    value: 'No runtime dependency beyond Vue or React; charts are drawn by Odium UI.',
   },
 ]
 </script>

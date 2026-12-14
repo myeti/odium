@@ -27,14 +27,13 @@
 
   // A border painted with the accent gradient, a faint wash and a halo.
   &.featured {
+    $fill: var(--od-pricing-card-bg, var(--od-color-surface));
+
     border-color: transparent;
     background:
-      linear-gradient(var(--od-gradient-soft), transparent 10rem) padding-box,
-      linear-gradient(
-          var(--od-pricing-card-bg, var(--od-color-surface)),
-          var(--od-pricing-card-bg, var(--od-color-surface))
-        )
-        padding-box,
+      linear-gradient(to bottom, transparent, #{$fill} 10rem) padding-box,
+      var(--od-gradient-soft) padding-box,
+      linear-gradient($fill, $fill) padding-box,
       var(--od-gradient-accent) border-box;
     box-shadow: var(--od-pricing-card-shadow, var(--od-shadow-glow), var(--od-shadow-l));
   }

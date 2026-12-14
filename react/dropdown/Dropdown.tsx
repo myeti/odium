@@ -10,7 +10,7 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
-  type ComponentPropsWithoutRef,
+  type ComponentPropsWithRef,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -23,6 +23,7 @@ import { useControllable } from '../_internal/useControllable'
 import { Button } from '../button/Button'
 import { DropdownContext } from './context'
 import { useLatest } from '../_internal/useLatest'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 // Props to spread on a custom trigger.
 export type DropdownTriggerProps = {
@@ -34,7 +35,7 @@ export type DropdownTriggerProps = {
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void
 }
 
-export type DropdownProps = ComponentPropsWithoutRef<'div'> & {
+export type DropdownProps = ComponentPropsWithRef<'div'> & {
   // Custom trigger, receiving the props to spread on it.
   trigger?: (props: DropdownTriggerProps, open: boolean) => ReactNode
   // Text of the default trigger (a Button with a chevron), without `trigger`.
@@ -62,6 +63,8 @@ export function Dropdown({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
+  id: idProp,
+  ref,
   className,
   children,
   onKeyDown,
@@ -71,9 +74,11 @@ export function Dropdown({
 }: DropdownProps) {
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
   const triggerId = useId()
-  const menuId = useId()
+  const autoMenuId = useId()
+  const menuId = idProp ?? autoMenuId
   const wrapper = useRef<HTMLSpanElement>(null)
   const menu = useRef<HTMLDivElement>(null)
+  const setMenu = useMergedRef(menu, ref)
   // Where the focus goes once open: the menu itself after a pointer click (no
   // item highlighted), an item when opened with the keyboard.
   const focusOnOpen = useRef<Target>('menu')
@@ -136,6 +141,7 @@ export function Dropdown({
 
   const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event)
+    if (event.defaultPrevented) return
     const list = items()
     const i = list.indexOf(document.activeElement as HTMLElement)
     const go = (index: number) => {
@@ -230,9 +236,9 @@ export function Dropdown({
         )}
       </span>
       <div
-        id={menuId}
-        ref={menu}
         {...props}
+        id={menuId}
+        ref={setMenu}
         popover="manual"
         className={cx('dropdown', className)}
         role="menu"

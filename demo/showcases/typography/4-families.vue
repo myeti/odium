@@ -2,7 +2,7 @@
 export const meta = {
   title: 'Families',
   description:
-    'Three faces with a job each: Geist for text, Space Grotesk for titles and key figures, Geist Mono for code and instrument labels. Odium loads no font file: the app loads them, or system fallbacks apply.',
+    'Three faces with a job each: Geist for text, Space Grotesk for titles and key figures, Geist Mono for code and instrument labels. Odium UI loads no font file: the app loads them, or system fallbacks apply. On any text: the .display, .mono and .label modifiers.',
 }
 </script>
 
@@ -29,17 +29,7 @@ const values = useTokens(['font-base', 'font-display', 'font-mono'])
         <code>font-display</code>
       </template>
       <div class="stack small">
-        <!-- A token sample. -->
-        <p
-          class="text strong"
-          :style="{
-            fontFamily: 'var(--od-font-display)',
-            fontSize: 'var(--od-font-size-xl)',
-            letterSpacing: 'var(--od-letter-spacing-tight)',
-          }"
-        >
-          Revenue €184,210 — 0123456789
-        </p>
+        <p class="text display xlarge strong">Revenue €184,210 — 0123456789</p>
         <p class="text muted small">{{ values['font-display'] }}</p>
       </div>
     </DescriptionItem>
@@ -48,18 +38,9 @@ const values = useTokens(['font-base', 'font-display', 'font-mono'])
         <code>font-mono</code>
       </template>
       <div class="stack small">
-        <!-- A token sample: an instrument label, then code. -->
-        <p
-          class="text muted xsmall"
-          :style="{
-            fontFamily: 'var(--od-font-mono)',
-            letterSpacing: 'var(--od-letter-spacing-label)',
-            textTransform: 'uppercase',
-          }"
-        >
-          Active customers
-        </p>
-        <p class="text" :style="{ fontFamily: 'var(--od-font-mono)' }">const total = orders.reduce(sum, 0)</p>
+        <!-- An instrument label, then code. -->
+        <p class="text label">Active customers</p>
+        <p class="text mono">const total = orders.reduce(sum, 0)</p>
         <p class="text muted small">{{ values['font-mono'] }}</p>
       </div>
     </DescriptionItem>

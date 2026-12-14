@@ -50,9 +50,12 @@ $transition:
   border: var(--od-border-width-thin) solid var(--od-color-border);
   border-radius: var(--od-radius-l);
 
-  @include od.glass(raised);
+  @include od.glass(
+    raised,
+    var(--od-command-palette-bg, var(--od-color-glass-raised)),
+    var(--od-command-palette-bg, var(--od-color-surface-raised))
+  );
 
-  background: var(--od-command-palette-bg, var(--od-color-glass-raised));
   color: var(--od-color-text);
   box-shadow: var(--od-shadow-l);
   opacity: 0;

@@ -15,7 +15,7 @@ const visible = ref(true)
 
 <template>
   <Announcement v-if="visible" title="New version available" dismissible @dismiss="visible = false">
-    Odium 2.0 brings data tables and charts.
+    Odium UI 2.0 brings data tables and charts.
     <template #actions>
       <Button small soft @click="visible = false">Later</Button>
       <Button small main plain>Update</Button>

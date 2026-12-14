@@ -2,7 +2,16 @@
 import { toneClasses, type ToneProps } from '../../utils'
 
 const props = withDefaults(
-  defineProps<ToneProps & { title?: string; subtitle?: string; level?: 1 | 2 | 3 | 4 | 5 | 6; titleId?: string }>(),
+  defineProps<
+    ToneProps & {
+      title?: string
+      subtitle?: string
+      level?: 1 | 2 | 3 | 4 | 5 | 6
+      titleId?: string
+      // No room of its own around it (in a Stack…).
+      flush?: boolean
+    }
+  >(),
   { level: 2 },
 )
 
@@ -10,7 +19,7 @@ defineOptions({ name: 'OdHeading' })
 </script>
 
 <template>
-  <div class="heading" :class="toneClasses(props)">
+  <div class="heading" :class="[...toneClasses(props), { flush }]">
     <div class="heading_left">
       <slot name="left" />
       <div v-if="title || subtitle" class="heading_text">

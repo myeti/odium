@@ -17,14 +17,13 @@ import {
   UserCard,
   type CommandItem,
 } from '@odium-ui/vue'
-import { Languages, LogOut, Moon, Palette, PanelLeft, Search, Settings, Sun } from '@lucide/vue'
-import Logo from './Logo.vue'
+import { Languages, LogOut, Moon, Palette, PanelLeft, Rocket, Search, Settings, Sun } from '@lucide/vue'
 import NotificationsMenu from './NotificationsMenu.vue'
 import SettingsModal from './SettingsModal.vue'
 import { dashboard } from './dashboard'
 import { categories, styleguide } from './styleguide'
 import { version } from '../packages/vue/package.json'
-import { settings } from './settings'
+import { presets, settings } from './settings'
 
 const route = useRoute()
 const title = computed(() => route.meta.title as string | undefined)
@@ -40,6 +39,14 @@ const paletteOpen = ref(false)
 
 // ⌘K / Ctrl+K: every page, and the display settings.
 const commands = computed<CommandItem[]>(() => [
+  {
+    id: 'setup',
+    label: 'Setup',
+    group: 'Get started',
+    description: 'Install Odium UI, load its styles and build a first page.',
+    icon: Rocket,
+    to: '/setup',
+  },
   ...dashboard.map((page) => ({
     id: page.name,
     label: page.title,
@@ -64,14 +71,17 @@ const commands = computed<CommandItem[]>(() => [
     keywords: ['theme', 'dark', 'light'],
     action: () => (settings.theme = settings.theme === 'dark' ? 'light' : 'dark'),
   },
-  {
-    id: 'accent',
-    label: settings.accent === 'nebula' ? 'Ember accent (orange to green)' : 'Nebula accent (cyan to violet)',
-    group: 'Display',
-    icon: Palette,
-    keywords: ['gradient', 'color', 'brand', 'accent'],
-    action: () => (settings.accent = settings.accent === 'nebula' ? 'ember' : 'nebula'),
-  },
+  ...presets
+    .filter((p) => p.id !== settings.preset)
+    .map((p) => ({
+      id: `preset-${p.id}`,
+      label: `${p.label} preset`,
+      description: p.description,
+      group: 'Display',
+      icon: Palette,
+      keywords: ['preset', 'theme', 'gradient', 'color', 'brand', 'accent', p.id],
+      action: () => (settings.preset = p.id),
+    })),
   {
     id: 'direction',
     label: settings.dir === 'ltr' ? 'Right-to-left layout' : 'Left-to-right layout',
@@ -96,12 +106,13 @@ const commands = computed<CommandItem[]>(() => [
   <template v-else>
     <MainMenu v-model:retracted="retracted" :attached="settings.attached">
       <template #header>
-        <Brand title="Odium" subtitle="Dashboard UI library">
-          <template #logo><Logo /></template>
-        </Brand>
+        <Brand title="Odium UI" subtitle="Dashboard UI library" logo="/favicon.svg" />
       </template>
 
       <Nav>
+        <NavGroup label="Get started">
+          <NavItem title="Setup" to="/setup" :icon="Rocket" />
+        </NavGroup>
         <NavGroup label="Dashboard">
           <NavItem
             v-for="page in dashboard"
@@ -113,7 +124,13 @@ const commands = computed<CommandItem[]>(() => [
         </NavGroup>
         <!-- A category per entry, opening on its components' pages. -->
         <NavGroup label="Styleguide">
-          <NavItem v-for="category in categories" :key="category.name" :title="category.title" :icon="category.icon">
+          <NavItem
+            v-for="category in categories"
+            :key="category.name"
+            :title="category.title"
+            :icon="category.icon"
+            :active="route.path === `/styleguide/${category.name}`"
+          >
             <NavItem
               v-for="component in category.components"
               :key="component.name"
@@ -156,7 +173,7 @@ const commands = computed<CommandItem[]>(() => [
 
       <RouterView />
 
-      <template #footer>Odium v{{ version }} · Made by Magalon</template>
+      <template #footer>Odium UI v{{ version }} · Made by Magalon</template>
 
       <template v-if="quickMenu" #aside>
         <QuickMenu :key="route.path" :selector="quickMenu" />

@@ -1,0 +1,40 @@
+// Built-in accent presets: two gradient stops (`from`, `to`) and a `brand`
+// color. Each theme derives its accessible primary and gradient stops from
+// these in OKLCH, so every preset stays WCAG AA in both dark and light themes.
+$all: (
+  synth: (
+    from: #06b6d4,
+    to: #8b5cf6,
+    brand: #7c5cff,
+  ),
+  ember: (
+    from: #ea580c,
+    to: #15803d,
+    brand: #ea580c,
+  ),
+  cobalt: (
+    from: #2563eb,
+    to: #14b8a6,
+    brand: #2563eb,
+  ),
+  aurora: (
+    from: #10b981,
+    to: #0ea5e9,
+    brand: #0d9488,
+  ),
+  flare: (
+    from: #e11d48,
+    to: #f59e0b,
+    brand: #e11d48,
+  ),
+  orchid: (
+    from: #6366f1,
+    to: #ec4899,
+    brand: #a855f7,
+  ),
+  mono: (
+    from: #a3a3a3,
+    to: #525252,
+    brand: #737373,
+  ),
+);

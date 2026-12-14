@@ -1,11 +1,12 @@
-import type { InputHTMLAttributes, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithRef, KeyboardEvent, ReactNode, Ref } from 'react'
 import { Icon } from '../_internal/Icon'
 import { InputBox } from '../_internal/InputBox'
 import { useControl, type ControlProps } from '../_internal/useControl'
 import { useControllable } from '../_internal/useControllable'
+import { useMergedRef } from '../_internal/useMergedRef'
 
 type NativeProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentPropsWithRef<'input'>,
   keyof ControlProps | 'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
 >
 
@@ -51,6 +52,7 @@ export function NumberInput(props: NumberInputProps) {
     value: valueProp,
     defaultValue = null,
     onChange,
+    onKeyDown: userKeyDown,
     min,
     max,
     step = 1,
@@ -58,12 +60,20 @@ export function NumberInput(props: NumberInputProps) {
     decrementLabel = 'Decrease',
     incrementLabel = 'Increase',
     renderMain,
+    ref,
     ...native
   } = props
   const [value, setValue] = useControllable(valueProp, defaultValue, onChange)
   const { el, boxProps, controlProps } = useControl(props, value, {
-    suggest: { query: String(value ?? ''), pick: (v) => setValue(Number(v)) },
+    suggest: {
+      query: String(value ?? ''),
+      pick: (v) => {
+        const parsed = Number(v)
+        if (!Number.isNaN(parsed)) setValue(parsed)
+      },
+    },
   })
+  const setEl = useMergedRef(el as Ref<HTMLInputElement>, ref)
 
   const atMin = value != null && min != null && value <= min
   const atMax = value != null && max != null && value >= max
@@ -71,10 +81,22 @@ export function NumberInput(props: NumberInputProps) {
   const stepBy = (direction: 1 | -1) => {
     const input = el.current as HTMLInputElement | null
     if (!input) return
-    if (direction > 0) input.stepUp()
-    else input.stepDown()
-    setValue(Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber)
+    try {
+      if (direction > 0) input.stepUp()
+      else input.stepDown()
+      setValue(Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber)
+    } catch {
+      // Non-positive or invalid step throws InvalidStateError on native stepUp/stepDown.
+    }
   }
+
+  const onKeyDown =
+    userKeyDown || controlProps.onKeyDown
+      ? (event: KeyboardEvent<HTMLInputElement>) => {
+          userKeyDown?.(event)
+          if (!event.defaultPrevented) controlProps.onKeyDown?.(event)
+        }
+      : undefined
 
   // Out of the tab order: keyboard users step with the arrow keys.
   const buttons = stepper && (
@@ -107,10 +129,10 @@ export function NumberInput(props: NumberInputProps) {
   return (
     <InputBox {...boxProps} extra={buttons}>
       {renderMain ? (
-        renderMain(controlProps)
+        renderMain({ ...controlProps, onKeyDown })
       ) : (
         <input
-          ref={el as Ref<HTMLInputElement>}
+          ref={setEl}
           className="input_control number-input_control"
           type="number"
           inputMode="decimal"
@@ -118,9 +140,14 @@ export function NumberInput(props: NumberInputProps) {
           max={max}
           step={step}
           value={value ?? ''}
-          onChange={(e) => setValue(e.target.value === '' ? null : e.target.valueAsNumber)}
+          onChange={(e) => {
+            if (e.target.value === '') return setValue(null)
+            const next = e.target.valueAsNumber
+            if (!Number.isNaN(next)) setValue(next)
+          }}
           {...native}
           {...controlProps}
+          onKeyDown={onKeyDown}
         />
       )}
     </InputBox>

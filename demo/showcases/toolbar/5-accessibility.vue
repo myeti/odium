@@ -25,8 +25,10 @@ const query = ref('')
       <Button danger soft :icon-left="Trash2">Delete</Button>
     </template>
   </Toolbar>
+  <!-- demo -->
   <p class="text muted small">
     Read as "Filters, group" and "Selection, group". An ARIA <code>toolbar</code> would take the arrow keys that the
     inputs need. Every control still needs its own name: a Field label or an <code>aria-label</code>.
   </p>
+  <!-- /demo -->
 </template>

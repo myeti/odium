@@ -19,13 +19,21 @@
 
 // Glass: a translucent surface over the blurred content behind it. Opaque
 // under reduced transparency.
-@mixin glass($level: base) {
+@mixin glass($level: base, $bg: null, $opaque-bg: null) {
   $glass: var(--od-color-glass);
   $opaque: var(--od-color-surface);
 
   @if $level == raised {
     $glass: var(--od-color-glass-raised);
     $opaque: var(--od-color-surface-raised);
+  }
+
+  @if $bg {
+    $glass: $bg;
+  }
+
+  @if $opaque-bg {
+    $opaque: $opaque-bg;
   }
 
   background: $glass;

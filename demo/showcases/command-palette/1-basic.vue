@@ -33,10 +33,14 @@ const items: CommandItem[] = [
   <div class="stack row">
     <Button :icon-left="Search" @click="open = true">Search commands</Button>
   </div>
+  <!-- demo -->
   <p class="text muted small">Last command: {{ last }}</p>
+  <!-- /demo -->
+  <!-- demo -->
   <p class="text muted small">
     ⌘K (Ctrl+K elsewhere) toggles a palette from anywhere: this app's own palette has it, so this one sets
     <code>:hotkey="false"</code> and opens with the button.
   </p>
+  <!-- /demo -->
   <CommandPalette v-model:open="open" :items="items" :hotkey="false" @select="last = $event.label" />
 </template>
