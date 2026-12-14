@@ -33,6 +33,7 @@ export function isEmpty(value: unknown): boolean {
 // invalid one of its form — so a plain `<form>` validates like a native one.
 export function onInvalid(event: Event) {
   event.preventDefault()
+  if (!(event.target instanceof HTMLElement)) return
   const control = event.target as HTMLElement & { form?: HTMLFormElement | null }
   const first = control.form?.querySelector(':invalid:not(fieldset)') ?? control
   if (first === control) control.focus()

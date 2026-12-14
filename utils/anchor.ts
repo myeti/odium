@@ -69,9 +69,10 @@ export function anchor(popup: HTMLElement, target: HTMLElement, options: AnchorO
     }
 
     // Shift back inside the viewport (when it's known: hidden documents
-    // report a 0 × 0 viewport).
-    if (vw > 0) left = Math.min(Math.max(left, padding), vw - width - padding)
-    if (vh > 0) top = Math.min(Math.max(top, padding), vh - height - padding)
+    // report a 0 × 0 viewport). Pin the start edge inside if the popup is
+    // larger than the viewport.
+    if (vw > 0) left = Math.max(padding, Math.min(left, vw - width - padding))
+    if (vh > 0) top = Math.max(padding, Math.min(top, vh - height - padding))
 
     popup.style.top = `${top}px`
     popup.style.left = `${left}px`
@@ -79,16 +80,25 @@ export function anchor(popup: HTMLElement, target: HTMLElement, options: AnchorO
     onPlace?.(side)
   }
 
+  let frame = 0
+  const schedule = () => {
+    frame ||= requestAnimationFrame(() => {
+      frame = 0
+      update()
+    })
+  }
+
   update()
   // The popup's own size may change (content loaded, wrapped text…).
-  const resize = new ResizeObserver(update)
+  const resize = new ResizeObserver(schedule)
   resize.observe(popup)
   resize.observe(target)
-  addEventListener('scroll', update, true)
-  addEventListener('resize', update)
+  addEventListener('scroll', schedule, { capture: true, passive: true })
+  addEventListener('resize', schedule, { passive: true })
   return () => {
+    cancelAnimationFrame(frame)
     resize.disconnect()
-    removeEventListener('scroll', update, true)
-    removeEventListener('resize', update)
+    removeEventListener('scroll', schedule, true)
+    removeEventListener('resize', schedule)
   }
 }

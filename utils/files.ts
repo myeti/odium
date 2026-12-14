@@ -6,27 +6,44 @@ export function setFiles(input: HTMLInputElement, files: readonly File[]): void 
 }
 
 const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const
+const sizeFormatters = new Map<string, Intl.NumberFormat>()
+
+function sizeFormatter(unit: (typeof units)[number], locale?: string) {
+  const key = `${locale ?? ''}:${unit}`
+  let formatter = sizeFormatters.get(key)
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, {
+      style: 'unit',
+      unit,
+      unitDisplay: 'short',
+      maximumFractionDigits: 1,
+    })
+    sizeFormatters.set(key, formatter)
+  }
+  return formatter
+}
 
 // Localized file size: 1536 → "1.5 kB".
 export function formatSize(bytes: number, locale?: string): string {
-  const exponent = Math.min(Math.floor(Math.log(Math.max(bytes, 1)) / Math.log(1024)), units.length - 1)
-  return new Intl.NumberFormat(locale, {
-    style: 'unit',
-    unit: units[exponent],
-    unitDisplay: 'short',
-    maximumFractionDigits: 1,
-  }).format(bytes / 1024 ** exponent)
+  const safe = Number.isFinite(bytes) ? bytes : 0
+  const magnitude = Math.abs(safe)
+  const exponent = Math.min(Math.floor(Math.log(Math.max(magnitude, 1)) / Math.log(1024)), units.length - 1)
+  return sizeFormatter(units[exponent], locale).format(safe / 1024 ** exponent)
 }
 
 // Same rules as the native `accept` attribute: extensions (.pdf), MIME types
-// (image/png) and wildcards (image/*). Used to filter dropped files.
+// (image/png) and wildcards (image/*, */*). Used to filter dropped files.
 export function acceptsFile(file: File, accept?: string): boolean {
   if (!accept) return true
+  const rules = accept
+    .split(',')
+    .map((raw) => raw.trim().toLowerCase())
+    .filter(Boolean)
+  if (!rules.length) return true
   const name = file.name.toLowerCase()
   const type = file.type.toLowerCase()
-  return accept.split(',').some((raw) => {
-    const rule = raw.trim().toLowerCase()
-    if (!rule) return false
+  return rules.some((rule) => {
+    if (rule === '*/*') return true
     if (rule.startsWith('.')) return name.endsWith(rule)
     if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1))
     return type === rule

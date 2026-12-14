@@ -28,5 +28,5 @@ export function followBottom(el: HTMLElement): () => void {
 // Enter sends; Shift+Enter is a new line; nothing while an input method
 // composes a character (Japanese, Chinese…).
 export function isSendKey(event: KeyboardEvent): boolean {
-  return event.key === 'Enter' && !event.shiftKey && !event.isComposing
+  return event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229
 }

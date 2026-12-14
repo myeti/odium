@@ -21,11 +21,12 @@ export type PaginationOptions = {
 const range = (from: number, to: number) => Array.from({ length: Math.max(to - from + 1, 0) }, (_, i) => from + i)
 
 export function paginationItems({ page, pages, siblings = 1, boundaries = 1 }: PaginationOptions): PaginationItem[] {
-  const count = Math.max(Math.floor(pages), 0)
+  const count = Number.isFinite(pages) ? Math.max(Math.floor(pages), 0) : 0
   if (count === 0) return []
-  const current = Math.min(Math.max(Math.round(page), 1), count)
-  const edge = Math.max(boundaries, 0)
-  const around = Math.max(siblings, 0)
+  const rawPage = Number.isFinite(page) ? Math.round(page) : 1
+  const current = Math.min(Math.max(rawPage, 1), count)
+  const edge = Number.isFinite(boundaries) ? Math.max(Math.floor(boundaries), 0) : 1
+  const around = Number.isFinite(siblings) ? Math.max(Math.floor(siblings), 0) : 1
 
   // Everything fits: boundaries + 2 ellipses + the current page and its siblings.
   if (count <= 2 * edge + 2 * around + 3) return range(1, count)

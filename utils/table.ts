@@ -8,12 +8,16 @@ export type RowKey<T> = string | ((row: T) => unknown)
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
-const isEmptyValue = (v: unknown) => v == null || v === '' || (typeof v === 'number' && Number.isNaN(v))
+const isEmptyValue = (v: unknown) =>
+  v == null ||
+  v === '' ||
+  (typeof v === 'number' && Number.isNaN(v)) ||
+  (v instanceof Date && Number.isNaN(v.getTime()))
 
 // Numbers, dates and booleans by value, everything else as text with a
 // natural order ("item 2" < "item 10").
 export function compareValues(a: unknown, b: unknown): number {
-  if (typeof a === 'number' && typeof b === 'number') return a - b
+  if (typeof a === 'number' && typeof b === 'number') return a === b ? 0 : a - b
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime()
   if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b)
   return collator.compare(String(a), String(b))
@@ -61,6 +65,17 @@ export function cellText(row: unknown, column: Column): string {
 // Adds or removes `keys` from the selection, keeping the other selected keys
 // (e.g. rows of other pages).
 export function toggleKeys<K>(selected: readonly K[], keys: readonly K[], checked: boolean): K[] {
-  if (!checked) return selected.filter((k) => !keys.includes(k))
-  return [...selected, ...keys.filter((k) => !selected.includes(k))]
+  if (!checked) {
+    const remove = new Set(keys)
+    return selected.filter((k) => !remove.has(k))
+  }
+  const seen = new Set(selected)
+  const added: K[] = []
+  for (const k of keys) {
+    if (!seen.has(k)) {
+      seen.add(k)
+      added.push(k)
+    }
+  }
+  return [...selected, ...added]
 }

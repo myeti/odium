@@ -16,28 +16,22 @@ export function normalizeSwatches(
   return swatches.flatMap((s) => {
     const raw = typeof s === 'string' ? s : s.value
     const value = normalizeHex(raw)
-    return value ? [{ value, label: (typeof s === 'string' ? undefined : s.label) ?? value }] : []
+    const label = typeof s === 'string' ? undefined : s.label?.trim()
+    return value ? [{ value, label: label || value }] : []
   })
 }
 
 // Arrow keys in the swatch group (a radio group): next / previous following
 // the reading direction of `el`, Home / End. The index to move to, or null.
 export function swatchKeyIndex(key: string, el: Element, index: number, count: number): number | null {
+  if (count <= 0) return null
+  const current = index >= 0 && index < count ? index : 0
+  if (key === 'Home') return 0
+  if (key === 'End') return count - 1
+  if (key === 'ArrowDown') return (current + 1) % count
+  if (key === 'ArrowUp') return (current - 1 + count) % count
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return null
   const rtl = getComputedStyle(el).direction === 'rtl'
   const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
-  const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
-  switch (key) {
-    case forward:
-    case 'ArrowDown':
-      return (index + 1) % count
-    case backward:
-    case 'ArrowUp':
-      return (index - 1 + count) % count
-    case 'Home':
-      return 0
-    case 'End':
-      return count - 1
-    default:
-      return null
-  }
+  return key === forward ? (current + 1) % count : (current - 1 + count) % count
 }

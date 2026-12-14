@@ -21,19 +21,28 @@ export function sparkline(values: readonly number[]): { line: string; area: stri
 
 const round = (n: number) => Math.round(n * 100) / 100
 
+const deltaFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 })
+
 // Direction of a delta: the sign of a number, or of a text's leading sign.
 export function trendOf(delta: number | string | undefined): Trend | undefined {
   if (delta === undefined || delta === '') return undefined
-  if (typeof delta === 'number') return delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat'
+  if (typeof delta === 'number') {
+    if (!Number.isFinite(delta)) return undefined
+    return delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat'
+  }
   const text = delta.trim()
+  if (!text) return undefined
+  if (/^[+-−–]?0+([.,]0+)?\s*%?$/.test(text)) return 'flat'
   if (/^[-−–]/.test(text)) return 'down'
   if (/^[+]/.test(text)) return 'up'
-  return /^0*([.,]0*)?\s*%?$/.test(text) ? 'flat' : 'up'
+  return /\d/.test(text) ? 'up' : undefined
 }
 
 // Numbers are percentages: +12.5%, −3%, 0%.
 export function deltaText(delta: number | string): string {
   if (typeof delta === 'string') return delta
-  const abs = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(Math.abs(delta))
-  return `${delta > 0 ? '+' : delta < 0 ? '−' : ''}${abs}%`
+  if (!Number.isFinite(delta)) return ''
+  const rounded = Math.round(delta * 10) / 10
+  const abs = deltaFormat.format(Math.abs(rounded))
+  return `${rounded > 0 ? '+' : rounded < 0 ? '−' : ''}${abs}%`
 }
