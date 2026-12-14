@@ -43,7 +43,7 @@
 
 .heading_left {
   display: flex;
-  flex: 1;
+  flex: 1 1 12rem;
   grid-area: left;
   align-items: center;
   gap: var(--od-space-s);

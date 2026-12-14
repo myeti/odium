@@ -91,7 +91,7 @@ $padding: var(--od-auth-box-padding, var(--od-space-xl));
   gap: var(--od-space-l);
 
   // Plain links in the content (not Buttons): in the accent.
-  :where(a:not([class])) {
+  :where(a:not(.button)) {
     border-radius: var(--od-radius-s);
     color: var(--od-color-primary);
     font-weight: var(--od-font-weight-medium);

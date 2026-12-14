@@ -7,7 +7,7 @@ export type ToggleInputOption<V = string> = V | { label: string; value: V; disab
 // Segmented control: one selected option (radios), or several with
 // `multiple` (checkboxes). Native inputs give the keyboard behavior: arrow
 // keys (following the reading direction) for radios, Space for checkboxes.
-import { computed, type ComponentPublicInstance } from 'vue'
+import { computed, toRaw, type ComponentPublicInstance } from 'vue'
 import { normalizeOptions } from '../../utils'
 import InputBox from '../_internal/InputBox.vue'
 import { useControl, type ControlProps } from '../_internal/useControl'
@@ -54,10 +54,11 @@ const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = no
 
 // Values that aren't strings or numbers are submitted as their index.
 const domValue = (v: V, i: number) => (typeof v === 'string' || typeof v === 'number' ? String(v) : String(i))
+const same = (a: unknown, b: unknown) => toRaw(a) === toRaw(b)
 
 function select(v: V, checked: boolean) {
   if (!props.multiple) return void (value.value = v)
-  value.value = checked ? [...selected.value, v] : selected.value.filter((x) => x !== v)
+  value.value = checked ? [...selected.value, v] : selected.value.filter((x) => !same(x, v))
 }
 </script>
 
@@ -80,7 +81,7 @@ function select(v: V, checked: boolean) {
             :type="multiple ? 'checkbox' : 'radio'"
             :name="multiple ? name : (name ?? id)"
             :value="domValue(o.value, i)"
-            :checked="selected.includes(o.value)"
+            :checked="selected.some((x) => same(x, o.value))"
             :required="!multiple && required"
             :disabled="disabled || o.disabled"
             @change="select(o.value, ($event.target as HTMLInputElement).checked)"

@@ -67,13 +67,18 @@
   }
 }
 
-// On the inline-end edge, same line as the label.
+// On the inline-end edge, same line as the label (or inline-start when there
+// is no label, e.g. a SwitchInput or CheckboxInput whose label sits beside it).
 .field_hint {
   @include od.truncate;
 
   margin-inline-start: auto;
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-xs);
+
+  .field_header:not(:has(.field_label)) > & {
+    margin-inline-start: 0;
+  }
 }
 
 .field_body {

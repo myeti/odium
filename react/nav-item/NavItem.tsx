@@ -54,6 +54,10 @@ export function NavItem({
   // by hand stays closed.
   const openOnCurrent = useLatest(() => setOpen(true))
   useEffect(() => {
+    if (parent && active) openOnCurrent.current()
+  }, [parent, active, openOnCurrent])
+
+  useEffect(() => {
     const node = root.current
     if (!parent || !node) return
     let had = false
@@ -98,10 +102,11 @@ export function NavItem({
     <li ref={setRoot} className={cx('nav-item', parent && open && 'open', className)} {...props}>
       {parent ? (
         <button
-          className="nav-item_link"
+          className={cx('nav-item_link', active && 'active')}
           type="button"
           aria-expanded={open}
           aria-controls={childrenId}
+          aria-current={active ? 'page' : undefined}
           title={retracted ? title : undefined}
           onClick={toggle}
         >

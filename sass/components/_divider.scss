@@ -9,7 +9,8 @@
 
 @use '../tools' as od;
 
-$rule: var(--od-border-width-thin) solid var(--od-divider-color, var(--od-color-border));
+$rule: var(--od-border-width-thin) solid
+  var(--od-divider-color, color-mix(in srgb, var(--od-color-border-strong) 40%, var(--od-color-border)));
 
 .divider {
   display: flex;

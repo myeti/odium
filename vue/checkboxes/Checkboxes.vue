@@ -4,7 +4,7 @@ export type CheckboxesOption<V = string> = V | { label: string; value: V; hint?:
 </script>
 
 <script setup lang="ts" generic="V">
-import { computed, type ComponentPublicInstance } from 'vue'
+import { computed, toRaw, type ComponentPublicInstance } from 'vue'
 import { normalizeOptions } from '../../utils'
 import InputBox from '../_internal/InputBox.vue'
 import { useControl, type ControlProps } from '../_internal/useControl'
@@ -38,9 +38,10 @@ const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = no
 
 // Values that aren't strings or numbers are submitted as their index.
 const domValue = (v: V, i: number) => (typeof v === 'string' || typeof v === 'number' ? String(v) : String(i))
+const same = (a: unknown, b: unknown) => toRaw(a) === toRaw(b)
 
 function toggle(v: V, checked: boolean) {
-  value.value = checked ? [...value.value, v] : value.value.filter((x) => x !== v)
+  value.value = checked ? [...value.value, v] : value.value.filter((x) => !same(x, v))
 }
 </script>
 
@@ -62,7 +63,7 @@ function toggle(v: V, checked: boolean) {
             type="checkbox"
             :name="name"
             :value="domValue(o.value, i)"
-            :checked="value.includes(o.value)"
+            :checked="value.some((x) => same(x, o.value))"
             :disabled="disabled || o.disabled"
             :aria-describedby="o.hint ? `${id}-hint-${i}` : undefined"
             @change="toggle(o.value, ($event.target as HTMLInputElement).checked)"

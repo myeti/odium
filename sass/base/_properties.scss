@@ -18,3 +18,56 @@
   syntax: '*';
   inherits: false;
 }
+
+// GridItem spans (_grid-item.scss): non-inheriting, so nested Grids inside a
+// GridItem never inherit the outer item's column or row span.
+@property --od-grid-item-cols {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-cols-medium {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-cols-large {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-rows {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-display {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-display-medium {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --od-grid-item-display-large {
+  syntax: '*';
+  inherits: false;
+}
+
+// Scroll-fade edge lengths (animated by scroll-driven animations on scrollable
+// areas; 0rem when the container doesn't overflow).
+@property --od-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  // stylelint-disable-next-line length-zero-no-unit
+  initial-value: 0rem;
+}
+
+@property --od-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  // stylelint-disable-next-line length-zero-no-unit
+  initial-value: 0rem;
+}

@@ -2,7 +2,7 @@
 // A menu entry. With nested NavItems (default slot) it becomes a toggle for
 // its sub-items, opening when one of them becomes the current page (at load,
 // once the router has marked it, or after a navigation).
-import { computed, inject, onMounted, onUnmounted, ref, useId, useSlots, type Component } from 'vue'
+import { computed, inject, onMounted, onUnmounted, ref, useId, useSlots, watch, type Component } from 'vue'
 import Icon from '../_internal/Icon.vue'
 import Link from '../_internal/Link.vue'
 import Media from '../_internal/Media.vue'
@@ -29,6 +29,13 @@ const childrenId = useId()
 const root = ref<HTMLElement>()
 
 const current = '.nav-item_children :is(.active, [aria-current="page"])'
+watch(
+  () => props.active,
+  (active) => {
+    if (parent.value && active) open.value = true
+  },
+  { immediate: true },
+)
 let observer: MutationObserver | undefined
 onMounted(() => {
   if (!parent.value || !root.value) return
@@ -62,9 +69,11 @@ function toggle() {
     <button
       v-if="parent"
       class="nav-item_link"
+      :class="{ active: props.active }"
       type="button"
       :aria-expanded="open"
       :aria-controls="childrenId"
+      :aria-current="props.active ? 'page' : undefined"
       :title="menu?.retracted.value ? title : undefined"
       @click="toggle"
     >

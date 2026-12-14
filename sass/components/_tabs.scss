@@ -7,8 +7,8 @@
 // The indicator's position and width are set inline by script.
 //
 // Custom properties:
-//   --od-tabs-color         the indicator (underline or pill); default: var(--od-color-primary)
-//   --od-tabs-on            text of the active pill; default: var(--od-color-surface)
+//   --od-tabs-color         the indicator (underline or pill); default: var(--od-gradient-accent) / var(--od-gradient-soft) for pills
+//   --od-tabs-on            text of the active pill; default: var(--od-color-text)
 //   --od-tabs-panel-gap     space above the panels; default: var(--od-space-m)
 
 @use '../tools' as od;
@@ -119,7 +119,7 @@ $color: var(--od-tabs-color, var(--od-color-primary));
     }
 
     &.active {
-      color: var(--od-tabs-on, var(--od-color-surface));
+      color: var(--od-tabs-on, var(--od-color-text));
     }
 
     &:focus-visible {
@@ -157,7 +157,7 @@ $color: var(--od-tabs-color, var(--od-color-primary));
   line-height: var(--od-line-height-base);
 
   .tabs.pills .tabs_tab.active & {
-    background: var(--od-color-surface);
+    background: color-mix(in srgb, var(--od-color-primary) 22%, transparent);
   }
 }
 
@@ -178,6 +178,11 @@ $color: var(--od-tabs-color, var(--od-color-primary));
     inset-block: $pills-padding;
     block-size: auto;
     border-radius: calc(var(--od-radius-m) - #{$pills-padding});
+    background: var(--od-tabs-color, var(--od-gradient-soft));
+    box-shadow:
+      var(--od-shadow-edge),
+      inset 0 0 0 var(--od-border-width-thin) color-mix(in srgb, var(--od-color-primary) 38%, transparent),
+      var(--od-shadow-s-center);
   }
 }
 
@@ -187,6 +192,11 @@ $color: var(--od-tabs-color, var(--od-color-primary));
   align-items: center;
   gap: var(--od-space-s);
   margin-inline-start: auto;
+  padding-block-end: var(--od-space-xs);
+
+  .tabs.pills > .tabs_header > & {
+    padding-block-end: 0;
+  }
 }
 
 .tabs_panel {

@@ -11,7 +11,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--od-space-s);
+  block-size: 100%;
   max-inline-size: 28rem;
   margin-inline: auto;
   padding: var(--od-space-xxl) var(--od-space-l);

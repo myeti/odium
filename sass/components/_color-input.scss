@@ -76,7 +76,7 @@ $swatch-size: var(--od-color-input-swatch-size, 1.5rem);
   inline-size: $swatch-size;
   block-size: $swatch-size;
   padding: 0;
-  border: var(--od-border-width-thin) solid color-mix(in srgb, var(--od-color-text) 20%, transparent);
+  border: var(--od-border-width-thin) solid color-mix(in srgb, var(--od-color-text) 28%, transparent);
   border-radius: var(--od-radius-s);
   cursor: pointer;
   transition: box-shadow var(--od-duration-fast) var(--od-easing-standard);

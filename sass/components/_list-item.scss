@@ -94,6 +94,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--od-space-xxs);
   min-inline-size: 0;
   line-height: var(--od-line-height-tight);
@@ -102,6 +103,7 @@
 .list-item_title {
   @include od.truncate;
 
+  max-inline-size: 100%;
   font-weight: var(--od-font-weight-medium);
 }
 
@@ -121,6 +123,7 @@
 .list-item_subtitle {
   @include od.truncate;
 
+  max-inline-size: 100%;
   color: var(--od-color-text-muted);
   font-size: var(--od-font-size-s);
 }

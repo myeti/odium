@@ -42,20 +42,24 @@
     position: absolute;
     z-index: 1;
     border-radius: inherit;
-    background: var(--od-loader-overlay, color-mix(in srgb, var(--od-color-surface) 70%, transparent));
+    background: var(--od-loader-overlay, color-mix(in srgb, var(--od-color-surface) 78%, transparent));
+    backdrop-filter: blur(0.125rem);
 
     @media (prefers-reduced-transparency: reduce) {
       background: var(--od-loader-overlay, var(--od-color-surface));
+      backdrop-filter: none;
     }
   }
 
   &.page {
     position: fixed;
     z-index: var(--od-loader-z, 1000);
-    background: var(--od-loader-overlay, color-mix(in srgb, var(--od-color-bg) 70%, transparent));
+    background: var(--od-loader-overlay, color-mix(in srgb, var(--od-color-bg) 78%, transparent));
+    backdrop-filter: blur(0.1875rem);
 
     @media (prefers-reduced-transparency: reduce) {
       background: var(--od-loader-overlay, var(--od-color-bg));
+      backdrop-filter: none;
     }
   }
 }

@@ -28,6 +28,11 @@
   // The group sets the size of its avatars.
   &.small {
     --od-avatar-size: 1.5rem;
+    --od-avatar-group-overlap: calc(var(--od-avatar-size) * -0.14);
+
+    .avatar {
+      box-shadow: 0 0 0 0.0938rem var(--od-avatar-ring, var(--od-color-surface));
+    }
   }
 
   &.large {

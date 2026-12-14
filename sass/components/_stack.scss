@@ -2,10 +2,10 @@
 //
 // CSS only: spacing between blocks, without margins. A column by default;
 // `.row` lays the items in a wrapping, centered row; `.end` pushes them to
-// the inline end; `.nowrap` keeps a row on one line; `.fill` takes the
-// remaining height of a column; `.divided` draws a rule
-// between the items of a column. Gap: `.small`, default, `.large` — one step
-// of the spacing scale each way (column s / m / l, row xs / s / m).
+// the inline end; `.between` spreads them across the row; `.nowrap` keeps a
+// row on one line; `.fill` takes the remaining height of a column; `.divided`
+// draws a rule between the items of a column. Gap: `.small`, default, `.large`
+// — one step of the spacing scale each way (column s / m / l, row xs / s / m).
 //
 // Custom properties:
 //   --od-stack-gap  default: var(--od-space-m) (row: var(--od-space-s))
@@ -24,6 +24,10 @@
 
   &.end {
     justify-content: flex-end;
+  }
+
+  &.between {
+    justify-content: space-between;
   }
 
   // Takes the remaining height of a column (`.screen` pages, filled panels).

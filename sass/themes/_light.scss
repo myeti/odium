@@ -27,8 +27,8 @@ $theme: (
     focus: var(--od-color-primary),
     // The gradient's stops (config `$gradient`, or `--od-gradient-from` /
     // `--od-gradient-to`), at a lightness where white text stays AA on them.
-    gradient-from: oklch(from var(--od-gradient-from) 0.52 min(c, 0.15) h),
-    gradient-to: oklch(from var(--od-gradient-to) 0.48 min(c, 0.2) h),
+    gradient-from: oklch(from var(--od-gradient-from) 0.535 min(c, 0.2) h),
+    gradient-to: oklch(from var(--od-gradient-to) 0.5 min(c, 0.2) h),
     success: #106f47,
     warning: #875500,
     danger: #b42b2b,

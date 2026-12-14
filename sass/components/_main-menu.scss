@@ -122,6 +122,36 @@ $item-icon-center: 1.125rem;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--od-color-border) transparent;
+
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      currentcolor var(--od-fade-start),
+      currentcolor calc(100% - var(--od-fade-end)),
+      transparent
+    );
+    animation: main-menu-scroll-fade linear both;
+    animation-timeline: scroll(self block);
+  }
+}
+
+@keyframes main-menu-scroll-fade {
+  0% {
+    --od-fade-start: 0;
+    --od-fade-end: 1.5rem;
+  }
+
+  5%,
+  95% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 1.5rem;
+  }
+
+  100% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 0;
+  }
 }
 
 .main-menu_footer {
@@ -130,6 +160,7 @@ $item-icon-center: 1.125rem;
   flex-direction: column;
   gap: var(--od-space-xs);
   padding: var(--od-space-s);
+  border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
 
   // Its nav items line up with the body's: their icons centered in the
   // retracted rail (the footer's own padding is the UserCard's).
@@ -149,7 +180,8 @@ $item-icon-center: 1.125rem;
   inline-size: 1.5rem;
   block-size: 1.5rem;
   padding: 0;
-  border: var(--od-border-width-thin) solid var(--od-color-border);
+  border: var(--od-border-width-thin) solid
+    color-mix(in srgb, var(--od-color-border-strong) 60%, var(--od-color-border));
   border-radius: var(--od-radius-full);
   background: var(--od-color-surface-raised);
   color: var(--od-color-text-muted);

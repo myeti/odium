@@ -172,6 +172,38 @@ $frame-color: var(--od-panel-frame, var(--od-panel-frame-default));
   > .panel_body {
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--od-color-border-strong) transparent;
+
+    @supports (animation-timeline: scroll()) {
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        currentcolor var(--od-fade-start),
+        currentcolor calc(100% - var(--od-fade-end)),
+        transparent
+      );
+      animation: panel-scroll-fade linear both;
+      animation-timeline: scroll(self block);
+    }
+  }
+}
+
+@keyframes panel-scroll-fade {
+  0% {
+    --od-fade-start: 0;
+    --od-fade-end: 1.5rem;
+  }
+
+  5%,
+  95% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 1.5rem;
+  }
+
+  100% {
+    --od-fade-start: 1rem;
+    --od-fade-end: 0;
   }
 }
 

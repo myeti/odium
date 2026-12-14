@@ -92,10 +92,12 @@ $theme: (
       0 0 0.125rem rgb(0 0 0 / 0.45),
     ),
     m: (
-      0 0.25rem 0.75rem rgb(0 0 0 / 0.5),
+      0 0 0 0.0625rem rgb(255 255 255 / 0.03),
+      0 0.25rem 0.875rem rgb(0 0 0 / 0.55),
     ),
     l: (
-      0 0.75rem 2rem rgb(0 0 0 / 0.6),
+      0 0 0 0.0625rem rgb(255 255 255 / 0.06),
+      0 0.875rem 2.25rem rgb(0 0 0 / 0.72),
     ),
     // Under a bar the content scrolls beneath (the sticky page header): only
     // below it, the content fading into it.

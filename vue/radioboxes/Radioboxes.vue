@@ -4,7 +4,7 @@ export type RadioboxesOption<V = string> = V | { label: string; value: V; hint?:
 </script>
 
 <script setup lang="ts" generic="V">
-import { computed, type ComponentPublicInstance } from 'vue'
+import { computed, toRaw, type ComponentPublicInstance } from 'vue'
 import { normalizeOptions } from '../../utils'
 import InputBox from '../_internal/InputBox.vue'
 import { useControl, type ControlProps } from '../_internal/useControl'
@@ -35,6 +35,8 @@ const setEl = (node: Element | ComponentPublicInstance | null) => (el.value = no
 
 // Values that aren't strings or numbers are submitted as their index.
 const domValue = (v: V, i: number) => (typeof v === 'string' || typeof v === 'number' ? String(v) : String(i))
+// Unwrap Vue reactive proxies so object values match their source option.
+const same = (a: unknown, b: unknown) => toRaw(a) === toRaw(b)
 </script>
 
 <template>
@@ -56,7 +58,7 @@ const domValue = (v: V, i: number) => (typeof v === 'string' || typeof v === 'nu
             type="radio"
             :name="name ?? id"
             :value="domValue(o.value, i)"
-            :checked="value === o.value"
+            :checked="same(value, o.value)"
             :required="required"
             :disabled="disabled || o.disabled"
             :aria-describedby="o.hint ? `${id}-hint-${i}` : undefined"
