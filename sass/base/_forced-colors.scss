@@ -4,33 +4,55 @@
 
 @media (forced-colors: active) {
   // Boundaries drawn with transparent borders.
-  :is(.button, .input, .panel, .toggle-input_option, .tags-input_tag).soft,
-  :is(.button, .input, .panel).plain {
+  :is(.button, .input, .panel, .tag, .heading).soft,
+  :is(.button, .input, .panel, .tag, .heading, .badge).plain,
+  .badge {
     border-color: ButtonText;
   }
 
   // Selected / current states shown with a background.
   .nav-item_link.active,
   .toggle-input_option:has(:checked),
-  .suggestions_item.active {
+  .suggestions_item.active,
+  .table_row.selected {
     outline: 0.125rem solid Highlight;
     outline-offset: -0.125rem;
   }
 
-  // Custom checkboxes, radios and switches: show the checked state.
-  :is(.checkbox-input_control, .checkboxes_control, .radioboxes_control, .switch-input_control):checked {
+  // Custom checkboxes, radios and switches: show the checked / indeterminate state.
+  :is(.checkbox-input_control, .checkboxes_control, .radioboxes_control, .switch-input_control, .table_checkbox):is(
+    :checked,
+    :indeterminate
+  ) {
     background: Highlight;
     border-color: Highlight;
+    color: HighlightText;
+  }
+
+  // Switch thumb: drawn with a background, needs a border in forced colors.
+  .switch-input_control::before {
+    border: var(--od-border-width-thin) solid CanvasText;
+  }
+
+  .switch-input_control:checked::before {
+    border-color: HighlightText;
   }
 
   // Bars, fills and indicators drawn with backgrounds.
-  :is(.slider-input_fill, .range-input_fill, .progress-bar_fill, .tabs_indicator, .notification-item_dot),
+  :is(
+    .slider-input_fill,
+    .range-input_fill,
+    .progress-bar_fill,
+    .metric-card_fill,
+    .tabs_indicator,
+    .notification-item_dot
+  ),
   .quick-menu_link::before,
   .quick-menu_list::after {
     background: Highlight;
   }
 
-  :is(.slider-input_track, .range-input_track, .progress-bar_track) {
+  :is(.slider-input_track, .range-input_track, .progress-bar_track, .metric-card_bar) {
     outline: 0.0625rem solid CanvasText;
   }
 

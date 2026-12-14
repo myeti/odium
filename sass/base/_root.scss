@@ -62,10 +62,8 @@
 }
 
 @each $name in config.$themes {
-  @if $name != config.$default-theme {
-    [data-theme='#{$name}'] {
-      @include -theme($name);
-    }
+  [data-theme='#{$name}'] {
+    @include -theme($name);
   }
 }
 

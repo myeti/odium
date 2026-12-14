@@ -112,6 +112,11 @@ $item-padding-inline: var(--od-space-s);
   &:focus {
     outline: none;
     background: var(--od-color-surface-hover);
+
+    @media (forced-colors: active) {
+      outline: 0.125rem solid Highlight;
+      outline-offset: -0.125rem;
+    }
   }
 
   &:focus-visible {

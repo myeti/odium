@@ -68,12 +68,12 @@ $theme: (
   ),
   neon: (
     // No halos on light surfaces: neon only glows in the dark.
-    radius: 0,
+    radius: 0rem,
   ),
   chart: (
     // A glow around lines and points, in their own color: traces on a screen
     // in the dark theme, none in the light one.
-    glow: 0,
+    glow: 0rem,
   ),
   // Share of a color in tinted backgrounds (buttons…), at rest / hover / active.
   tints: (

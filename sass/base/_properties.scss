@@ -13,3 +13,8 @@
   inherits: false;
   initial-value: transparent;
 }
+
+@property --od-tone-fill {
+  syntax: '*';
+  inherits: false;
+}

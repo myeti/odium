@@ -158,6 +158,10 @@
   @container (width >= 20rem) {
     inline-size: 45%;
   }
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
 }
 
 .stat-card_line {

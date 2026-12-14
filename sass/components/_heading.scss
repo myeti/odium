@@ -130,11 +130,14 @@
   }
 
   &.plain {
+    // `--od-tone-on` doesn't inherit: hand it down to the subtitle.
+    --od-heading-on: var(--od-tone-on);
+
     background: var(--od-tone);
     color: var(--od-tone-on);
   }
 
   &.plain .heading_subtitle {
-    color: color-mix(in srgb, var(--od-tone-on) 80%, transparent);
+    color: color-mix(in srgb, var(--od-heading-on) 80%, transparent);
   }
 }

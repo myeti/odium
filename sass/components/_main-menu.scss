@@ -35,9 +35,12 @@ $item-icon-center: 1.125rem;
   flex-direction: column;
   inline-size: $width;
 
-  @include od.glass;
+  @include od.glass(
+    base,
+    var(--od-main-menu-bg, var(--od-color-glass)),
+    var(--od-main-menu-bg, var(--od-color-surface))
+  );
 
-  background: var(--od-main-menu-bg, var(--od-color-glass));
   // Drawn inside without taking space (unlike a border), so the rail's
   // content — logo, icons, separators, avatar — centers exactly.
   outline: var(--od-border-width-thin) solid var(--od-color-border);

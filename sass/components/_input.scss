@@ -63,6 +63,13 @@ $icon-size: var(--od-control-icon-size, 1rem);
   }
 
   &:not(.bare).plain {
+    &:not(.main, .danger, .warn, .success, .invert) {
+      --od-tone: var(--od-color-text-muted);
+    }
+
+    // `--od-tone-on` doesn't inherit: hand it down to inner controls and addons.
+    --od-input-on: var(--od-tone-on);
+
     border-color: transparent;
     background: var(--od-tone);
     color: var(--od-tone-on);
@@ -70,14 +77,20 @@ $icon-size: var(--od-control-icon-size, 1rem);
     .input_control::placeholder,
     .input_icon,
     .input_left,
-    .input_right {
-      color: color-mix(in srgb, var(--od-tone-on) 75%, transparent);
+    .input_right,
+    .input_button {
+      color: color-mix(in srgb, var(--od-input-on) 85%, transparent);
+    }
+
+    .input_button:hover {
+      background: color-mix(in srgb, var(--od-input-on) 15%, transparent);
+      color: var(--od-input-on);
     }
   }
 
   // Box states. Bare controls have no box: they style their own parts.
   &:not(.bare) {
-    &:hover {
+    &:hover:not(.main, .danger, .warn, .success, .invert, .soft, .plain) {
       border-color: var(--od-color-text-muted);
     }
 

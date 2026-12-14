@@ -38,24 +38,32 @@
   }
 
   &.small {
-    --od-stack-gap: var(--od-space-s);
+    gap: var(--od-stack-gap, var(--od-space-s));
   }
 
   &.large {
-    --od-stack-gap: var(--od-space-l);
+    gap: var(--od-stack-gap, var(--od-space-l));
   }
 
   &.row.small {
-    --od-stack-gap: var(--od-space-xs);
+    gap: var(--od-stack-gap, var(--od-space-xs));
   }
 
   &.row.large {
-    --od-stack-gap: var(--od-space-m);
+    gap: var(--od-stack-gap, var(--od-space-m));
   }
 
   // Sections of a column, ruled: the gap above and below each rule.
   &.divided:not(.row) > * + * {
     padding-block-start: var(--od-stack-gap, var(--od-space-m));
     border-block-start: var(--od-border-width-thin) solid var(--od-color-border);
+  }
+
+  &.divided.small:not(.row) > * + * {
+    padding-block-start: var(--od-stack-gap, var(--od-space-s));
+  }
+
+  &.divided.large:not(.row) > * + * {
+    padding-block-start: var(--od-stack-gap, var(--od-space-l));
   }
 }

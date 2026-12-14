@@ -4,6 +4,7 @@
 //   --od-field-label-width  default: 12rem (inline layout)
 
 @use '../tools' as od;
+@use 'input';
 
 .field {
   display: flex;
@@ -22,7 +23,7 @@
       .field_header {
         flex-direction: column;
         align-items: flex-start;
-        min-block-size: var(--od-input-height, 2.5rem);
+        min-block-size: input.$height;
         justify-content: center;
       }
 
