@@ -5,6 +5,10 @@ export const meta = {
 }
 </script>
 
+<script setup lang="ts">
+// Markup only: nothing to import.
+</script>
+
 <template>
   <div class="stack">
     <p class="text">Notifications are sent to your email address.</p>

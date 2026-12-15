@@ -4,13 +4,13 @@
   "description": "Odium UI dashboard library — the monorepo: @odium-ui/sass, @odium-ui/vue and @odium-ui/react.",
   "license": "MIT",
   "author": "Magalon",
-  "homepage": "https://github.com/myeti/odium#readme",
+  "homepage": "https://myeti.github.io/odium-ui/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/myeti/odium.git"
+    "url": "git+https://github.com/myeti/odium-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/myeti/odium/issues"
+    "url": "https://github.com/myeti/odium-ui/issues"
   },
   "type": "module",
   "workspaces": [
@@ -22,6 +22,7 @@
     "build:sass": "node build/sass.mjs",
     "build:vue": "vite build --config build/vite.vue.ts",
     "build:react": "vite build --config build/vite.react.ts",
+    "build:demo": "vite build --config build/vite.demo.ts",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint . && stylelint \"sass/**/*.scss\" \"demo/**/*.scss\"",
     "lint:fix": "eslint . --fix && stylelint \"sass/**/*.scss\" \"demo/**/*.scss\" --fix",

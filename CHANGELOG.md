@@ -7,6 +7,24 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-15
+
+Repository URLs, GitHub Pages demo deployment, and minor build fixes.
+
+### Changed
+
+- **Packages & docs**: updated repository URLs to `myeti/odium-ui` and set
+  `homepage` to `https://myeti.github.io/odium-ui/`.
+- **Demo**: configured relative Vite `base` (`./`), added `build:demo`, and
+  added a GitHub Actions workflow to deploy the demo to GitHub Pages.
+
+### Fixed
+
+- **Sass**: quoted `'orchid'` in preset maps to silence Sass's named-color
+  interpolation warning.
+- **Demo**: added the missing `<script setup>` block in
+  `demo/showcases/divider/1-rule.vue` so the production Vite build succeeds.
+
 ## [0.6.0] — 2026-12-14
 
 Chat, built-in accent presets, authentication reworked into building blocks, and
@@ -280,10 +298,11 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium/compare/v0.6.0...HEAD
-[0.6.0]: https://github.com/myeti/odium/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/myeti/odium/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/myeti/odium/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/myeti/odium/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/myeti/odium/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/myeti/odium/releases/tag/v0.1.0
+[Unreleased]: https://github.com/myeti/odium-ui/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/myeti/odium-ui/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/myeti/odium-ui/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/myeti/odium-ui/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/myeti/odium-ui/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/myeti/odium-ui/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/myeti/odium-ui/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/myeti/odium-ui/releases/tag/v0.1.0

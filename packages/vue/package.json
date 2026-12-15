@@ -8,17 +8,17 @@
     "components",
     "vue"
   ],
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "MIT",
   "author": "Magalon",
-  "homepage": "https://github.com/myeti/odium#readme",
+  "homepage": "https://myeti.github.io/odium-ui/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/myeti/odium.git",
+    "url": "git+https://github.com/myeti/odium-ui.git",
     "directory": "packages/vue"
   },
   "bugs": {
-    "url": "https://github.com/myeti/odium/issues"
+    "url": "https://github.com/myeti/odium-ui/issues"
   },
   "type": "module",
   "sideEffects": false,

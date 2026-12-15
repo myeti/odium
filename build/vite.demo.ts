@@ -7,6 +7,7 @@ import { root } from './entries.ts'
 // library exactly like a consumer would, with HMR and no build step.
 export default defineConfig({
   root: resolve(root, 'demo'),
+  base: './',
   // Template comments kept, even in production: the styleguide's HTML code
   // skips what `<!-- demo -->` marks.
   plugins: [vue({ template: { compilerOptions: { comments: true } } })],

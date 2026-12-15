@@ -22,7 +22,7 @@ $preset: synth !default;
 
 // Presets emitted as `[data-preset='<name>']` rules for runtime switching on
 // `<html>` or any subtree. Set to `()` to emit none.
-$presets: (synth, ember, cobalt, aurora, flare, orchid, mono) !default;
+$presets: (synth, ember, cobalt, aurora, flare, 'orchid', mono) !default;
 
 // Brand color override. When null, comes from `$preset`. Each theme derives its
 // primary color from it at a fixed lightness, so text and controls keep their

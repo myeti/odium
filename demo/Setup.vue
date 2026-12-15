@@ -4,7 +4,7 @@
 import { BookOpen, ExternalLink, LogIn } from '@lucide/vue'
 import { Button, CodeBlock, DescriptionItem, DescriptionList, Heading, Tab, Tabs } from '@odium-ui/vue'
 
-const repo = 'https://github.com/myeti/odium'
+const repo = 'https://github.com/myeti/odium-ui'
 const docs = `${repo}/blob/main/docs`
 
 const install = {
