@@ -64,7 +64,6 @@ $padding: 0.1875rem;
   &:has(:checked) {
     background: var(--od-toggle-input-selected-bg, var(--od-gradient-soft));
     box-shadow:
-      var(--od-shadow-edge),
       inset 0 0 0 var(--od-border-width-thin) color-mix(in srgb, var(--od-color-primary) 38%, transparent),
       var(--od-shadow-s-center);
     color: var(--od-toggle-input-selected-color, var(--od-color-text));

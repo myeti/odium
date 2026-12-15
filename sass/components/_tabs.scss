@@ -180,7 +180,6 @@ $color: var(--od-tabs-color, var(--od-color-primary));
     border-radius: calc(var(--od-radius-m) - #{$pills-padding});
     background: var(--od-tabs-color, var(--od-gradient-soft));
     box-shadow:
-      var(--od-shadow-edge),
       inset 0 0 0 var(--od-border-width-thin) color-mix(in srgb, var(--od-color-primary) 38%, transparent),
       var(--od-shadow-s-center);
   }

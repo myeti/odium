@@ -2,7 +2,8 @@
 // An item of a <Dropdown>: a `menuitem` button, a link with `to`, or a
 // `menuitemcheckbox` / `menuitemradio` with `type` (then `checked`). Activating
 // it emits `select` and closes the menu — except checkable items, which keep
-// it open to toggle several. Disabled items stay focusable (APG).
+// it open to toggle several. Disabled items stay focusable (APG); a disabled
+// link has no route, so it renders as a button.
 import { computed, inject, type Component } from 'vue'
 import Icon from '../_internal/Icon.vue'
 import Link from '../_internal/Link.vue'
@@ -36,7 +37,6 @@ function onClick(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- A disabled link has no route: it renders as a button. -->
   <Link
     :to="disabled ? undefined : to"
     fallback="button"

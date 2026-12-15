@@ -106,7 +106,7 @@ const commands = computed<CommandItem[]>(() => [
   <template v-else>
     <MainMenu v-model:retracted="retracted" :attached="settings.attached">
       <template #header>
-        <Brand title="Odium UI" subtitle="Dashboard UI library" logo="/favicon.svg" />
+        <Brand title="Odium UI" subtitle="Dashboard UI library" logo="./favicon.svg" />
       </template>
 
       <Nav>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // A <button type="button"> (pass `type="submit"` in forms), or a link with
-// `to` — a RouterLink when vue-router is installed.
+// `to` — a RouterLink when vue-router is installed. A disabled link has no
+// route, so it renders as a disabled button.
 import type { Component } from 'vue'
 import Link from '../_internal/Link.vue'
 import Media from '../_internal/Media.vue'
@@ -29,7 +30,6 @@ defineProps<{
 </script>
 
 <template>
-  <!-- A disabled link has no route: it renders as a disabled button. -->
   <Link
     :to="disabled ? undefined : to"
     fallback="button"

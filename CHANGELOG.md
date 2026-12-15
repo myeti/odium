@@ -7,6 +7,16 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+### Fixed
+
+- **ToggleInput & Tabs**: removed `--od-shadow-edge` from the active pill
+  `box-shadow` so the top 1px border is no longer masked in the light theme.
+- **Vue**: moved root-level template comments out of `<template>` in `Button`,
+  `ActionCard`, `DropdownItem` and `List` so fallthrough attributes (`@click`,
+  `class`, `aria-*`) are not dropped when compiling with `comments: true`.
+- **Demo**: changed root-relative `/favicon.svg` brand logos to `./favicon.svg`
+  so icons load under subpath deployments such as GitHub Pages.
+
 ## [0.6.1] — 2026-12-15
 
 Repository URLs, GitHub Pages demo deployment, and minor build fixes.

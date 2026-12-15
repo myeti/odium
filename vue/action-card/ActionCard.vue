@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // The whole card is one link (`to`) or button: a single, large target.
+// A disabled link has no route, so it renders as a disabled button.
 import type { Component } from 'vue'
 import Icon from '../_internal/Icon.vue'
 import Link from '../_internal/Link.vue'
@@ -23,7 +24,6 @@ defineProps<{
 </script>
 
 <template>
-  <!-- A disabled link has no route: it renders as a disabled button. -->
   <Link
     :to="disabled ? undefined : to"
     fallback="button"

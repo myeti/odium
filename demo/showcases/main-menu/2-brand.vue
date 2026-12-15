@@ -12,7 +12,7 @@ import { Brand } from '@odium-ui/vue'
 
 <template>
   <div class="stack row large">
-    <Brand title="Acme" subtitle="Admin" logo="/favicon.svg" />
-    <Brand title="Acme" logo="/favicon.svg" />
+    <Brand title="Acme" subtitle="Admin" logo="./favicon.svg" />
+    <Brand title="Acme" logo="./favicon.svg" />
   </div>
 </template>

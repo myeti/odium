@@ -14,7 +14,7 @@ import { AuthBox, Brand } from '@odium-ui/vue'
 <template>
   <AuthBox :level="4" title="Welcome" subtitle="Sign in to continue to mission control.">
     <template #brand>
-      <Brand title="Odium UI" subtitle="Dashboard UI library" logo="/favicon.svg" />
+      <Brand title="Odium UI" subtitle="Dashboard UI library" logo="./favicon.svg" />
     </template>
   </AuthBox>
 </template>
