@@ -7,6 +7,17 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — before
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-15
+
+Light-mode pill border fix, Vue template fallthrough fix, relative demo logos,
+and automated npm Trusted Publishing releases.
+
+### Added
+
+- **CI**: added `.github/workflows/release.yml` to verify, publish all three
+  packages via npm Trusted Publishing (OIDC with provenance), and create a
+  GitHub Release from `CHANGELOG.md` whenever a `v*` tag is pushed.
+
 ### Fixed
 
 - **ToggleInput & Tabs**: removed `--od-shadow-edge` from the active pill
@@ -308,7 +319,8 @@ the same markup.
 - **Tooling**: Vue ↔ React markup parity test, ESLint, Stylelint (rem only,
   logical properties, tokens), Prettier.
 
-[Unreleased]: https://github.com/myeti/odium-ui/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/myeti/odium-ui/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/myeti/odium-ui/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/myeti/odium-ui/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/myeti/odium-ui/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/myeti/odium-ui/compare/v0.4.0...v0.5.0

@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify tag matches package versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            const expected = process.env.TAG.replace(/^v/, "")
+            for (const name of ["sass", "vue", "react"]) {
+              const { version } = JSON.parse(readFileSync(`packages/${name}/package.json`, "utf8"))
+              if (version !== expected) {
+                console.error(`packages/${name}/package.json has version ${version}, expected ${expected}`)
+                process.exit(1)
+              }
+            }
+            console.log(`All workspace packages match tag ${process.env.TAG}`)
+          '
+
+      - run: npm ci
+      - run: npm run verify
+
+      - name: Publish packages to npm (Trusted Publishing)
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          args=(--workspaces --provenance --access public)
+          if [[ "$TAG" == *-* ]]; then
+            args+=(--tag next)
+          fi
+          npm publish "${args[@]}"
+
+      - name: Extract release notes from CHANGELOG.md
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync, writeFileSync } from "node:fs"
+            const version = process.env.TAG.replace(/^v/, "")
+            const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+            const changelog = readFileSync("CHANGELOG.md", "utf8")
+            const match = changelog.match(
+              new RegExp(`(?:^|\\n)## \\[${escaped}\\][^\\n]*\\n([\\s\\S]*?)(?=\\n## \\[|\\n\\[[^\\]]+\\]:\\s+http|$)`),
+            )
+            const notes = match?.[1]?.trim() ?? ""
+            if (notes) writeFileSync("/tmp/release-notes.md", `${notes}\n`)
+          '
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          args=(--title "Odium ${TAG#v}")
+          if [[ "$TAG" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          if [ -s /tmp/release-notes.md ]; then
+            args+=(--notes-file /tmp/release-notes.md)
+          else
+            args+=(--generate-notes)
+          fi
+          gh release create "$TAG" "${args[@]}"

@@ -155,8 +155,11 @@ format.
    then run `npm install` to refresh the lockfile.
 3. Commit (`Release x.y.z`), tag (`git tag -a vx.y.z -m "Odium x.y.z"`) and
    push with the tag (`git push --follow-tags`).
-4. Check, then publish the three packages (log in first with `npm login`):
+4. Pushing the `vx.y.z` tag triggers `.github/workflows/release.yml`, which
+   verifies the versions, runs `npm run verify`, publishes all three packages
+   to npm via Trusted Publishing (OIDC, with provenance), and creates the
+   GitHub Release from `CHANGELOG.md`.
+
+   To publish manually instead (log in first with `npm login`): run
    `npm run verify`, then `npm publish --workspaces --otp=<code>`. The checks
-   come first, on their own: a one-time code doesn't outlive them. The very
-   first time, the `@odium-ui` scope needs its npm organization: create `odium-ui`
-   on npmjs.com (free for public packages).
+   come first, on their own: a one-time code doesn't outlive them.
